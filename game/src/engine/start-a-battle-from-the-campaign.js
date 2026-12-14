@@ -1,0 +1,31 @@
+import { G, addLog } from './game-state-holds-the-whole-lake.js';
+import { battleByNumber } from '../data/catalog-battles-and-combos.js';
+import { lakeById } from '../data/catalog-foes-bosses-lakes.js';
+import { buildTiles } from './build-the-ice-tiles-for-a-battle.js';
+import { placeUnits } from './place-crew-and-foes-on-the-ice.js';
+import { makeRng } from './seeded-random-keeps-battles-fair.js';
+export function startBattle(number, scene = 'battle') {
+  const battle = battleByNumber(number) || battleByNumber(1);
+  G.battleNumber = battle.n;
+  G.battle = battle;
+  G.lake = lakeById(battle.lake);
+  G.rng = makeRng(battle.seed * 7919 + 13);
+  G.tiles = buildTiles(battle, makeRng(battle.seed * 104729));
+  G.units = placeUnits(battle);
+  G.turn = 1;
+  G.phase = 'crew';
+  G.abilityIndex = 0;
+  G.log = [];
+  G.floaters = [];
+  G.particles = [];
+  G.lastMiss = null;
+  G.message = '';
+  const firstCrew = G.units.find((u) => u.side === 'crew');
+  const firstFoe = G.units.find((u) => u.side === 'foe');
+  G.selectedId = firstCrew ? firstCrew.id : null;
+  G.targetId = firstFoe ? firstFoe.id : null;
+  G.scene = scene;
+  addLog(`${battle.name}: ${battle.objective}.`);
+  addLog('Every attack cracks the ice under both of you.');
+  return battle;
+}

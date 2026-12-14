@@ -1,0 +1,37 @@
+import { G, selectedUnit } from '../engine/game-state-holds-the-whole-lake.js';
+import { panel, bar } from './panels-pills-and-bars.js';
+import { text } from './text-styles-for-every-panel.js';
+import { weightDots } from '../engine/small-numbers-clamped-and-formatted.js';
+import { classById } from '../data/catalog-classes-and-abilities.js';
+export const PANEL_X = 756;
+export const PANEL_W = 258;
+export function drawUnitCard(ctx) {
+  const u = selectedUnit();
+  panel(ctx, PANEL_X, 10, PANEL_W, 88);
+  if (!u) return;
+  const cls = classById(u.defId);
+  ctx.beginPath();
+  ctx.arc(PANEL_X + 34, 40, 21, 0, Math.PI * 2);
+  ctx.fillStyle = u.color;
+  ctx.fill();
+  ctx.strokeStyle = '#ffd166';
+  ctx.lineWidth = 2.4;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(PANEL_X + 34, 27);
+  ctx.lineTo(PANEL_X + 45, 40);
+  ctx.lineTo(PANEL_X + 34, 53);
+  ctx.lineTo(PANEL_X + 23, 40);
+  ctx.closePath();
+  ctx.fillStyle = '#e8f4fa';
+  ctx.fill();
+  text(ctx, u.name, PANEL_X + 64, 30, u.name.length > 11 ? 18 : 21, '#ffffff', 'left', 900);
+  const level = 1 + Math.floor(G.battleNumber / 6);
+  text(ctx, `${cls ? cls.role.toUpperCase() : 'CREW'} · LEVEL ${level}`, PANEL_X + 64, 52, 12, '#9fcbe2', 'left', 800);
+  text(ctx, `HP ${u.hp}/${u.maxHp}`, PANEL_X + 16, 76, 15, '#ffd166', 'left', 900);
+  text(ctx, `MOVE ${u.move}`, PANEL_X + 108, 76, 15, '#ffffff', 'left', 900);
+  text(ctx, `RNG ${u.range[0]}-${u.range[1]}`, PANEL_X + 182, 76, 15, '#ffffff', 'left', 900);
+  text(ctx, 'WEIGHT', PANEL_X + 16, 92, 11, '#9fcbe2', 'left', 800);
+  text(ctx, weightDots(u.weight), PANEL_X + 74, 92, 13, '#ffd166', 'left', 900);
+  bar(ctx, PANEL_X + 140, 88, 102, 7, u.hp / u.maxHp, '#5fd68a');
+}

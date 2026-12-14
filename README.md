@@ -1,0 +1,41 @@
+# THAWBOUND - every attack cracks the ice under both of you: 30 battles, 12 classes, 60 abilities, 48 combos
+
+![make.fun competition](https://make.fun/badge/best-turn-based-tactics-game-20261214-1600.svg)
+![rank](https://make.fun/badge/best-turn-based-tactics-game-20261214-1600/septiadini1996-sudo/thawbound-tactics/rank.svg)
+![reward](https://make.fun/badge/best-turn-based-tactics-game-20261214-1600/septiadini1996-sudo/thawbound-tactics/reward.svg)
+
+Entered in the [make.fun best turn-based tactics game competition](https://make.fun/c/best-turn-based-tactics-game-20261214-1600).
+
+Every attack cracks the ice under both of you — break them through, do not fall with them.
+
+A turn-based tactics campaign on a thawing lake at sunset: 30 battles across
+6 lakes, 12 classes with 60 abilities, 48 combos, 20 foes, 6 bosses, and
+24 terrain rules. Ice integrity is printed in every forecast: damage, hit
+chance with reasons, combo, and the chain from hit to ice to fall — before
+you commit. Heavy units break thin ice; light units slide across it; fire
+melts it, cold refreezes it, and the lake thaws a little more every turn.
+
+## Play
+
+Open `game/index.html` in a desktop browser, or serve the folder:
+
+    node serve.mjs
+
+Mouse: select crew, move on highlighted ice, click a foe to attack with the
+chosen ability. Keys: 1-5 abilities, Tab cycles crew, Enter ends the turn,
+C codex, A atlas, L ledger, M menu, S sound.
+
+## Structure
+
+The source is split into one-task files under `game/src/`: data catalogues
+(classes, abilities, combos, foes, bosses, lakes, battles, terrain), the
+engine (forecast, cracking, falling, enemy intents), the isometric renderer
+(board strata, cel-shaded units, sunset world), scenes (menu, battle, codex,
+atlas, ledger), and UI panels.
+
+## Verify
+
+    node tools/selftest.mjs
+
+checks the catalogue counts, forecast arithmetic, ice cracking, falling,
+and a full simulated battle.
