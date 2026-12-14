@@ -1,56 +1,18 @@
+// Atlas thumbnail: a real little floe, terrain, cracks, prop, flag.
 import { makeRng } from '../engine/seeded-random-keeps-battles-fair.js';
+import { poly, seg } from './unit-body-coat-belt-and-boots.js';
 export function drawMiniBoard(ctx, cx, cy, battle, won) {
-  const rng = makeRng(battle.seed * 31 + 7);
-  const tw = 8;
-  const th = 4;
-  ctx.beginPath();
-  ctx.moveTo(cx - 6 * tw, cy);
-  ctx.lineTo(cx, cy + 6 * th);
-  ctx.lineTo(cx + 6 * tw, cy);
-  ctx.lineTo(cx + 6 * tw, cy + 11);
-  ctx.lineTo(cx, cy + 6 * th + 11);
-  ctx.lineTo(cx - 6 * tw, cy + 11);
-  ctx.closePath();
-  ctx.fillStyle = '#5ea6c6';
-  ctx.fill();
-  for (let y = 0; y < 6; y++) {
-    for (let x = 0; x < 7; x++) {
-      const px = cx + (x - y) * tw;
-      const py = cy - 5 * th + (x + y) * th;
-      const roll = rng();
-      const color = roll < 0.14 ? '#a8d0e6' : roll < 0.22 ? '#8fc0da' : roll < 0.3 ? '#e6f2f8' : '#c4e0ee';
-      ctx.beginPath();
-      ctx.moveTo(px, py - th);
-      ctx.lineTo(px + tw, py);
-      ctx.lineTo(px, py + th);
-      ctx.lineTo(px - tw, py);
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(90,150,180,0.55)';
-      ctx.lineWidth = 0.7;
-      ctx.stroke();
-      if (roll < 0.1) {
-        ctx.strokeStyle = 'rgba(30,80,120,0.8)';
-        ctx.beginPath();
-        ctx.moveTo(px - 8, py + 3);
-        ctx.lineTo(px, py);
-        ctx.lineTo(px + 9, py + 4);
-        ctx.stroke();
-      }
-    }
+  const rng = makeRng(battle.seed * 31 + 7), tw = 9.4, th = 4.7;
+  poly(ctx, [[cx - 6 * tw, cy], [cx, cy + 6 * th], [cx + 6 * tw, cy],
+    [cx + 6 * tw, cy + 13], [cx, cy + 6 * th + 13], [cx - 6 * tw, cy + 13]], '#4a8ab0');
+  poly(ctx, [[cx - 6 * tw, cy], [cx, cy + 6 * th], [cx, cy + 6 * th + 13], [cx - 6 * tw, cy + 13]], '#67a8c8');
+  for (let y = 0; y < 6; y++) for (let x = 0; x < 7; x++) {
+    const px = cx + (x - y) * tw, py = cy - 5 * th + (x + y) * th, roll = rng();
+    const color = roll < 0.13 ? '#7fb8d8' : roll < 0.24 ? '#a8d0e6' : roll < 0.34 ? '#eef7fb' : '#c8e4f2';
+    poly(ctx, [[px, py - th], [px + tw, py], [px, py + th], [px - tw, py]], color, 'rgba(80,140,180,0.6)', 0.8);
+    if (roll < 0.1) { seg(ctx, px - 8, py + 3, px, py, 1.4, 'rgba(24,70,110,0.85)'); seg(ctx, px, py, px + 9, py + 4, 1.4, 'rgba(24,70,110,0.85)'); }
+    if (roll > 0.93) poly(ctx, [[px - 4, py + 2], [px, py - 11], [px + 4, py + 2]], '#dff3fb'); // spire
   }
-  ctx.strokeStyle = '#4a3826';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - 5 * th);
-  ctx.lineTo(cx, cy - 5 * th - 13);
-  ctx.stroke();
-  ctx.fillStyle = won ? '#5fd68a' : '#e4572e';
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - 5 * th - 13);
-  ctx.lineTo(cx + 14, cy - 5 * th - 9);
-  ctx.lineTo(cx, cy - 5 * th - 5);
-  ctx.closePath();
-  ctx.fill();
+  seg(ctx, cx, cy - 5 * th, cx, cy - 5 * th - 16, 2.4, '#4a3826');
+  poly(ctx, [[cx, cy - 5 * th - 16], [cx + 16, cy - 5 * th - 11], [cx, cy - 5 * th - 6]], won ? '#5fd68a' : '#e4572e');
 }

@@ -1,75 +1,50 @@
+// Shore camp at building scale: tent, crate stack, barrels, sign, sled.
 import { text } from '../ui/text-styles-for-every-panel.js';
+import { poly, ell, seg } from './unit-body-coat-belt-and-boots.js';
+const shadow = (ctx, x, y, w) => ell(ctx, x + 6, y + 4, w, w * 0.2, 'rgba(10,40,60,0.4)');
 export function drawTent(ctx, x, y, s = 1) {
-  ctx.beginPath();
-  ctx.moveTo(x - 46 * s, y);
-  ctx.lineTo(x, y - 58 * s);
-  ctx.lineTo(x + 46 * s, y);
-  ctx.closePath();
-  ctx.fillStyle = '#e8dcc0';
-  ctx.fill();
-  ctx.strokeStyle = '#8a6d45';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x - 14 * s, y);
-  ctx.lineTo(x, y - 40 * s);
-  ctx.lineTo(x + 14 * s, y);
-  ctx.closePath();
-  ctx.fillStyle = '#5d4a30';
-  ctx.fill();
-  ctx.fillStyle = '#c1442e';
-  ctx.beginPath();
-  ctx.moveTo(x, y - 58 * s);
-  ctx.lineTo(x + 18 * s, y - 52 * s);
-  ctx.lineTo(x, y - 46 * s);
-  ctx.closePath();
-  ctx.fill();
+  shadow(ctx, x, y, 52 * s);
+  poly(ctx, [[x - 52 * s, y], [x, y - 68 * s], [x + 52 * s, y]], '#e8dcc0', '#8a6d45', 2.4);
+  poly(ctx, [[x, y - 68 * s], [x + 52 * s, y], [x + 14 * s, y]], '#c9b48c');
+  poly(ctx, [[x - 52 * s, y], [x, y - 68 * s], [x - 30 * s, y]], 'rgba(255,190,120,0.35)');
+  poly(ctx, [[x - 16 * s, y], [x, y - 46 * s], [x + 16 * s, y]], '#4a3826');
+  poly(ctx, [[x - 16 * s, y], [x, y - 46 * s], [x - 4 * s, y]], '#ffcf6e');
+  seg(ctx, x, y - 68 * s, x, y - 84 * s, 3, '#6e4a26');
+  poly(ctx, [[x, y - 84 * s], [x + 22 * s, y - 78 * s], [x, y - 71 * s]], '#c1442e');
+  for (const d of [-1, 1]) seg(ctx, x + d * 40 * s, y - 16 * s, x + d * 58 * s, y, 2, 'rgba(90,70,45,0.8)');
 }
 export function drawCrate(ctx, x, y, s = 1) {
-  ctx.fillStyle = '#b07a45';
-  ctx.fillRect(x - 15 * s, y - 26 * s, 30 * s, 26 * s);
-  ctx.strokeStyle = '#6e4a26';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(x - 15 * s, y - 26 * s, 30 * s, 26 * s);
-  ctx.beginPath();
-  ctx.moveTo(x - 15 * s, y - 26 * s); ctx.lineTo(x + 15 * s, y);
-  ctx.moveTo(x + 15 * s, y - 26 * s); ctx.lineTo(x - 15 * s, y);
-  ctx.stroke();
+  shadow(ctx, x, y, 20 * s);
+  ctx.fillStyle = '#b07a45'; ctx.fillRect(x - 17 * s, y - 30 * s, 34 * s, 30 * s);
+  ctx.fillStyle = '#96652f'; ctx.fillRect(x + 4 * s, y - 30 * s, 13 * s, 30 * s);
+  ctx.strokeStyle = '#6e4a26'; ctx.lineWidth = 2.2; ctx.strokeRect(x - 17 * s, y - 30 * s, 34 * s, 30 * s);
+  seg(ctx, x - 17 * s, y - 30 * s, x + 17 * s, y, 2.2, '#6e4a26');
+  seg(ctx, x + 17 * s, y - 30 * s, x - 17 * s, y, 2.2, '#6e4a26');
+  ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillRect(x - 17 * s, y - 33 * s, 34 * s, 4 * s);
 }
 export function drawBarrel(ctx, x, y, s = 1) {
-  ctx.beginPath();
-  ctx.ellipse(x, y - 16 * s, 14 * s, 17 * s, 0, 0, Math.PI * 2);
-  ctx.fillStyle = '#8f5a2a';
-  ctx.fill();
-  ctx.strokeStyle = '#5d3a18';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.strokeStyle = '#3a3a42';
-  for (const dy of [-26, -16, -6]) {
-    ctx.beginPath();
-    ctx.ellipse(x, y + dy * s, 14 * s, 4 * s, 0, 0, Math.PI);
-    ctx.stroke();
-  }
+  shadow(ctx, x, y, 17 * s);
+  ell(ctx, x, y - 19 * s, 16 * s, 20 * s, '#8f5a2a');
+  ell(ctx, x - 5 * s, y - 22 * s, 7 * s, 15 * s, '#a8763e');
+  ctx.strokeStyle = '#3a3a42'; ctx.lineWidth = 2.6;
+  for (const dy of [-30, -19, -8]) { ctx.beginPath(); ctx.ellipse(x, y + dy * s, 16 * s, 4.6 * s, 0, 0, Math.PI); ctx.stroke(); }
+  ell(ctx, x, y - 38 * s, 13 * s, 4 * s, '#c9a876');
 }
 export function drawThinIceSign(ctx, x, y) {
-  ctx.fillStyle = '#6e4a26';
-  ctx.fillRect(x - 3, y - 34, 6, 36);
-  ctx.fillStyle = '#a8763e';
-  ctx.fillRect(x - 34, y - 58, 68, 26);
-  ctx.strokeStyle = '#5d3a18';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(x - 34, y - 58, 68, 26);
-  text(ctx, 'THIN ICE', x, y - 45, 12, '#2e1f0e', 'center', 900);
+  shadow(ctx, x, y, 26);
+  ctx.fillStyle = '#6e4a26'; ctx.fillRect(x - 3.4, y - 44, 6.8, 46);
+  ctx.fillStyle = '#b07a45'; ctx.fillRect(x - 40, y - 74, 80, 32);
+  ctx.strokeStyle = '#5d3a18'; ctx.lineWidth = 2.4; ctx.strokeRect(x - 40, y - 74, 80, 32);
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(x - 40, y - 78, 80, 5);
+  text(ctx, 'THIN ICE', x, y - 58, 15, '#2e1f0e', 'center', 900);
 }
-export function drawSled(ctx, x, y) {
-  ctx.strokeStyle = '#7a4a26';
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(x - 34, y); ctx.lineTo(x + 30, y);
-  ctx.quadraticCurveTo(x + 44, y - 2, x + 42, y - 14);
-  ctx.stroke();
-  ctx.fillStyle = '#a8763e';
-  ctx.fillRect(x - 30, y - 16, 58, 8);
-  ctx.fillStyle = '#c1442e';
-  ctx.fillRect(x - 22, y - 30, 34, 14);
+export function drawSled(ctx, x, y, s = 1) {
+  shadow(ctx, x, y, 44 * s);
+  ctx.strokeStyle = '#7a4a26'; ctx.lineWidth = 4.4 * s; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x - 42 * s, y); ctx.lineTo(x + 36 * s, y);
+  ctx.quadraticCurveTo(x + 54 * s, y - 2 * s, x + 52 * s, y - 18 * s); ctx.stroke();
+  ctx.fillStyle = '#a8763e'; ctx.fillRect(x - 38 * s, y - 20 * s, 72 * s, 9 * s);
+  ctx.fillStyle = '#c1442e'; ctx.fillRect(x - 28 * s, y - 38 * s, 42 * s, 19 * s);
+  ctx.fillStyle = '#e8dcc0'; ctx.fillRect(x - 28 * s, y - 38 * s, 42 * s, 6 * s);
+  seg(ctx, x + 40 * s, y - 14 * s, x + 62 * s, y - 30 * s, 2.6, '#c9a876');
 }

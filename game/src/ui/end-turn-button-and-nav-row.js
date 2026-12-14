@@ -5,13 +5,13 @@ import { fallThreshold } from '../engine/small-numbers-clamped-and-formatted.js'
 export function drawEndTurnAndNav(ctx) {
   const nav = [['MENU', 'menu'], ['CODEX', 'codex'], ['ATLAS', 'atlas'], ['LEDGER', 'ledger']];
   nav.forEach(([label, action], i) => {
-    button(ctx, PANEL_X + i * 66, 538, 62, 26, label, action, { size: 11, fill: '#12344a', top: '#1b4a66' });
+    button(ctx, PANEL_X + i * 63, 538, 59, 26, label, action, { size: 10.5, fill: '#12344a', top: '#1b4a66' });
   });
   const ready = crewAlive().filter((u) => !u.acted).length;
   const target = targetUnit();
   let sub = `${ready} crew still to act`;
   if (target && tileAt(target.x, target.y).ice <= fallThreshold(target.weight) + 21) {
-    sub += ` · ${target.short} falls`;
+    sub = `${ready} to act · ${target.short} falls`;
   }
   if (G.phase === 'over') {
     button(ctx, PANEL_X, 570, PANEL_W, 60, G.message.includes('VICTORY') ? 'NEXT BATTLE' : 'TRY AGAIN',

@@ -46,8 +46,9 @@ function paintAtlas(ctx, w, h) {
     const boss = foeById(lake.boss);
     text(ctx, boss.name, x + 78, 566, boss.name.length > 18 ? 10.5 : 12, '#ffb3a7', 'center', 900);
   });
+  panel(ctx, 262, 600, 500, 30, 'rgba(8,28,44,0.92)', '#5ea6c6');
   text(ctx, 'Click a thumbnail to sail there. Every lake ends with a boss.',
-    512, 616, 13, '#ffffff', 'center', 700);
+    512, 615, 13, '#ffffff', 'center', 700);
 }
 export function drawAtlas(ctx, w, h) {
   const s = G.stats, sig = `${G.progress.wonBattles}|${s.drowned}|${s.saved}|${s.score}|${G.lake?.id}`;

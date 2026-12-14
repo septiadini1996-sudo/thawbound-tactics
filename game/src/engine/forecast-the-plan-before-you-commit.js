@@ -27,8 +27,8 @@ export function forecast(attacker, ability, target) {
   const kill = ability.dmg[0] >= target.hp ? 100 : ability.dmg[1] >= target.hp ? 45 : 0;
   const inRange = d >= ability.range[0] && d <= ability.range[1] || ability.range[1] === 0;
   const chain = falls
-    ? `HIT → ICE ${iceBefore}→${iceAfter}% → ${target.short} FALLS`
-    : `HIT → ICE ${iceBefore}→${iceAfter}% → ${target.short} HOLDS`;
+    ? `HIT → ICE ${iceBefore}→${iceAfter}% → ${target.short} FALLS → OBJECTIVE DONE`
+    : `HIT → ICE ${iceBefore}→${iceAfter}% → ${target.short} HOLDS → ICE ${ownBefore}→${ownAfter}% UNDER YOU`;
   return {
     dmg: ability.dmg, hit, kill, reasons, combo, iceBefore, iceAfter,
     ownBefore, ownAfter, falls, ownFalls, inRange, distance: d, chain,

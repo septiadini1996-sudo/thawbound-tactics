@@ -1,23 +1,25 @@
+// Every foe telegraphs its next move; the log keeps the story short.
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { panel } from './panels-pills-and-bars.js';
 import { text } from './text-styles-for-every-panel.js';
 import { PANEL_X, PANEL_W } from './unit-card-in-the-right-panel.js';
 import { allIntents } from '../engine/foe-intents-shown-before-they-act.js';
 export function drawIntentsAndLog(ctx) {
-  const y = 318;
-  panel(ctx, PANEL_X, y, PANEL_W, 128);
-  text(ctx, 'FOE INTENTS · NEXT', PANEL_X + 16, y + 20, 14, '#ffd166', 'left', 900);
+  const y = 334, X = PANEL_X;
+  panel(ctx, X, y, PANEL_W, 196);
+  text(ctx, 'FOE INTENTS · NEXT', X + 16, y + 21, 14, '#ffd166', 'left', 900);
   allIntents().slice(0, 4).forEach((intent, i) => {
-    const yy = y + 44 + i * 22;
-    text(ctx, intent.foe.name, PANEL_X + 16, yy, 13, '#ffffff', 'left', 900);
-    text(ctx, intent.text, PANEL_X + 78, yy, intent.text.length > 16 ? 11 : 12.5, '#cfe8f2', 'left', 700);
-    if (intent.dmg) text(ctx, `-${intent.dmg}`, PANEL_X + PANEL_W - 16, yy, 13, '#ffb3a7', 'right', 900);
+    const yy = y + 46 + i * 24;
+    ctx.beginPath(); ctx.arc(X + 22, yy, 7, 0, Math.PI * 2);
+    ctx.fillStyle = intent.foe.color; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.3; ctx.stroke();
+    text(ctx, intent.foe.name, X + 36, yy, 13, '#ffffff', 'left', 900);
+    text(ctx, intent.text, X + 104, yy, intent.text.length > 15 ? 10.5 : 12, '#cfe8f2', 'left', 700);
+    if (intent.dmg) text(ctx, `-${intent.dmg}`, X + PANEL_W - 14, yy, 14, '#ffb3a7', 'right', 900);
   });
-  const logY = 454;
-  panel(ctx, PANEL_X, logY, PANEL_W, 78);
-  text(ctx, 'BATTLE LOG', PANEL_X + 16, logY + 18, 13, '#ffd166', 'left', 900);
-  G.log.slice(0, 2).forEach((line, i) => {
-    const shown = line.length > 38 ? `${line.slice(0, 37)}…` : line;
-    text(ctx, shown, PANEL_X + 16, logY + 40 + i * 20, 12.5, '#ffffff', 'left', 600);
-  });
+  ctx.strokeStyle = 'rgba(127,196,216,0.4)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(X + 16, y + 140); ctx.lineTo(X + PANEL_W - 16, y + 140); ctx.stroke();
+  text(ctx, 'BATTLE LOG', X + 16, y + 156, 12.5, '#ffd166', 'left', 900);
+  G.log.slice(0, 2).forEach((line, i) =>
+    text(ctx, line.length > 36 ? `${line.slice(0, 35)}…` : line, X + 16, y + 176 + i * 17, 12, '#ffffff', 'left', 600));
 }

@@ -1,38 +1,23 @@
+// Open water around the floe: sun path, drifting ice, dark depth.
+import { ell, seg } from './unit-body-coat-belt-and-boots.js';
 export function drawWater(ctx, w, h, water, time) {
-  const horizon = 300;
-  const grad = ctx.createLinearGradient(0, horizon, 0, h);
-  grad.addColorStop(0, water);
-  grad.addColorStop(1, '#0a3448');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, horizon, w, h - horizon);
-  for (let i = 0; i < 24; i++) {
-    const yy = horizon + 12 + i * 9;
-    const spread = 26 + i * 3.4;
-    const xx = w * 0.36 + Math.sin(time * 1.6 + i * 1.9) * spread * 0.4;
-    const len = 16 + ((i * 37) % 44);
-    ctx.strokeStyle = `rgba(255,${176 + (i % 4) * 12},92,${0.5 - i * 0.011})`;
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(xx - len / 2, yy);
-    ctx.lineTo(xx + len / 2, yy);
-    ctx.stroke();
+  const hz = 292, g = ctx.createLinearGradient(0, hz, 0, h);
+  g.addColorStop(0, water); g.addColorStop(0.35, '#0e4258'); g.addColorStop(1, '#072a3e');
+  ctx.fillStyle = g; ctx.fillRect(0, hz, w, h - hz);
+  ell(ctx, w * 0.36, hz + 8, 210, 12, 'rgba(255,190,110,0.35)');
+  for (let i = 0; i < 26; i++) { // sun glitter path widening toward viewer
+    const yy = hz + 14 + i * 12, spread = 20 + i * 4.6;
+    const xx = w * 0.36 + Math.sin(time * 1.7 + i * 1.9) * spread * 0.42;
+    seg(ctx, xx - 14 - (i % 4) * 7, yy, xx + 14 + (i % 4) * 7, yy, 2.6,
+      `rgba(255,${182 + (i % 4) * 12},96,${0.52 - i * 0.014})`);
   }
-  ctx.fillStyle = 'rgba(220,240,248,0.85)';
-  for (let i = 0; i < 16; i++) {
-    const fx = (i * 211 + 60 + Math.sin(time * 0.4 + i) * 6) % w;
-    const fy = horizon + 26 + ((i * 83) % 300);
-    ctx.beginPath();
-    ctx.ellipse(fx, fy, 10 + (i % 4) * 5, 3.4, 0, 0, Math.PI * 2);
-    ctx.fill();
+  for (let i = 0; i < 20; i++) { // floes with thickness and a lit rim
+    const fx = (i * 211 + 46) % w, fy = hz + 30 + ((i * 83) % 310), fw = 13 + (i % 4) * 8;
+    ell(ctx, fx, fy + 3, fw, fw * 0.3, 'rgba(70,140,175,0.8)');
+    ell(ctx, fx, fy, fw, fw * 0.3, 'rgba(224,242,250,0.92)');
+    ell(ctx, fx - fw * 0.3, fy - 1.6, fw * 0.45, fw * 0.15, 'rgba(255,255,255,0.95)');
   }
-  ctx.strokeStyle = 'rgba(160,215,235,0.35)';
-  ctx.lineWidth = 1.6;
-  for (let i = 0; i < 18; i++) {
-    const rx = (i * 167 + 30) % w;
-    const ry = horizon + 18 + ((i * 61) % 320);
-    ctx.beginPath();
-    ctx.moveTo(rx, ry);
-    ctx.lineTo(rx + 22 + (i % 3) * 12, ry);
-    ctx.stroke();
-  }
+  for (let i = 0; i < 22; i++)
+    seg(ctx, (i * 167 + 24) % w, hz + 22 + ((i * 61) % 320),
+      (i * 167 + 24) % w + 26 + (i % 3) * 14, hz + 22 + ((i * 61) % 320), 1.7, 'rgba(160,215,235,0.32)');
 }

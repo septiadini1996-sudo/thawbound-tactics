@@ -1,18 +1,23 @@
-import { selectedUnit, targetUnit, tileAt } from '../engine/game-state-holds-the-whole-lake.js';
-import { panel, bar } from './panels-pills-and-bars.js';
+// Aim callout pinned to the target tile: damage, hit, consequence.
+import { selectedUnit, targetUnit } from '../engine/game-state-holds-the-whole-lake.js';
+import { pill } from './panels-pills-and-bars.js';
 import { text } from './text-styles-for-every-panel.js';
 import { currentAbility } from '../engine/player-clicks-select-move-and-attack.js';
 import { forecast } from '../engine/forecast-the-plan-before-you-commit.js';
-import { iceLabel } from '../engine/small-numbers-clamped-and-formatted.js';
+import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 export function drawIceMeter(ctx) {
-  const u = selectedUnit();
-  const target = targetUnit();
+  const u = selectedUnit(), target = targetUnit();
   if (!u || !target) return;
-  const fc = forecast(u, currentAbility(u), target);
-  const tile = tileAt(target.x, target.y);
-  panel(ctx, 10, 384, 196, 80);
-  text(ctx, `ICE UNDER ${target.short}`, 22, 402, 13, '#b8f1ff', 'left', 900);
-  text(ctx, `${fc.iceBefore}% → ${fc.iceAfter}%`, 22, 428, 24, '#ffd166', 'left', 900);
-  bar(ctx, 22, 442, 172, 8, fc.iceAfter / 100, fc.falls ? '#ff7a5c' : '#5ea6c6');
-  text(ctx, fc.falls ? 'END OF TURN: FALLS' : `${iceLabel(tile.ice)} · HOLDS`, 22, 458, 11.5, '#ffffff', 'left', 800);
+  const ability = currentAbility(u), fc = forecast(u, ability, target);
+  const c = tileCenter(target.x, target.y);
+  const px = Math.min(596, Math.max(16, c.x + 44)), py = Math.max(84, c.y - 34);
+  ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 2.6; ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.moveTo(px, py + 22); ctx.lineTo(c.x + 18, c.y + 4); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.ellipse(c.x, c.y + 8, 42, 21, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 3; ctx.stroke();
+  pill(ctx, px, py, 158, 46, 'rgba(96,26,18,0.96)', '#ffb3a7');
+  text(ctx, `${ability.dmg[0]}-${ability.dmg[1]} · ${fc.hit}%`, px + 79, py + 16, 19, '#ffffff', 'center', 900);
+  text(ctx, fc.falls ? `then ${target.short} FALLS` : `ice ${fc.iceBefore}% → ${fc.iceAfter}%`,
+    px + 79, py + 35, 12.5, '#ffd166', 'center', 900);
 }

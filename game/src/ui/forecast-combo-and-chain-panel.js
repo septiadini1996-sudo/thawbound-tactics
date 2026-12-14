@@ -1,3 +1,4 @@
+// The PLAN before you commit: big numbers, combo, chain to the end.
 import { G, selectedUnit, targetUnit } from '../engine/game-state-holds-the-whole-lake.js';
 import { panel, pill } from './panels-pills-and-bars.js';
 import { text } from './text-styles-for-every-panel.js';
@@ -5,48 +6,44 @@ import { PANEL_X, PANEL_W } from './unit-card-in-the-right-panel.js';
 import { currentAbility } from '../engine/player-clicks-select-move-and-attack.js';
 import { forecast } from '../engine/forecast-the-plan-before-you-commit.js';
 export function drawForecastPanel(ctx) {
-  const y = 106;
-  panel(ctx, PANEL_X, y, PANEL_W, 204);
-  const u = selectedUnit();
-  const target = targetUnit();
+  const y = 112, X = PANEL_X;
+  panel(ctx, X, y, PANEL_W, 214);
+  const u = selectedUnit(), target = targetUnit();
   if (G.lastMiss) {
-    text(ctx, G.lastMiss.title, PANEL_X + 16, y + 24, 18, '#ffb3a7', 'left', 900);
-    text(ctx, G.lastMiss.flavour, PANEL_X + 16, y + 48, 13, '#ffffff', 'left', 600);
+    text(ctx, G.lastMiss.title, X + 16, y + 26, 18, '#ffb3a7', 'left', 900);
+    text(ctx, G.lastMiss.flavour, X + 16, y + 52, 13, '#ffffff', 'left', 600);
     G.lastMiss.lines.slice(0, 5).forEach(([label, value], i) => {
-      text(ctx, label, PANEL_X + 16, y + 76 + i * 24, 13, '#cfe8f2', 'left', 700);
-      text(ctx, value, PANEL_X + PANEL_W - 16, y + 76 + i * 24, 13, '#ffd166', 'right', 900);
+      text(ctx, label, X + 16, y + 84 + i * 26, 13, '#cfe8f2', 'left', 700);
+      text(ctx, value, X + PANEL_W - 16, y + 84 + i * 26, 13, '#ffd166', 'right', 900);
     });
     return;
   }
   if (!u || !target) {
-    text(ctx, 'FORECAST', PANEL_X + 16, y + 24, 16, '#ffd166', 'left', 900);
-    text(ctx, 'Pick crew, then a foe.', PANEL_X + 16, y + 52, 13, '#ffffff', 'left', 600);
+    text(ctx, 'FORECAST', X + 16, y + 26, 16, '#ffd166', 'left', 900);
+    text(ctx, 'Pick crew, then a foe.', X + 16, y + 56, 13, '#ffffff', 'left', 600);
     return;
   }
-  const ability = currentAbility(u);
-  const fc = forecast(u, ability, target);
-  text(ctx, `FORECAST · ${ability.name}`, PANEL_X + 16, y + 22, 15, '#ffd166', 'left', 900);
-  const dmgText = ability.dmg[0] === ability.dmg[1] ? `${ability.dmg[0]}` : `${ability.dmg[0]}-${ability.dmg[1]}`;
-  text(ctx, dmgText, PANEL_X + 16, y + 58, 34, '#ffffff', 'left', 900);
-  text(ctx, `${fc.hit}%`, PANEL_X + 118, y + 58, 34, '#5fd68a', 'left', 900);
-  text(ctx, `${fc.kill}%`, PANEL_X + PANEL_W - 16, y + 58, 34, '#ffffff', 'right', 900);
-  text(ctx, 'DMG', PANEL_X + 16, y + 82, 11, '#9fcbe2', 'left', 800);
-  text(ctx, 'HIT', PANEL_X + 118, y + 82, 11, '#9fcbe2', 'left', 800);
-  text(ctx, 'KILL', PANEL_X + PANEL_W - 16, y + 82, 11, '#9fcbe2', 'right', 800);
+  const ability = currentAbility(u), fc = forecast(u, ability, target);
+  text(ctx, `FORECAST · ${ability.name}`, X + 16, y + 23, 14, '#ffd166', 'left', 900);
+  const dmg = ability.dmg[0] === ability.dmg[1] ? `${ability.dmg[0]}` : `${ability.dmg[0]}-${ability.dmg[1]}`;
+  text(ctx, dmg, X + 16, y + 62, 38, '#ffffff', 'left', 900);
+  text(ctx, `${fc.hit}%`, X + 96, y + 62, 38, '#5fd68a', 'left', 900);
+  text(ctx, `${fc.kill}%`, X + PANEL_W - 16, y + 62, 38, '#ffffff', 'right', 900);
+  text(ctx, 'DMG', X + 16, y + 90, 11, '#9fcbe2', 'left', 800);
+  text(ctx, 'HIT', X + 96, y + 90, 11, '#9fcbe2', 'left', 800);
+  text(ctx, 'KILL', X + PANEL_W - 16, y + 90, 11, '#9fcbe2', 'right', 800);
   fc.reasons.slice(0, 2).forEach(([label, value], i) => {
-    text(ctx, label, PANEL_X + 16, y + 102 + i * 19, 13, '#ffffff', 'left', 700);
-    text(ctx, value, PANEL_X + PANEL_W - 16, y + 102 + i * 19, 13,
+    text(ctx, label, X + 16, y + 110 + i * 19, 13, '#ffffff', 'left', 700);
+    text(ctx, value, X + PANEL_W - 16, y + 110 + i * 19, 13,
       value.startsWith('+') ? '#5fd68a' : '#ffb3a7', 'right', 900);
   });
-  const comboY = y + 140;
-  if (fc.combo) {
-    pill(ctx, PANEL_X + 12, comboY, PANEL_W - 24, 26, 'rgba(20,90,50,0.95)', '#5fd68a');
-    text(ctx, `COMBO: ${fc.combo.name} +${fc.combo.bonus}`, PANEL_X + PANEL_W / 2, comboY + 13, 12.5, '#d8ffd8', 'center', 900);
-  } else {
-    pill(ctx, PANEL_X + 12, comboY, PANEL_W - 24, 26, 'rgba(30,60,84,0.9)', '#5ea6c6');
-    text(ctx, `PLAN: ${ability.desc}`, PANEL_X + PANEL_W / 2, comboY + 13, 11.5, '#cfe8f2', 'center', 800);
-  }
-  pill(ctx, PANEL_X + 12, comboY + 32, PANEL_W - 24, 30, 'rgba(96,64,10,0.95)', '#ffd166');
-  text(ctx, `CHAIN: ${fc.chain}`, PANEL_X + PANEL_W / 2, comboY + 47, 10.5, '#ffe9b8', 'center', 900);
-  if (!fc.inRange) text(ctx, 'OUT OF RANGE', PANEL_X + PANEL_W / 2, y + 196, 12, '#ffb3a7', 'center', 900);
+  pill(ctx, X + 12, y + 140, PANEL_W - 24, 27, fc.combo ? 'rgba(18,86,48,0.95)' : 'rgba(28,58,82,0.92)',
+    fc.combo ? '#5fd68a' : '#5ea6c6');
+  text(ctx, fc.combo ? `COMBO: ${fc.combo.name} +${fc.combo.bonus}` : `PLAN: ${ability.desc}`,
+    X + PANEL_W / 2, y + 154, 12, fc.combo ? '#d8ffd8' : '#cfe8f2', 'center', 900);
+  pill(ctx, X + 12, y + 173, PANEL_W - 24, 33, 'rgba(96,62,8,0.96)', '#ffd166');
+  const parts = fc.chain.split(' → ');
+  text(ctx, `CHAIN: ${parts.slice(0, 2).join(' → ')} →`, X + PANEL_W / 2, y + 183, 12.5, '#ffe9b8', 'center', 900);
+  text(ctx, parts.slice(2).join(' → '), X + PANEL_W / 2, y + 198, 12.5, '#ffd166', 'center', 900);
+  if (!fc.inRange) text(ctx, 'OUT OF RANGE', X + PANEL_W / 2, y + 90, 12, '#ffb3a7', 'center', 900);
 }
