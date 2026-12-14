@@ -7,12 +7,12 @@ import { panel } from '../ui/panels-pills-and-bars.js';
 import { text, textShadow } from '../ui/text-styles-for-every-panel.js';
 import { button } from '../ui/buttons-that-register-their-clicks.js';
 import { registerButton } from '../engine/click-regions-registered-while-drawing.js';
-export function drawAtlas(ctx, w, h) {
+import { blitCachedLayer } from '../draw/cached-lake-layers-keep-sixty-frames.js';
+function paintAtlas(ctx, w, h) {
   drawWorld(ctx, w, h, { props: false });
   textShadow(ctx, 'ATLAS · 6 LAKES · 30 BATTLES', 512, 40, 34, '#ffd166', 'center', 900);
   text(ctx, `${G.progress.wonBattles.length}/30 battles won · ${G.stats.drowned} foes through the ice · ${G.stats.saved} crew saved · score ${G.stats.score}`,
     512, 72, 15, '#ffffff', 'center', 800);
-  button(ctx, 896, 18, 110, 34, '← MENU', 'menu', { size: 13 });
   LAKES.forEach((lake, li) => {
     const x = 18 + li * 166;
     panel(ctx, x, 92, 156, 500, 'rgba(8,28,44,0.88)', '#5ea6c6');
@@ -35,7 +35,6 @@ export function drawAtlas(ctx, w, h) {
         ctx.stroke();
         ctx.setLineDash([]);
       }
-      registerButton(x + 8, cy - 48, 140, 96, `battle${battle.n}`, battle.name);
     });
     battles.forEach((battle, bi) => {
       const cy = 180 + bi * 73;
@@ -49,4 +48,11 @@ export function drawAtlas(ctx, w, h) {
   });
   text(ctx, 'Click a thumbnail to sail there. Every lake ends with a boss.',
     512, 616, 13, '#ffffff', 'center', 700);
+}
+export function drawAtlas(ctx, w, h) {
+  const s = G.stats, sig = `${G.progress.wonBattles}|${s.drowned}|${s.saved}|${s.score}|${G.lake?.id}`;
+  blitCachedLayer(ctx, 'atlas', sig, w, h, (layer) => paintAtlas(layer, w, h));
+  button(ctx, 896, 18, 110, 34, '← MENU', 'menu', { size: 13 });
+  LAKES.forEach((lake, li) => BATTLES.filter((b) => b.lake === lake.id)
+    .forEach((b, bi) => registerButton(26 + li * 166, 132 + bi * 73, 140, 96, `battle${b.n}`, b.name)));
 }
