@@ -11,7 +11,7 @@ const FOE_LOOK = {
   runner: { hat: 'cap', weapon: 'hook', beard: false },
 };
 export function unitScale(unit) {
-  return unit.boss ? 1.34 : unit.weight >= 4 ? 1.24 : unit.weight <= 1 ? 1.0 : 1.1;
+  return unit.boss ? 1.42 : unit.weight >= 4 ? 1.34 : unit.weight <= 1 ? 1.08 : 1.18;
 }
 export function drawUnitAt(ctx, unit, x, y, s, time, opts = {}) {
   const silhouette = !!opts.silhouette;

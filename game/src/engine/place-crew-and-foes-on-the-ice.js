@@ -1,8 +1,8 @@
 import { CLASSES } from '../data/catalog-classes-and-abilities.js';
 import { foeById } from '../data/catalog-foes-bosses-lakes.js';
 import { crewForBattle } from './crew-rotation-across-the-campaign.js';
-export const CREW_SLOTS = [[0, 2], [2, 1], [5, 2], [1, 4]];
-export const FOE_SLOTS = [[3, 3], [2, 3], [5, 1], [1, 5], [6, 2], [3, 0]];
+export const CREW_SLOTS = [[0, 3], [4, 4], [6, 5], [2, 1]];
+export const FOE_SLOTS = [[5, 2], [1, 3], [5, 0], [0, 5], [3, 1], [1, 2]];
 let nextId = 1;
 function baseUnit(side, def, x, y) {
   return {

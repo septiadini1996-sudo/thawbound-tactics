@@ -25,8 +25,7 @@ export function buildTiles(battle, rng) {
     }
     tiles.push(row);
   }
-  // A few props the plan must walk around, never on spawn tiles.
-  const spots = [[0, 0], [6, 0], [0, 5], [6, 5], [3, 0], [6, 3]];
+  const spots = [[0, 0], [6, 3], [3, 0], [6, 0], [0, 2], [4, 0]];
   spots.forEach(([x, y], i) => {
     if (rng() < 0.85) tiles[y][x].prop = PROP_IDS[(battle.seed + i) % PROP_IDS.length];
   });

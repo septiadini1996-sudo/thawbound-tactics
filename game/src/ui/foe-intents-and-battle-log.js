@@ -10,7 +10,7 @@ export function drawIntentsAndLog(ctx) {
   allIntents().slice(0, 4).forEach((intent, i) => {
     const yy = y + 44 + i * 22;
     text(ctx, intent.foe.name, PANEL_X + 16, yy, 13, '#ffffff', 'left', 900);
-    text(ctx, intent.text, PANEL_X + 92, yy, intent.text.length > 18 ? 11 : 12.5, '#cfe8f2', 'left', 700);
+    text(ctx, intent.text, PANEL_X + 78, yy, intent.text.length > 16 ? 11 : 12.5, '#cfe8f2', 'left', 700);
     if (intent.dmg) text(ctx, `-${intent.dmg}`, PANEL_X + PANEL_W - 16, yy, 13, '#ffb3a7', 'right', 900);
   });
   const logY = 454;

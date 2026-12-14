@@ -21,8 +21,8 @@ export function drawCodex(ctx, w, h) {
     const x = 58 + i * 82;
     const selected = i === G.codexClass;
     ctx.beginPath(); ctx.ellipse(x, 262, 34, 10, 0, 0, Math.PI * 2);
-    ctx.fillStyle = selected ? 'rgba(255,209,102,0.85)' : 'rgba(240,220,190,0.55)'; ctx.fill();
-    drawUnitAt(ctx, asUnit(cls), x, 262, 0.82, G.time, { silhouette: !selected, hp: false });
+    ctx.fillStyle = selected ? 'rgba(255,209,102,0.9)' : 'rgba(240,220,190,0.32)'; ctx.fill();
+    drawUnitAt(ctx, asUnit(cls), x, 262, selected ? 0.95 : 0.84, G.time, { hp: false });
     text(ctx, cls.short, x, 282, 11, selected ? '#ffd166' : '#ffffff', 'center', 900);
     text(ctx, weightDots(cls.weight), x, 298, 11, '#ffd166', 'center', 900);
     registerButton(x - 38, 140, 76, 168, `codex${i}`, cls.name);

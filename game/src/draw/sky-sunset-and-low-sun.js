@@ -18,7 +18,7 @@ export function drawSky(ctx, w, h, palette, time) {
   ctx.fillStyle = '#ffd98a';
   ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,0.8)';
-  for (let i = 0; i < 46; i++) {
+  for (let i = 0; i < 34; i++) {
     const sx = (i * 173 + 41) % w;
     const sy = (i * 97 + 13) % Math.floor(h * 0.34);
     const tw = 0.5 + 0.5 * Math.sin(time * 2 + i);

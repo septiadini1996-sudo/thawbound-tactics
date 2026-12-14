@@ -24,14 +24,12 @@ function sideFace(ctx, a, b, colors) {
 }
 export function drawBoardSides(ctx, time) {
   const { right, bottom, left } = boardOutline();
-  // Soft shadow on the water.
   ctx.beginPath();
   ctx.ellipse(372, bottom.y + BOARD_DEPTH + 16, 330, 42, 0, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(6,40,58,0.45)';
   ctx.fill();
   sideFace(ctx, left, bottom, ['#9fd0e4', '#7fbcd8', '#5ea6c6', '#478fb2']);
   sideFace(ctx, bottom, right, ['#7fbcd8', '#5ea6c6', '#478fb2', '#35779c']);
-  // Strata lines and icicles along both front edges.
   ctx.strokeStyle = 'rgba(230,246,252,0.55)';
   ctx.lineWidth = 1.6;
   for (const [a, b] of [[left, bottom], [bottom, right]]) {
@@ -43,8 +41,8 @@ export function drawBoardSides(ctx, time) {
       ctx.stroke();
     }
     ctx.fillStyle = 'rgba(220,242,250,0.9)';
-    for (let i = 0; i < 14; i++) {
-      const t = (i + 0.5) / 14;
+    for (let i = 0; i < 11; i++) {
+      const t = (i + 0.5) / 11;
       const ix = a.x + (b.x - a.x) * t;
       const iy = a.y + (b.y - a.y) * t + BOARD_DEPTH;
       const len = 8 + ((i * 29) % 14) + Math.sin(time * 2 + i) * 1.5;

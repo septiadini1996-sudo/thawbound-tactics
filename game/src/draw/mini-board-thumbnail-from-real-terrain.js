@@ -1,16 +1,15 @@
 import { makeRng } from '../engine/seeded-random-keeps-battles-fair.js';
 export function drawMiniBoard(ctx, cx, cy, battle, won) {
   const rng = makeRng(battle.seed * 31 + 7);
-  const tw = 9;
-  const th = 4.5;
-  // Side thickness first.
+  const tw = 8;
+  const th = 4;
   ctx.beginPath();
   ctx.moveTo(cx - 6 * tw, cy);
   ctx.lineTo(cx, cy + 6 * th);
   ctx.lineTo(cx + 6 * tw, cy);
-  ctx.lineTo(cx + 6 * tw, cy + 13);
-  ctx.lineTo(cx, cy + 6 * th + 13);
-  ctx.lineTo(cx - 6 * tw, cy + 13);
+  ctx.lineTo(cx + 6 * tw, cy + 11);
+  ctx.lineTo(cx, cy + 6 * th + 11);
+  ctx.lineTo(cx - 6 * tw, cy + 11);
   ctx.closePath();
   ctx.fillStyle = '#5ea6c6';
   ctx.fill();
@@ -19,7 +18,7 @@ export function drawMiniBoard(ctx, cx, cy, battle, won) {
       const px = cx + (x - y) * tw;
       const py = cy - 5 * th + (x + y) * th;
       const roll = rng();
-      const color = roll < 0.14 ? '#8fc6de' : roll < 0.22 ? '#5ea6c6' : roll < 0.3 ? '#eef7fb' : '#cfe8f2';
+      const color = roll < 0.14 ? '#a8d0e6' : roll < 0.22 ? '#8fc0da' : roll < 0.3 ? '#e6f2f8' : '#c4e0ee';
       ctx.beginPath();
       ctx.moveTo(px, py - th);
       ctx.lineTo(px + tw, py);
@@ -41,18 +40,17 @@ export function drawMiniBoard(ctx, cx, cy, battle, won) {
       }
     }
   }
-  // Flag on the summit tile.
   ctx.strokeStyle = '#4a3826';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(cx, cy - 5 * th);
-  ctx.lineTo(cx, cy - 5 * th - 20);
+  ctx.lineTo(cx, cy - 5 * th - 13);
   ctx.stroke();
   ctx.fillStyle = won ? '#5fd68a' : '#e4572e';
   ctx.beginPath();
-  ctx.moveTo(cx, cy - 5 * th - 20);
-  ctx.lineTo(cx + 16, cy - 5 * th - 15);
-  ctx.lineTo(cx, cy - 5 * th - 10);
+  ctx.moveTo(cx, cy - 5 * th - 13);
+  ctx.lineTo(cx + 14, cy - 5 * th - 9);
+  ctx.lineTo(cx, cy - 5 * th - 5);
   ctx.closePath();
   ctx.fill();
 }

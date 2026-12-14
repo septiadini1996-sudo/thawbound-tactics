@@ -21,24 +21,28 @@ export function drawAtlas(ctx, w, h) {
     text(ctx, `ice ${lake.iceBase}%`, x + 78, 134, 11, '#b8f1ff', 'center', 800);
     const battles = BATTLES.filter((b) => b.lake === lake.id);
     battles.forEach((battle, bi) => {
-      const cy = 178 + bi * 72;
+      const cy = 180 + bi * 73;
       const won = G.progress.wonBattles.includes(battle.n);
       drawMiniBoard(ctx, x + 78, cy, battle, won);
-      ctx.fillStyle = 'rgba(8,28,44,0.92)';
-      ctx.fillRect(x + 14, cy + 36, 128, 16);
-      text(ctx, `${battle.n}. ${battle.name}`, x + 78, cy + 44, 10.5, won ? '#5fd68a' : '#ffffff', 'center', 800);
-      if (won) text(ctx, '✓', x + 140, cy - 26, 16, '#5fd68a', 'center', 900);
+      if (won) text(ctx, '✓', x + 140, cy - 24, 16, '#5fd68a', 'center', 900);
       if (bi < 4) {
         ctx.strokeStyle = 'rgba(255,209,102,0.55)';
         ctx.lineWidth = 2;
         ctx.setLineDash([4, 5]);
         ctx.beginPath();
         ctx.moveTo(x + 78, cy + 52);
-        ctx.lineTo(x + 78, cy + 72);
+        ctx.lineTo(x + 78, cy + 73);
         ctx.stroke();
         ctx.setLineDash([]);
       }
       registerButton(x + 8, cy - 48, 140, 96, `battle${battle.n}`, battle.name);
+    });
+    battles.forEach((battle, bi) => {
+      const cy = 180 + bi * 73;
+      const won = G.progress.wonBattles.includes(battle.n);
+      ctx.fillStyle = 'rgba(8,28,44,0.94)';
+      ctx.fillRect(x + 12, cy + 36, 132, 16);
+      text(ctx, `${battle.n}. ${battle.name}`, x + 78, cy + 44, 10.5, won ? '#5fd68a' : '#ffffff', 'center', 800);
     });
     const boss = foeById(lake.boss);
     text(ctx, boss.name, x + 78, 566, boss.name.length > 18 ? 10.5 : 12, '#ffb3a7', 'center', 900);

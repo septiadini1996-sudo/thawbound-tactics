@@ -8,9 +8,9 @@ function diamond(ctx, x, y, grow = 0) {
 export function drawMoveOverlay(ctx, tiles, time) {
   for (const t of tiles) {
     diamond(ctx, t.x, t.y, -4);
-    ctx.fillStyle = `rgba(80,220,160,${0.20 + 0.07 * Math.sin(time * 4 + t.x + t.y)})`;
+    ctx.fillStyle = `rgba(80,220,160,${0.12 + 0.04 * Math.sin(time * 4 + t.x + t.y)})`;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(60,200,140,0.8)';
+    ctx.strokeStyle = 'rgba(60,200,140,0.55)';
     ctx.lineWidth = 1.6;
     ctx.stroke();
   }

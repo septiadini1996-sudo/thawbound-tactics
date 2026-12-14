@@ -13,7 +13,7 @@ export function drawWorld(ctx, w, h, opts = {}) {
   drawPineShore(ctx, 318);
   if (opts.props !== false) {
     drawTent(ctx, 62, 376, 0.82);
-    drawThinIceSign(ctx, 684, 356);
+    drawThinIceSign(ctx, 720, 368);
     drawCrate(ctx, 688, 452, 1.1);
     drawBarrel(ctx, 722, 456, 1.05);
     drawSled(ctx, 664, 466);

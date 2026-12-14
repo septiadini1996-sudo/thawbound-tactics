@@ -8,7 +8,6 @@ export function endTurn() {
   if (G.phase !== 'crew') return;
   G.phase = 'foe';
   runEnemyTurn();
-  // The thaw: every occupied tile is tested by the weight on it.
   for (const unit of [...G.units]) {
     if (!unit.alive) continue;
     const load = unit.anchored ? 0 : Math.round(unit.weight * 1.6);

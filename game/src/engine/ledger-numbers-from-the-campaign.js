@@ -22,7 +22,6 @@ export function ledgerRows() {
   });
 }
 export function seedLedgerDemo() {
-  // A nearly-complete campaign so the ledger scene shows real table depth.
   G.progress.wonBattles = [];
   G.progress.rows = {};
   let score = 0;

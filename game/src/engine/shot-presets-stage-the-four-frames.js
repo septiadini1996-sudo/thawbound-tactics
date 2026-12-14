@@ -17,6 +17,7 @@ export function stageCover() {
     tileAt(brute.x, brute.y).ice = 62;
     tileAt(brute.x, brute.y).terrain = 'thin-ice';
   }
+  [[2, 5, 0], [3, 5, 28], [6, 4, 34]].forEach(([x, y, ice]) => { tileAt(x, y).ice = ice; });
   G.abilityIndex = 0;
   G.log = ['Crack spreads east 1 tile.', 'Ice groans under the Brute.'];
   G.stats = { won: 3, drowned: 9, saved: 2, iceBroken: 14, combos: 6, misses: 1, score: 1240 };

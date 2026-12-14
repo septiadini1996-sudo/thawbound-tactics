@@ -3,10 +3,13 @@ import { text } from '../ui/text-styles-for-every-panel.js';
 export function drawCracks(ctx, tile, time) {
   const c = tileCenter(tile.x, tile.y);
   if (tile.ice <= 0) {
-    // Open water hole with a bright broken rim.
     ctx.beginPath();
     ctx.ellipse(c.x, c.y, 40, 19, 0, 0, Math.PI * 2);
-    ctx.fillStyle = '#0e4a63';
+    ctx.fillStyle = '#0a3d55';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(c.x, c.y, 27, 12, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#062a3d';
     ctx.fill();
     ctx.strokeStyle = '#e8f6fc';
     ctx.lineWidth = 3;
@@ -21,9 +24,9 @@ export function drawCracks(ctx, tile, time) {
   }
   const severity = tile.ice < 30 ? 3 : tile.ice < 50 ? 2 : tile.ice < 72 ? 1 : 0;
   if (!severity) return;
-  ctx.strokeStyle = severity === 3 ? 'rgba(20,50,80,0.92)' : severity === 2 ? 'rgba(40,90,130,0.7)' : 'rgba(60,120,165,0.42)';
-  ctx.lineWidth = severity === 3 ? 2.4 : 1.6;
-  const arms = 3 + severity * 2;
+  ctx.strokeStyle = severity === 3 ? 'rgba(16,44,74,0.95)' : severity === 2 ? 'rgba(36,84,124,0.72)' : 'rgba(60,120,165,0.3)';
+  ctx.lineWidth = severity === 3 ? 2.6 : 1.6;
+  const arms = 2 + severity * 2;
   for (let i = 0; i < arms; i++) {
     const ang = (i / arms) * Math.PI * 2 + (tile.crackSeed % 10) / 6;
     const len = 14 + severity * 9 + ((tile.crackSeed + i * 37) % 12);
