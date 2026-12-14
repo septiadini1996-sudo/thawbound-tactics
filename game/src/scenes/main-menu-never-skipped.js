@@ -8,10 +8,14 @@ import { panel } from '../ui/panels-pills-and-bars.js';
 import { text, textShadow } from '../ui/text-styles-for-every-panel.js';
 import { button } from '../ui/buttons-that-register-their-clicks.js';
 import { CATALOGUE_LINE } from '../ui/banner-mechanic-and-catalogue-line.js';
+import { blitCachedLayer, boardSignature } from '../draw/cached-lake-layers-keep-sixty-frames.js';
 export function drawMenu(ctx, w, h) {
   drawWorld(ctx, w, h);
-  drawBoardSides(ctx, G.time);
-  for (const tile of G.tiles.flat()) { drawTileTop(ctx, tile, G.time); drawCracks(ctx, tile, G.time); }
+  const tiles = G.tiles.flat();
+  blitCachedLayer(ctx, 'board', boardSignature(tiles), w, h, (layer) => {
+    drawBoardSides(layer, 1.2);
+    for (const tile of tiles) { drawTileTop(layer, tile, 1.2); drawCracks(layer, tile, 1.2); }
+  });
   for (const unit of G.units.filter((u) => u.alive)) drawUnitOnTile(ctx, unit, G.time);
   panel(ctx, 232, 36, 560, 196, 'rgba(8,28,44,0.88)', '#ffd166');
   textShadow(ctx, 'THAWBOUND', 512, 88, 58, '#ffd166', 'center', 900);

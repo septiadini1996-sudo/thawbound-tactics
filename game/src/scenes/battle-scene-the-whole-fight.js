@@ -3,6 +3,7 @@ import { drawWorld } from './world-backdrop-lake-at-sunset.js';
 import { drawBoardSides } from '../draw/board-sides-strata-and-icicles.js';
 import { drawTileTop } from '../draw/tile-tops-ice-texture-and-sheen.js';
 import { drawCracks } from '../draw/cracks-holes-and-melt-pools.js';
+import { blitCachedLayer, boardSignature } from '../draw/cached-lake-layers-keep-sixty-frames.js';
 import { drawMoveOverlay, drawRangeOverlay, drawHoverTile, drawSelectionRing } from '../draw/range-and-move-overlays.js';
 import { drawTileProp } from '../draw/tile-props-crates-spires-and-posts.js';
 import { drawUnitOnTile } from '../draw/draw-one-unit-in-full.js';
@@ -24,10 +25,12 @@ export function drawBattle(ctx, w, h) {
   ctx.save();
   if (G.shake > 0) ctx.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
   drawWorld(ctx, w, h, { snow: false });
-  drawBoardSides(ctx, G.time);
   const tiles = G.tiles.flat();
-  for (const tile of tiles) drawTileTop(ctx, tile, G.time);
-  for (const tile of tiles) drawCracks(ctx, tile, G.time);
+  blitCachedLayer(ctx, 'board', boardSignature(tiles), w, h, (layer) => {
+    drawBoardSides(layer, 1.2);
+    for (const tile of tiles) drawTileTop(layer, tile, 1.2);
+    for (const tile of tiles) drawCracks(layer, tile, 1.2);
+  });
   const sel = selectedUnit();
   const target = targetUnit();
   if (sel && !sel.moved && !sel.acted && G.phase === 'crew') {

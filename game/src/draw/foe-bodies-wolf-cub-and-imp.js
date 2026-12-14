@@ -3,9 +3,10 @@ export function drawBeast(ctx, x, y, s, unit, silhouette) {
   const fur = silhouette ? '#241a3e' : unit.color;
   const dark = silhouette ? fur : shadeColor(unit.color, -44);
   const cub = unit.kind === 'cub';
-  const bodyW = (cub ? 30 : 40) * s;
-  const bodyH = (cub ? 20 : 24) * s;
-  const bodyY = y - (cub ? 26 : 32) * s;
+  // Beast spans fit one tile of air, so neighbours never merge.
+  const bodyW = (cub ? 26 : 34) * s;
+  const bodyH = (cub ? 19 : 23) * s;
+  const bodyY = y - (cub ? 25 : 31) * s;
   ctx.strokeStyle = dark; ctx.lineWidth = 7 * s; ctx.lineCap = 'round';
   ctx.beginPath();
   ctx.moveTo(x - bodyW, bodyY);
