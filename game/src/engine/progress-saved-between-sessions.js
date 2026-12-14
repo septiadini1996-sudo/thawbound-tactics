@@ -1,5 +1,5 @@
 import { G } from './game-state-holds-the-whole-lake.js';
-const KEY = 'thawbound-progress-v1';
+const KEY = 'thawbound-campaign-progress-v1';
 export function saveProgress() {
   try {
     localStorage.setItem(KEY, JSON.stringify({ progress: G.progress, stats: G.stats }));

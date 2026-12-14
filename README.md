@@ -1,8 +1,8 @@
 # THAWBOUND - every attack cracks the ice under both of you: 30 battles, 12 classes, 60 abilities, 48 combos
 
 ![make.fun competition](https://make.fun/badge/best-turn-based-tactics-game-20261214-1600.svg)
-![rank](https://make.fun/badge/best-turn-based-tactics-game-20261214-1600/septiadini1996-sudo/thawbound-tactics/rank.svg)
-![reward](https://make.fun/badge/best-turn-based-tactics-game-20261214-1600/septiadini1996-sudo/thawbound-tactics/reward.svg)
+[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261214-1600/septiadini1996-sudo/thawbound-tactics/rank.svg)](https://make.fun/c/best-turn-based-tactics-game-20261214-1600)
+[![reward](https://make.fun/badge/best-turn-based-tactics-game-20261214-1600/septiadini1996-sudo/thawbound-tactics/reward.svg)](https://make.fun/c/best-turn-based-tactics-game-20261214-1600)
 
 Entered in the [make.fun best turn-based tactics game competition](https://make.fun/c/best-turn-based-tactics-game-20261214-1600).
 
