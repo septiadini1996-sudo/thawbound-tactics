@@ -1,0 +1,8 @@
+export const deepThawBosses = [
+  { id: 'glass-queen', name: 'THE GLASS QUEEN', hp: 38, move: 3, range: [2, 4], weight: 4, dmg: [7, 10], hit: 84, kind: 'hag', color: '#7ad0e8', verb: 'Shatter', boss: true, rule: 'Glass court: cracked tiles beside her split again.', desc: 'Her court is one pane, and you are the stone.' },
+  { id: 'auger-king', name: 'THE AUGER KING', hp: 42, move: 3, range: [1, 2], weight: 5, dmg: [8, 12], hit: 80, kind: 'brute', color: '#7a4a8c', verb: 'Drill', boss: true, rule: 'Royal bore: one tile each round drops to zero.', desc: 'He drills the throne room out from under you.' },
+  { id: 'thaw-choir', name: 'THE THAW CHOIR', hp: 36, move: 4, range: [2, 5], weight: 3, dmg: [6, 9], hit: 86, kind: 'hag', color: '#b83a5e', verb: 'Sing', boss: true, rule: 'Choir thaw: melt pools grow toward crew.', desc: 'Twelve voices, one temperature.' },
+  { id: 'rime-leviathan', name: 'RIME LEVIATHAN', hp: 48, move: 2, range: [1, 3], weight: 6, dmg: [9, 13], hit: 76, kind: 'brute', color: '#2a5a7a', verb: 'Surge', boss: true, rule: 'Under-ice surge: holes pull neighbours in.', desc: 'The lake itself, wearing teeth.' },
+  { id: 'ember-admiral', name: 'EMBER ADMIRAL', hp: 40, move: 3, range: [2, 4], weight: 4, dmg: [8, 11], hit: 82, kind: 'brute', color: '#c1442e', verb: 'Burn', boss: true, rule: 'Fire line: his row melts 10% each round.', desc: 'He burns the map in straight lines.' },
+  { id: 'last-bellkeeper', name: 'LAST BELLKEEPER', hp: 39, move: 4, range: [2, 5], weight: 3, dmg: [7, 10], hit: 85, kind: 'hag', color: '#e8b84a', verb: 'Ring', boss: true, rule: 'Final toll: every crack answers every bell.', desc: 'When she rings, the whole lake replies.' },
+];

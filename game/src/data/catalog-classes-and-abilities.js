@@ -22,12 +22,22 @@ import { bellringerAbilities } from './abilities/bellringer-abilities-ring-the-c
 import { stonehaulAbilities } from './abilities/stonehaul-abilities-drop-the-weight.js';
 import { hookhandAbilities } from './abilities/hookhand-abilities-swap-the-danger.js';
 import { coalcookAbilities } from './abilities/coalcook-abilities-feed-and-burn.js';
+import { glasswright } from './classes/glasswright-cuts-ice-like-glass.js';
+import { rimefisher } from './classes/rimefisher-hooks-through-the-hole.js';
+import { augerhand } from './classes/augerhand-drills-the-decision.js';
+import { thawcantor } from './classes/thawcantor-sings-the-ice-thin.js';
+import { glasswrightAbilities } from './abilities/glasswright-abilities-score-and-split.js';
+import { rimefisherAbilities } from './abilities/rimefisher-abilities-hook-and-haul.js';
+import { augerhandAbilities } from './abilities/augerhand-abilities-drill-and-drop.js';
+import { thawcantorAbilities } from './abilities/thawcantor-abilities-sing-and-melt.js';
 export const CLASSES = [spearwarden, frostbow, lanternkeeper, icebreaker, netcaster, mender,
-  scout, sledrunner, bellringer, stonehaul, hookhand, coalcook];
+  scout, sledrunner, bellringer, stonehaul, hookhand, coalcook,
+  glasswright, rimefisher, augerhand, thawcantor];
 export const ABILITIES = [...spearwardenAbilities, ...frostbowAbilities, ...lanternkeeperAbilities,
   ...icebreakerAbilities, ...netcasterAbilities, ...menderAbilities, ...scoutAbilities,
   ...sledrunnerAbilities, ...bellringerAbilities, ...stonehaulAbilities, ...hookhandAbilities,
-  ...coalcookAbilities];
+  ...coalcookAbilities, ...glasswrightAbilities, ...rimefisherAbilities,
+  ...augerhandAbilities, ...thawcantorAbilities];
 export const classById = (id) => CLASSES.find((c) => c.id === id);
 export const abilitiesOf = (clsId) => ABILITIES.filter((a) => a.cls === clsId);
 export const abilityById = (id) => ABILITIES.find((a) => a.id === id);

@@ -16,7 +16,8 @@ import { secondThawBattles } from './battles/battles-thirtyone-to-thirtysix-seco
 import { editionTwoCombos } from './combos/combos-edition-two-that-chain-further.js';
 export const BATTLES = [...thawingBattles, ...netyardBattles, ...ropewalkBattles,
   ...cooperageBattles, ...chainBattles, ...hulkBattles, ...secondThawBattles];
+import { deepThawCombos } from './combos/combos-deep-thaw-that-decide.js';
 export const COMBOS = [...breakCombos, ...meltCombos, ...moveCombos, ...holdCombos,
-  ...slideCombos, ...baitCombos, ...chainCombos, ...saveCombos, ...editionTwoCombos];
+  ...slideCombos, ...baitCombos, ...chainCombos, ...saveCombos, ...editionTwoCombos, ...deepThawCombos];
 export const battleByNumber = (n) => BATTLES.find((b) => b.n === n);
 export const comboFor = (abilityId, tag) => COMBOS.find((c) => c.a === abilityId && c.b === tag);

@@ -35,15 +35,15 @@ import { LIVE_SYSTEMS } from '../game/src/draw/chase-first-place-live-systems.js
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
 
-ok(CLASSES.length === 12, '12 classes');
-ok(ABILITIES.length === 60, '60 abilities');
+ok(CLASSES.length === 16, '16 classes');
+ok(ABILITIES.length === 80, '80 abilities');
 ok(CLASSES.every((c) => abilitiesOf(c.id).length === 5), '5 abilities per class');
-ok(COMBOS.length === 72, '72 combos');
-ok(FOES.length === 24, '24 foes');
-ok(BOSSES.length === 6, '6 bosses');
+ok(COMBOS.length === 96, '96 combos');
+ok(FOES.length === 30, '30 foes');
+ok(BOSSES.length === 12, '12 bosses');
 ok(LAKES.length === 6, '6 lakes');
 ok(BATTLES.length === 36, '36 battles');
-ok(TERRAIN.length === 36, '36 terrain rules');
+ok(TERRAIN.length === 48, '48 terrain rules');
 ok(BATTLES.every((b) => b.foes.every((f) => foeById(f))), 'every battle foe exists');
 ok(new Set(BATTLES.map((b) => b.n)).size === 36, 'battle numbers unique');
 ok(LAKES.every((l) => BATTLES.filter((b) => b.lake === l.id).length === 6), '6 battles per lake');

@@ -37,10 +37,10 @@ export function drawMenu(ctx, w, h) {
   const won = G.progress.wonBattles.length;
   const items = [
     [won ? '▶  CONTINUE' : '▶  NEW CAMPAIGN', 'battleStart', won ? 'back to the route' : '36 battles · 6 lakes'],
-    ['ROUTE MAP', 'atlas', '6 lakes · 36 battles · 6 bosses'],
+    ['ROUTE MAP', 'atlas', '6 lakes · 36 battles · 12 bosses'],
     ['CHOOSE CREW', 'squad', 'pick 4 · weight cap 10'],
     ['HOW TO PLAY', 'howto', 'weight · forecast · the lake answers'],
-    ['CODEX', 'codex', '12 classes · 72 combos'],
+    ['CODEX', 'codex', '16 classes · 96 combos'],
     ['LEDGER', 'ledger', 'the campaign remembered'],
   ];
   items.forEach(([label, action, sub], i) => {

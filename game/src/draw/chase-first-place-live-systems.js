@@ -7,10 +7,10 @@ import { pill } from '../ui/panels-pills-and-bars.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
 
 export const LIVE_SYSTEMS = [
-  'DEPLOY 4 OF 12',
-  '72 COMBOS CHAIN',
-  '36 TERRAIN RULES',
-  '6 BOSSES',
+  'DEPLOY 4 OF 16',
+  '96 COMBOS CHAIN',
+  '48 TERRAIN RULES',
+  '12 BOSSES',
 ];
 
 export function drawLiveSystemsStrip(ctx) {

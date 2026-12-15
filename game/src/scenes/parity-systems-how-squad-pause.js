@@ -188,18 +188,18 @@ export function drawSquad(ctx, w, h) {
   text(ctx, `Pick 4 · total weight ${squadWeight()}/${SQUAD_WEIGHT_CAP} · heavy crew crack more ice`,
     512, 72, 16, '#ffffff', 'center', 800);
   CLASSES.forEach((cls, i) => {
-    const x = 34 + (i % 4) * 244, y = 92 + Math.floor(i / 4) * 138;
+    const x = 34 + (i % 4) * 244, y = 86 + Math.floor(i / 4) * 106;
     const picked = G.squadPick.includes(cls.id);
-    panel(ctx, x, y, 228, 124, picked ? 'rgba(92,62,8,0.95)' : 'rgba(8,28,44,0.92)',
+    panel(ctx, x, y, 228, 98, picked ? 'rgba(92,62,8,0.95)' : 'rgba(8,28,44,0.92)',
       picked ? '#ffd166' : '#5ea6c6');
-    drawUnitAt(ctx, asCrew(cls), x + 48, y + 96, 0.58, G.time, { hp: false });
-    text(ctx, cls.name, x + 88, y + 28, 15, picked ? '#ffd166' : '#ffffff', 'left', 900);
-    text(ctx, `HP ${cls.hp} · MOVE ${cls.move}`, x + 88, y + 52, 12.5, '#cfe8f2', 'left', 800);
+    drawUnitAt(ctx, asCrew(cls), x + 44, y + 82, 0.5, G.time, { hp: false });
+    text(ctx, cls.name, x + 84, y + 24, 14.5, picked ? '#ffd166' : '#ffffff', 'left', 900);
+    text(ctx, `HP ${cls.hp} · MOVE ${cls.move}`, x + 84, y + 46, 12, '#cfe8f2', 'left', 800);
     text(ctx, `RANGE ${cls.range[0]}-${cls.range[1]} · WT ${weightDots(cls.weight)}`,
-      x + 88, y + 74, 12.5, '#cfe8f2', 'left', 800);
-    text(ctx, picked ? '✓ IN SQUAD' : 'click to add', x + 88, y + 100, 12,
+      x + 84, y + 66, 12, '#cfe8f2', 'left', 800);
+    text(ctx, picked ? '✓ IN SQUAD' : 'click to add', x + 84, y + 86, 11.5,
       picked ? '#5fd68a' : '#9fcbe2', 'left', 900);
-    registerButton(x, y, 228, 124, `squad:${cls.id}`, cls.name);
+    registerButton(x, y, 228, 98, `squad:${cls.id}`, cls.name);
   });
   text(ctx, G.squadNote || 'Pick four crew.', 512, 528, 15, '#ffe9b8', 'center', 900);
   button(ctx, 282, 548, 210, 52, '← MENU', 'menu', { size: 17 });
@@ -231,7 +231,7 @@ function scrollRows(ctx, rows, render) {
 }
 export function drawCodexList(ctx) {
   if (G.codexTab === 'foes') {
-    text(ctx, '24 FOES · 6 BOSSES · HOW THEY HUNT', 60, 346, 20, '#ffd166', 'left', 900);
+    text(ctx, '30 FOES · 12 BOSSES · HOW THEY HUNT', 60, 346, 20, '#ffd166', 'left', 900);
     scrollRows(ctx, [...FOES, ...BOSSES], (foe, y) => {
       text(ctx, foe.name, 60, y, 13.5, foe.boss ? '#ffb3a7' : '#ffffff', 'left', 900);
       text(ctx, `HP ${foe.hp} WT ${weightDots(foe.weight)}`, 300, y, 12, '#b8f1ff', 'left', 800);
@@ -240,7 +240,7 @@ export function drawCodexList(ctx) {
     return true;
   }
   if (G.codexTab === 'terrain') {
-    text(ctx, '36 TERRAIN RULES', 60, 346, 20, '#ffd166', 'left', 900);
+    text(ctx, '48 TERRAIN RULES', 60, 346, 20, '#ffd166', 'left', 900);
     scrollRows(ctx, TERRAIN, (rule, y) => {
       text(ctx, rule.name, 60, y, 13.5, '#ffffff', 'left', 900);
       text(ctx, rule.desc || rule.effect || rule.rule || '', 330, y, 12, '#eaf7fc', 'left', 700);
@@ -248,7 +248,7 @@ export function drawCodexList(ctx) {
     return true;
   }
   if (G.codexTab === 'combos') {
-    text(ctx, 'ALL 72 COMBOS THAT CHAIN', 60, 346, 20, '#ffd166', 'left', 900);
+    text(ctx, 'ALL 96 COMBOS THAT CHAIN', 60, 346, 20, '#ffd166', 'left', 900);
     scrollRows(ctx, COMBOS, (combo, y) => {
       text(ctx, combo.name, 60, y, 13.5, '#ffffff', 'left', 900);
       text(ctx, combo.effect, 470, y, 12.5, '#b8f1ff', 'left', 800);

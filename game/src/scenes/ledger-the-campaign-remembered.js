@@ -10,7 +10,7 @@ import { text, textShadow } from '../ui/text-styles-for-every-panel.js';
 import { button } from '../ui/buttons-that-register-their-clicks.js';
 export function drawLedger(ctx, w, h) {
   drawWorld(ctx, w, h, { props: false });
-  textShadow(ctx, 'LEDGER · 36 BATTLES · 6 BOSSES', 512, 36, 32, '#ffd166', 'center', 900);
+  textShadow(ctx, 'LEDGER · 36 BATTLES · 12 BOSSES', 512, 36, 32, '#ffd166', 'center', 900);
   button(ctx, 896, 14, 110, 34, '← MENU', 'menu', { size: 13 });
   ledgerTotals().forEach((stat, i) => {
     const x = 18 + i * 166;
