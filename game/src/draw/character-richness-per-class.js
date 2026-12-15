@@ -1,5 +1,4 @@
-// Character richness: one readable signature per class at TIPWATER figure size.
-// Silhouette first (backpack, bell, stone, quiver), then face life, then cloth.
+// One readable signature per class.
 // Drawn over the body so every class names itself without a label.
 import { poly, circ, ell, seg, SIL, shadeColor } from './unit-body-coat-belt-and-boots.js';
 

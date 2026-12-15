@@ -1,5 +1,4 @@
-// Layered ridges, not triangles: jagged asymmetric crests, two cel
-// tones per face, snow that runs down the gullies, pines at the foot.
+// Layered ridges, gully snow, pines.
 import { poly, seg } from './unit-body-coat-belt-and-boots.js';
 
 // One crest is a walk of peaks, shoulders and saddles; no two slopes
@@ -105,7 +104,7 @@ export function drawMountains(ctx, horizon = 292) {
     ],
     [[[96, 158], 30], [[224, 122], 38], [[404, 138], 33],
      [[540, 114], 40], [[724, 132], 34], [[862, 120], 37], [[1002, 182], 24]],
-    { lit: '#8a639b', shade: '#5d4479', snow: 'rgba(253,241,238,0.97)',
+    { lit: '#7d6a9e', shade: '#554a7d', snow: 'rgba(253,241,238,0.97)',
       snowShade: 'rgba(196,204,238,0.9)' });
   // Middle range: deeper violet, overlapping feet hide the far base.
   range(ctx, horizon + 4,
@@ -123,7 +122,7 @@ export function drawMountains(ctx, horizon = 292) {
       [[846, 168], [752, 216], [912, 296]],
     ],
     [[[214, 172], 27], [[526, 164], 30], [[846, 168], 28], [[84, 196], 21]],
-    { lit: '#5b4078', shade: '#3a2a5c', snow: 'rgba(244,236,250,0.94)',
+    { lit: '#4c4276', shade: '#332c5c', snow: 'rgba(244,236,250,0.94)',
       snowShade: 'rgba(176,186,228,0.88)' });
   // Near range: darkest, low and broken, pines along its foot. The
   // board sits in front of it, so it frames without swallowing play.
@@ -142,7 +141,7 @@ export function drawMountains(ctx, horizon = 292) {
       [[828, 230], [738, 266], [894, 306]],
     ],
     [[[202, 226], 19], [[512, 222], 21], [[828, 230], 19]],
-    { lit: '#3d2c5e', shade: '#271d47', snow: 'rgba(236,232,248,0.92)',
+    { lit: '#352e5c', shade: '#232047', snow: 'rgba(236,232,248,0.92)',
       snowShade: 'rgba(164,174,220,0.86)' });
-  treeLine(ctx, horizon + 12, '#173d33');
+  treeLine(ctx, horizon + 12, '#1d4a3e');
 }

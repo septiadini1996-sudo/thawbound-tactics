@@ -1,5 +1,4 @@
-// Still scenery paints once offscreen and blits each frame; a layer
-// repaints only when its signature changes. Units and panels stay live.
+// Scenery cached; units live.
 const layers = new Map();
 export function blitCachedLayer(ctx, key, signature, w, h, paint) {
   const hit = layers.get(key);

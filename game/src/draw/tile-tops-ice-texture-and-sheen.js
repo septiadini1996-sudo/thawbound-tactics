@@ -1,4 +1,4 @@
-// Clean snow first: white field, soft drifts, faint grid.
+// Snow: warm lit crest, blue hollow.
 import { tileCorners, tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { ell, seg, poly } from './unit-body-coat-belt-and-boots.js';
 
@@ -7,8 +7,11 @@ export function drawTileTop(ctx, tile) {
   const c = tileCenter(tile.x, tile.y);
   const seed = tile.crackSeed;
   const weak = tile.terrain === 'thin-ice' || tile.ice < 58;
-  poly(ctx, [[t.x, t.y], [r.x, r.y], [b.x, b.y], [l.x, l.y]],
-    weak ? '#eef6fa' : '#fcfdff');
+  const g = ctx.createLinearGradient(l.x, t.y, r.x, b.y);
+  g.addColorStop(0, weak ? '#f4f9fc' : '#fff6ea');
+  g.addColorStop(.55, weak ? '#e8f2f8' : '#f7fbff');
+  g.addColorStop(1, weak ? '#d7e9f4' : '#e2eff8');
+  poly(ctx, [[t.x, t.y], [r.x, r.y], [b.x, b.y], [l.x, l.y]], g);
   ell(ctx, c.x + 6, c.y + 13, 42, 13, 'rgba(165,205,232,0.20)');
   ell(ctx, c.x - 18, c.y - 8, 34, 11, 'rgba(255,255,255,0.95)');
   for (let i = 0; i < 3; i++) {

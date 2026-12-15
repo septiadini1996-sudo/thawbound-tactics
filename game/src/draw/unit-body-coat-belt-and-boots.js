@@ -1,4 +1,4 @@
-// Shared paint helpers plus the crew body: long coat, real legs, class bulk.
+// Paint helpers and crew body.
 export const SIL = '#241a3e';
 export function shadeColor(hex, amt) {
   if (!hex.startsWith('#')) return hex;
@@ -49,10 +49,17 @@ export function drawBody(ctx, x, y, s, u, sil) {
       [x + d * 20 * b, y], [x + d * 4 * b, y]], sil ? SIL : '#2a1d12');
     ctx.fillStyle = trim; ctx.fillRect(x + d * 5 * b - (d < 0 ? 12 * b : 0), y - 11 * s, 13 * b, 4 * s);
   }
-  // Coat: broad shoulders, flared skirt, cel shade right, sunset edge left.
+  // Rounded coat, cel shade, sunset edge.
   const sh = 20 * b, sk = (26 + robe * 0.4) * b, top = y - 82 * h, hem = y - (30 - robe) * h;
-  poly(ctx, [[x - sh, top + 4 * s], [x - sh * 0.55, top - 3 * s], [x + sh * 0.55, top - 3 * s],
-    [x + sh, top + 4 * s], [x + sk, hem], [x - sk, hem]], coat, sil ? SIL : 'rgba(14,18,42,0.85)', 2.8 * s);
+  ctx.beginPath(); ctx.moveTo(x - sh, top + 8 * s);
+  ctx.quadraticCurveTo(x - sh, top - 4 * s, x - sh * 0.4, top - 4 * s);
+  ctx.quadraticCurveTo(x, top - 8 * s, x + sh * 0.4, top - 4 * s);
+  ctx.quadraticCurveTo(x + sh, top - 4 * s, x + sh, top + 8 * s);
+  ctx.quadraticCurveTo(x + sk, hem - 6 * s, x + sk * 0.7, hem);
+  ctx.quadraticCurveTo(x, hem + 5 * s, x - sk * 0.7, hem);
+  ctx.quadraticCurveTo(x - sk, hem - 6 * s, x - sh, top + 8 * s);
+  ctx.fillStyle = coat; ctx.fill();
+  ctx.strokeStyle = sil ? SIL : 'rgba(20,24,52,0.62)'; ctx.lineWidth = 2.1 * s; ctx.stroke();
   poly(ctx, [[x + 3 * b, top], [x + sh, top + 4 * s], [x + sk, hem], [x + 5 * b, hem]], dark);
   poly(ctx, [[x - sh, top + 4 * s], [x - sh + 7 * b, top], [x - sk + 8 * b, hem], [x - sk, hem]], lite);
   seg(ctx, x - sh + 1, top + 5 * s, x - sk + 1, hem - 2, 2.6 * s, sil ? SIL : 'rgba(255,196,130,0.75)');

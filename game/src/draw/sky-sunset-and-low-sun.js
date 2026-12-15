@@ -13,8 +13,8 @@ export function drawSky(ctx, w, h, palette, time) {
   circ(ctx, sx, sy, 34, '#ffdf9e'); circ(ctx, sx, sy, 27, '#fff3c8');
   for (let i = 0; i < 11; i++) { // cloud shelves: dark tops, ember bellies
     const cy = 36 + i * 24, cx = (i * 211 + 90) % (w + 200) - 100, cw = 80 + (i % 3) * 58;
-    ell(ctx, cx, cy, cw, 8 + (i % 3) * 3, i < 5 ? 'rgba(46,36,92,0.6)' : 'rgba(146,64,102,0.52)');
-    ell(ctx, cx - 10, cy + 6, cw * 0.8, 4.6, 'rgba(255,182,112,0.5)');
+    ell(ctx, cx, cy, cw, 8 + (i % 3) * 3, i < 5 ? 'rgba(52,44,96,0.42)' : 'rgba(150,76,104,0.38)');
+    ell(ctx, cx - 10, cy + 6, cw * 0.8, 4.6, 'rgba(255,190,124,0.42)');
     ell(ctx, cx + cw * 0.4, cy + 3, cw * 0.42, 5, 'rgba(255,150,120,0.34)');
   }
   ctx.fillStyle = '#ffffff';

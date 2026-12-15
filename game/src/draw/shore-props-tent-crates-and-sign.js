@@ -1,4 +1,4 @@
-// Shore camp at building scale: tent, crate stack, barrels, sign, sled.
+// Shore camp props.
 import { text } from '../ui/text-styles-for-every-panel.js';
 import { poly, ell, seg } from './unit-body-coat-belt-and-boots.js';
 const shadow = (ctx, x, y, w) => ell(ctx, x + 6, y + 4, w, w * 0.2, 'rgba(10,40,60,0.4)');

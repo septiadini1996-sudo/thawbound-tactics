@@ -1,4 +1,4 @@
-// Open water: teal depth, a gold sun road, drifting floes with rims.
+// Teal water, gold sun road.
 import { ell, seg, poly } from './unit-body-coat-belt-and-boots.js';
 export function drawWater(ctx, w, h, water, time) {
   const hz = 292, g = ctx.createLinearGradient(0, hz, 0, h);

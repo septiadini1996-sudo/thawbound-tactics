@@ -1,4 +1,4 @@
-// The floe is a thing in the world: deep strata, timber dock rim, foam.
+// Floe strata, dock rim, foam.
 import { COLS, ROWS, tileCorners } from '../engine/isometric-grid-math-for-the-lake.js';
 import { poly, ell, seg, circ } from './unit-body-coat-belt-and-boots.js';
 export const BOARD_DEPTH = 58;
