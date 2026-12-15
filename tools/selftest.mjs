@@ -40,6 +40,9 @@ import {
 import {
   THROUGH_ICE_FIXES, drawThroughIceFinish,
 } from '../game/src/draw/through-ice-payoff-splash-and-label.js';
+import {
+  LEDGER_COMBO_FIXES, drawLedgerComboFinish,
+} from '../game/src/draw/ledger-boss-chips-and-combo-arrows.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -182,4 +185,8 @@ ok(THROUGH_ICE_FIXES.length === 4, 'through-ice audit names four payoff fixes');
 stageAfterRound();
 ok(drawThroughIceFinish(iceCtx, 'battle') === 1, 'falling Brute staged half-sunk with splash payoff');
 ok(drawThroughIceFinish(iceCtx, 'codex') === 0, 'payoff staging stays on the battle frame');
+ok(LEDGER_COMBO_FIXES.length === 3, 'ledger combo audit names three proof fixes');
+ok(drawLedgerComboFinish(iceCtx, 'ledger') === 6, 'six boss chips mark the highlighted battles');
+ok(drawLedgerComboFinish(iceCtx, 'codex') === 9, 'nine combo arrows chain ingredients to results');
+ok(drawLedgerComboFinish(iceCtx, 'battle') === 0, 'battle frame untouched by ledger finish');
 console.log(`SELFTEST PASS ${checks}/${checks}`);

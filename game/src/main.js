@@ -10,6 +10,9 @@ import './ui/banner-mechanic-and-catalogue-line.js';
 import './draw/ice-sheet-surface-detail-perfect-float.js';
 import './draw/thick-fractured-ice-slab-reference.js';
 import './draw/living-lake-board-floats-on-water.js';
+import './draw/final-chase-intent-arrows-and-colour-codex.js';
+import './draw/through-ice-payoff-splash-and-label.js';
+import './draw/ledger-boss-chips-and-combo-arrows.js';
 import { G } from './engine/game-state-holds-the-whole-lake.js';
 import { clearButtons } from './engine/click-regions-registered-while-drawing.js';
 import { startBattle } from './engine/start-a-battle-from-the-campaign.js';
@@ -27,6 +30,7 @@ import { finishFourPercent } from './draw/final-four-percent-figure-and-snow.js'
 import { drawChampionFinish } from './draw/champion-gap-clean-figures-readable-payoff.js';
 import { drawFinalChaseFinish } from './draw/final-chase-intent-arrows-and-colour-codex.js';
 import { drawThroughIceFinish } from './draw/through-ice-payoff-splash-and-label.js';
+import { drawLedgerComboFinish } from './draw/ledger-boss-chips-and-combo-arrows.js';
 import { drawCodex } from './scenes/codex-twelve-classes-sixty-abilities.js';
 import { drawAtlas } from './scenes/atlas-six-lakes-thirty-battles.js';
 import { drawLedger } from './scenes/ledger-the-campaign-remembered.js';
@@ -128,6 +132,7 @@ function frame(now) {
   drawChampionFinish(ctx, G.scene);
   drawFinalChaseFinish(ctx, G.scene, W, H);
   drawThroughIceFinish(ctx, G.scene);
+  drawLedgerComboFinish(ctx, G.scene);
   if (G.paused && G.scene === 'battle') drawPause(ctx);
   requestAnimationFrame(frame);
 }
