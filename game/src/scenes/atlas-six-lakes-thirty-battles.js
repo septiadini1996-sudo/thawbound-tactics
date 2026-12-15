@@ -10,7 +10,7 @@ import { registerButton } from '../engine/click-regions-registered-while-drawing
 import { blitCachedLayer } from '../draw/cached-lake-layers-keep-sixty-frames.js';
 function paintAtlas(ctx, w, h) {
   drawWorld(ctx, w, h, { props: false });
-  textShadow(ctx, 'ATLAS · 6 LAKES · 36 BATTLES', 512, 40, 34, '#ffd166', 'center', 900);
+  textShadow(ctx, 'ROUTE MAP · 6 LAKES · 36 BATTLES', 512, 40, 34, '#ffd166', 'center', 900);
   text(ctx, `${G.progress.wonBattles.length}/36 battles won · ${G.stats.drowned} foes through the ice · ${G.stats.saved} crew saved · score ${G.stats.score}`,
     512, 72, 15, '#ffffff', 'center', 800);
   LAKES.forEach((lake, li) => {
@@ -24,6 +24,8 @@ function paintAtlas(ctx, w, h) {
       const cy = 168 + bi * 64;
       const won = G.progress.wonBattles.includes(battle.n);
       drawMiniBoard(ctx, x + 78, cy, battle, won);
+      const next = battle.n === Math.min(36, (Math.max(0, ...G.progress.wonBattles) || 3) + 1);
+      if (next) text(ctx, '▶ NEXT', x + 126, cy - 24, 11, '#ffd166', 'center', 900);
       if (won) text(ctx, '✓', x + 140, cy - 24, 16, '#5fd68a', 'center', 900);
       if (bi < 5) {
         ctx.strokeStyle = 'rgba(255,209,102,0.55)';

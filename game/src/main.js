@@ -15,23 +15,52 @@ import { finishFourPercent } from './draw/final-four-percent-figure-and-snow.js'
 import { drawCodex } from './scenes/codex-twelve-classes-sixty-abilities.js';
 import { drawAtlas } from './scenes/atlas-six-lakes-thirty-battles.js';
 import { drawLedger } from './scenes/ledger-the-campaign-remembered.js';
+import { drawHowTo, drawSquad, drawPause, toggleSquad, undoMove, requestEndTurn, updateFalls }
+  from './scenes/parity-systems-how-squad-pause.js';
 const W = 1024;
 const H = 640;
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 const go = (scene) => () => { G.scene = scene; };
+const nextBattle = () => G.progress.wonBattles.length
+  ? Math.min(36, Math.max(...G.progress.wonBattles) + 1) : 4;
+const openScene = (scene) => () => {
+  if (scene !== 'battle' && G.scene === 'battle') G.returnScene = 'battle';
+  if (scene === 'codex') G.codexScroll = 0;
+  G.paused = false; G.scene = scene;
+};
 const actions = {
-  menu: go('menu'), battle: go('battle'), codex: go('codex'), atlas: go('atlas'), ledger: go('ledger'),
-  battleStart: () => startBattle(G.progress.wonBattles.length ? Math.min(36, G.progress.wonBattles.length + 1) : 4, 'battle'),
+  menu: go('menu'), battle: go('battle'), codex: openScene('codex'),
+  atlas: openScene('atlas'), ledger: openScene('ledger'), howto: openScene('howto'),
+  squad: openScene('squad'),
+  back: () => { G.paused = false; G.scene = G.returnScene || 'menu'; },
+  battleStart: () => startBattle(nextBattle(), 'battle'),
+  continue: () => startBattle(nextBattle(), 'battle'),
+  setSail: () => {
+    if ((G.squadPick || []).length !== 4) { G.squadNote = 'Pick exactly four crew first.'; return; }
+    G.squad = [...G.squadPick]; startBattle(nextBattle(), 'battle'); saveProgress();
+  },
   sound: () => toggleSound(),
-  endTurn: () => { endTurn(); saveProgress(); },
+  endTurn: () => requestEndTurn(() => { endTurn(); saveProgress(); }),
+  undo: () => undoMove(),
+  danger: () => { G.overlay = G.overlay === 'danger' ? '' : 'danger'; },
+  tip: () => { G.overlay = G.overlay === 'tip' ? '' : 'tip'; },
+  pause: () => { G.paused = true; },
+  resume: () => { G.paused = false; },
+  abandon: () => { G.paused = false; G.scene = 'atlas'; },
+  quit: () => { G.paused = false; G.scene = 'menu'; },
   next: () => { startBattle(Math.min(36, G.battleNumber + 1), 'battle'); saveProgress(); },
   restart: () => startBattle(G.battleNumber, 'battle'),
-  tabClasses: () => { G.codexTab = 'classes'; },
-  tabAbilities: () => { G.codexTab = 'abilities'; },
-  tabCombos: () => { G.codexTab = 'combos'; },
-  tabBosses: () => { G.codexTab = 'bosses'; },
+  tabClasses: () => { G.codexTab = 'classes'; G.codexScroll = 0; },
+  tabFoes: () => { G.codexTab = 'foes'; G.codexScroll = 0; },
+  tabTerrain: () => { G.codexTab = 'terrain'; G.codexScroll = 0; },
+  tabCombos: () => { G.codexTab = 'combos'; G.codexScroll = 0; },
+  tabStatuses: () => { G.codexTab = 'statuses'; G.codexScroll = 0; },
 };
+for (const id of ['frostbow', 'spearwarden', 'lanternkeeper', 'icebreaker', 'netcaster', 'mender',
+  'scout', 'sledrunner', 'bellringer', 'stonehaul', 'hookhand', 'coalcook']) {
+  actions[`squad:${id}`] = () => toggleSquad(id);
+}
 for (let i = 0; i < 5; i++) actions[`ability${i}`] = () => { G.abilityIndex = i; };
 for (let i = 0; i < 12; i++) actions[`codex${i}`] = () => { G.codexClass = i; G.codexTab = 'classes'; };
 for (let n = 1; n <= 36; n++) actions[`battle${n}`] = () => startBattle(n, 'battle');
@@ -49,9 +78,17 @@ canvas.addEventListener('mousemove', (event) => {
   G.hoverTile = G.scene === 'battle' ? screenToTile(p.x, p.y) : null;
 });
 window.addEventListener('keydown', (event) => {
-  if (event.key === 'Tab') event.preventDefault();
-  handleKey(event.key, actions);
+  if (['Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(event.key)) {
+    event.preventDefault();
+  }
+  handleKey(event.key, actions, (x, y) => handleClick(x, y, actions));
+  saveProgress();
 });
+canvas.addEventListener('wheel', (event) => {
+  if (G.scene !== 'codex') return;
+  event.preventDefault();
+  G.codexScroll = Math.max(0, (G.codexScroll || 0) + (event.deltaY > 0 ? 1 : -1));
+}, { passive: false });
 const shot = shotFromUrl();
 if (shot) stageShot(shot);
 else { loadProgress(); startBattle(4, 'menu'); }
@@ -59,7 +96,8 @@ let last = performance.now();
 let frames = 0;
 let fpsTime = 0;
 window.__thawboundFps = 0;
-const scenes = { menu: drawMenu, codex: drawCodex, atlas: drawAtlas, ledger: drawLedger, battle: drawBattle };
+const scenes = { menu: drawMenu, codex: drawCodex, atlas: drawAtlas, ledger: drawLedger,
+  battle: drawBattle, howto: drawHowTo, squad: drawSquad };
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
@@ -67,10 +105,12 @@ function frame(now) {
   frames++; fpsTime += dt;
   if (fpsTime >= 0.5) { window.__thawboundFps = Math.round(frames / fpsTime); frames = 0; fpsTime = 0; }
   updateFx(dt);
+  if (!G.paused) updateFalls(dt);
   clearButtons();
   ctx.clearRect(0, 0, W, H);
   (scenes[G.scene] || drawBattle)(ctx, W, H);
   finishFourPercent(ctx, W, H);
+  if (G.paused && G.scene === 'battle') drawPause(ctx);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

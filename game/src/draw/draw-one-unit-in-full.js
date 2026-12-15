@@ -31,7 +31,15 @@ export function lookOf(u) {
 }
 export function drawUnitAt(ctx, unit, x, y, s, time, opts = {}) {
   const sil = !!opts.silhouette, look = lookOf(unit);
-  const yy = y + (sil ? 0 : Math.sin(time * 2.6 + unit.bobSeed) * 2);
+  const sink = sil ? 0 : Math.min(1, unit.fallT || 0);
+  const yy = y + (sil ? 0 : Math.sin(time * 2.6 + unit.bobSeed) * 2) + sink * 58 * s;
+  ctx.save();
+  if (sink > 0) {
+    ctx.beginPath(); ctx.rect(x - 90 * s, y - 190 * s, 180 * s, 202 * s); ctx.clip();
+    ctx.globalAlpha = 1 - sink * 0.18;
+    ctx.translate(Math.sin(sink * 9) * 5 * s, 0);
+    ctx.rotate(sink * 0.16);
+  }
   if (!sil && opts.shadow !== false) drawContactShadow(ctx, x, y, s * (look.bulk || 1));
   if (unit.kind === 'wolf' || unit.kind === 'cub') drawBeast(ctx, x, yy, s, unit, sil);
   else if (unit.kind === 'imp') drawImp(ctx, x, yy, s, unit, sil, time);
@@ -44,7 +52,8 @@ export function drawUnitAt(ctx, unit, x, y, s, time, opts = {}) {
   if (unit.kind !== 'wolf' && unit.kind !== 'cub' && unit.kind !== 'imp')
     drawCharacterRichness(ctx, x, yy, s, look, sil, time);
   finishUnit(ctx, x, yy, s, unit, sil);
-  if (!sil && opts.hp !== false) {
+  ctx.restore();
+  if (!sil && opts.hp !== false && unit.alive) {
     const tall = unit.kind === 'wolf' ? 92 : unit.kind === 'cub' ? 96 : unit.kind === 'imp' ? 118 : 146 * (look.hgt || 1);
     drawHpLabel(ctx, unit, x, Math.max(84, yy - tall * s));
   }

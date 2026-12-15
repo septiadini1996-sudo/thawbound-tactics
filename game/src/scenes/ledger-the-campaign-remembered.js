@@ -26,7 +26,7 @@ export function drawLedger(ctx, w, h) {
     text(ctx, 'SCORE', x + 388, 192, 11, '#9fcbe2', 'right', 900);
   }
   ledgerRows().forEach((row, i) => {
-    const x = 42 + Math.floor(i / 18) * 498, y = 210 + (i % 18) * 16.4;
+    const x = 42 + Math.floor(i / 18) * 498, y = 208 + (i % 18) * 15.6;
     if (row.boss) { ctx.fillStyle = 'rgba(255,209,102,0.13)'; ctx.fillRect(x - 8, y - 9, 452, 18); }
     text(ctx, `${row.n}. ${row.name}`, x, y, 12.5, row.boss ? '#ffe9b8' : '#ffffff', 'left', row.boss ? 900 : 700);
     text(ctx, row.result === 'WON' ? '✓ WON' : row.result, x + 288, y, 11.5,
@@ -36,7 +36,7 @@ export function drawLedger(ctx, w, h) {
   panel(ctx, 18, 508, 640, 116);
   text(ctx, 'THE CREW', 38, 526, 13, '#ffd166', 'left', 900);
   CLASSES.slice(0, 6).forEach((cls, i) => {
-    const x = 112 + i * 94;
+    const x = 140 + i * 88;
     ctx.beginPath(); ctx.ellipse(x, 592, 34, 9, 0, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(207,232,242,0.75)'; ctx.fill();
     drawUnitAt(ctx, { ...cls, defId: cls.id, side: 'crew', kind: 'hero', hp: cls.hp, maxHp: cls.hp, bobSeed: i, alive: true },
@@ -46,8 +46,8 @@ export function drawLedger(ctx, w, h) {
   LAKES.forEach((lake, i) => {
     const x = 670 + (i % 2) * 172, y = 508 + Math.floor(i / 2) * 40;
     const won = BATTLES.filter((b) => b.lake === lake.id && G.progress.wonBattles.includes(b.n)).length;
-    panel(ctx, x, y, 164, 34, undefined, won === 5 ? '#5fd68a' : '#5ea6c6');
+    panel(ctx, x, y, 164, 34, undefined, won === 6 ? '#5fd68a' : '#5ea6c6');
     text(ctx, lake.name.replace('THE ', ''), x + 12, y + 17, 11, '#ffffff', 'left', 800);
-    text(ctx, '●'.repeat(won) + '○'.repeat(5 - won), x + 152, y + 17, 12, '#ffd166', 'right', 900);
+    text(ctx, '●'.repeat(won) + '○'.repeat(6 - won), x + 152, y + 17, 12, '#ffd166', 'right', 900);
   });
 }

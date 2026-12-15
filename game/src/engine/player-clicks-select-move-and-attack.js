@@ -43,6 +43,9 @@ export function handleClick(px, py, actions) {
   if (!sel.moved) {
     const reachable = moveRange(sel).find((t) => t.x === tile.x && t.y === tile.y);
     if (reachable) {
+      G.undo = { id: sel.id, x: sel.x, y: sel.y, tileX: tile.x, tileY: tile.y,
+        ice: G.tiles[tile.y][tile.x].ice };
+      G.confirmEnd = false; G.cursor = { x: tile.x, y: tile.y };
       sel.x = tile.x; sel.y = tile.y; sel.moved = true;
       if (sel.weight > 1) crackTile(tile.x, tile.y, sel.weight * 2, false);
       addLog(`${sel.short} moves. Ice underfoot: ${G.tiles[tile.y][tile.x].ice}%.`);

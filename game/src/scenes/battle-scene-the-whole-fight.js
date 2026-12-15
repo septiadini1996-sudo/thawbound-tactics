@@ -22,6 +22,7 @@ import { dist } from '../engine/small-numbers-clamped-and-formatted.js';
 import { panel } from '../ui/panels-pills-and-bars.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
 import { finishBoard } from '../draw/material-finish-ice-wood-and-fur.js';
+import { drawDangerTip, drawFallWater } from './parity-systems-how-squad-pause.js';
 export function drawBattle(ctx, w, h) {
   ctx.save();
   if (G.shake > 0) ctx.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
@@ -44,17 +45,19 @@ export function drawBattle(ctx, w, h) {
       && dist(sel, u) >= ability.range[0] && dist(sel, u) <= ability.range[1]);
     drawRangeOverlay(ctx, inRange);
   }
-  drawHoverTile(ctx, G.hoverTile);
+  drawDangerTip(ctx);
+  drawHoverTile(ctx, G.hoverTile || G.cursor);
   if (sel) drawSelectionRing(ctx, sel, G.time, '#ffd166');
   if (target) drawSelectionRing(ctx, target, G.time, '#ff7a5c');
   const drawables = [
     ...tiles.filter((t) => t.prop).map((t) => ({ depth: t.x + t.y, tile: t })),
-    ...G.units.filter((u) => u.alive).map((u) => ({ depth: u.x + u.y + 0.5, unit: u })),
+    ...G.units.filter((u) => u.alive || u.fallT > 0).map((u) => ({ depth: u.x + u.y + 0.5, unit: u })),
   ].sort((a, b) => a.depth - b.depth);
   for (const d of drawables) {
     if (d.tile) drawTileProp(ctx, d.tile, G.time);
     else drawUnitOnTile(ctx, d.unit, G.time);
   }
+  drawFallWater(ctx, G.time);
   drawFx(ctx);
   ctx.restore();
   drawTopStrip(ctx);

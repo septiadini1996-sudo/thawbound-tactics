@@ -20,6 +20,9 @@ export function startBattle(number, scene = 'battle') {
   G.particles = [];
   G.lastMiss = null;
   G.message = '';
+  G.overlay = ''; G.undo = null; G.confirmEnd = false; G.paused = false;
+  G.roundLimit = battle.n % 6 === 0 ? 12 : 10;
+  G.cursor = { x: 4, y: 3 };
   const firstCrew = G.units.find((u) => u.side === 'crew');
   const firstFoe = G.units.find((u) => u.side === 'foe');
   G.selectedId = firstCrew ? firstCrew.id : null;

@@ -8,7 +8,7 @@ export function drawTopStrip(ctx) {
   text(ctx, `${G.lake.name} · BATTLE ${G.battle.n}/36`, 24, 28, 15.5, '#ffd166', 'left', 900);
   text(ctx, G.battle.objective, 24, 51, 14.5, '#ffffff', 'left', 700);
   panel(ctx, 340, 10, 416, 58);
-  text(ctx, `TURN ${G.turn}`, 356, 28, 18, '#ffffff', 'left', 900);
+  text(ctx, `ROUND ${G.turn}/${G.roundLimit || 10}`, 356, 28, 17, '#ffffff', 'left', 900);
   const avg = averageIce(G.tiles);
   text(ctx, `ICE ${avg}%`, 356, 51, 13, '#b8f1ff', 'left', 800);
   bar(ctx, 424, 47, 74, 8, avg / 100, avg > 55 ? '#5ea6c6' : '#ff7a5c');

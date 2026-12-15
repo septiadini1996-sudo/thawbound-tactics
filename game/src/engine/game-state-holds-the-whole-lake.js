@@ -25,6 +25,17 @@ export const G = {
   progress: { wonBattles: [], rows: {} },
   rng: Math.random,
   shake: 0,
+  overlay: '',
+  undo: null,
+  confirmEnd: false,
+  paused: false,
+  returnScene: 'menu',
+  codexScroll: 0,
+  squad: null,
+  squadPick: ['frostbow', 'spearwarden', 'lanternkeeper', 'netcaster'],
+  squadNote: 'Pick four crew.',
+  cursor: { x: 4, y: 3 },
+  roundLimit: 10,
 };
 export const selectedUnit = () => G.units.find((u) => u.id === G.selectedId && u.alive) || null;
 export const targetUnit = () => G.units.find((u) => u.id === G.targetId && u.alive) || null;

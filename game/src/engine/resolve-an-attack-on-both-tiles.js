@@ -23,6 +23,7 @@ export function resolveAttack(attacker, ability, target) {
   const fc = forecast(attacker, ability, target);
   if (!fc || !fc.inRange) { G.message = 'Out of range — move closer.'; return null; }
   attacker.acted = true;
+  G.undo = null; G.confirmEnd = false;
   const roll = randInt(G.rng, 1, 100);
   if (roll > fc.hit && ability.kind !== 'anchor' && ability.kind !== 'refreeze') {
     explainMiss(attacker, ability, target, fc, roll);
@@ -46,7 +47,7 @@ export function resolveAttack(attacker, ability, target) {
   if (ability.kind === 'anchor') {
     attacker.anchored = true;
     crackTile(attacker.x, attacker.y, ability.ice);
-    addFloater(attacker.x, attacker.y, 'ANCHORED', '#b8f1ff');
+    addFloater(attacker.x, attacker.y, 'BRACED · 1 ROUND', '#b8f1ff');
     addLog(`${attacker.short} anchors. Ice holds at ${tileAt(attacker.x, attacker.y).ice}%.`);
     return { hit: true, fc };
   }

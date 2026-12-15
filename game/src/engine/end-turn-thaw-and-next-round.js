@@ -16,6 +16,12 @@ export function endTurn() {
   const lakeThaw = G.battleNumber >= 26 ? 3 : G.battleNumber >= 16 ? 2 : 1;
   for (const row of G.tiles) for (const t of row) if (t.ice > 0) t.ice = Math.max(0, t.ice - lakeThaw);
   checkAllFalls();
+  if (G.turn >= (G.roundLimit || 10) && G.phase !== 'over') {
+    G.phase = 'over';
+    G.message = 'DEFEAT — the round limit passed';
+    addLog(`Round ${G.turn}/${G.roundLimit}: the lake closes the objective.`);
+    return;
+  }
   G.turn++;
   G.phase = 'crew';
   for (const unit of crewAlive()) { unit.acted = false; unit.moved = false; unit.anchored = false; }

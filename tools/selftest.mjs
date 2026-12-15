@@ -11,6 +11,9 @@ import { endTurn } from '../game/src/engine/end-turn-thaw-and-next-round.js';
 import { moveRange } from '../game/src/engine/move-range-across-cracking-ice.js';
 import { allIntents } from '../game/src/engine/foe-intents-shown-before-they-act.js';
 import { stageCover, stageAfterRound } from '../game/src/engine/shot-presets-stage-the-four-frames.js';
+import { toggleSquad, squadWeight, undoMove, requestEndTurn, foeBehavior, updateFalls }
+  from '../game/src/scenes/parity-systems-how-squad-pause.js';
+import { handleKey } from '../game/src/engine/keyboard-controls-for-the-whole-game.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -59,6 +62,33 @@ ok(tileAt(afterBrute.x, afterBrute.y).ice === 0, 'frame 2 brute tile is a water 
 ok(afterSpear.x === 5 && afterSpear.y === 4 && afterSpear.hp === 7, 'frame 2 spear slid and took damage');
 ok(afterFrost.x === 1 && afterFrost.hp === 9 && G.selectedId === afterFrost.id, 'frame 2 selects lighter frostbow');
 ok(G.log[0].includes('VICTORY') && G.lastMiss.title === 'LAST SHOT MISSED', 'frame 2 keeps victory log and miss banner');
+
+G.squadPick = [];
+for (const id of ['frostbow', 'spearwarden', 'lanternkeeper', 'netcaster']) toggleSquad(id);
+ok(G.squadPick.length === 4 && squadWeight() <= 10, 'squad of four inside weight cap');
+ok(toggleSquad('icebreaker') === false && G.squadNote.includes('full'), 'full squad gives feedback');
+G.squad = [...G.squadPick];
+startBattle(4, 'battle');
+ok(G.units.filter((u) => u.side === 'crew').length === 4, 'chosen squad enters battle');
+G.squad = null;
+const mover = G.units.find((u) => u.side === 'crew');
+G.undo = { id: mover.id, x: mover.x, y: mover.y, tileX: mover.x, tileY: mover.y, ice: 50 };
+mover.x = 0; mover.y = 0; mover.moved = true;
+ok(undoMove() && mover.moved === false, 'undo move restores the crew member');
+let ended = false;
+ok(requestEndTurn(() => { ended = true; }) === false && !ended, 'end turn asks before wasting crew');
+ok(requestEndTurn(() => { ended = true; }) === true && ended, 'second end turn confirms');
+ok(foeBehavior(FOES[0]).length > 20, 'foe AI behaviour is documented');
+const sinking = G.units.find((u) => u.side === 'foe');
+Object.assign(sinking, { alive: false, fallT: 0.1 });
+updateFalls(0.5);
+ok(sinking.fallT > 0.1 && sinking.fallT < 1, 'fallen foe sinks gradually into the water');
+G.scene = 'battle'; G.cursor = { x: 2, y: 2 };
+handleKey('ArrowRight', {});
+ok(G.cursor.x === 3, 'arrow keys move the battle cursor');
+handleKey('g', { danger: () => { G.overlay = 'danger'; } });
+ok(G.overlay === 'danger', 'G toggles the danger overlay');
+ok(G.roundLimit === 10, 'objective round limit is printed state');
 
 // Full simulated battle: crew attacks nearest foe, end turn, until decided.
 startBattle(1, 'battle');

@@ -33,7 +33,7 @@ export function stageAfterRound() {
   for (const [id, [x, y, hp]] of Object.entries(slid)) {
     Object.assign(unit(id), { x, y, hp, moved: true, acted: false });
   }
-  Object.assign(unit('brute'), { hp: 0, alive: false, fallT: 1, acted: true });
+  Object.assign(unit('brute'), { hp: 0, alive: false, fallT: 0.62, acted: true });
   const cracked = [
     [0, 3, 52], [1, 3, 74], [2, 1, 82], [3, 1, 42], [4, 4, 48], [5, 4, 70],
     [6, 5, 38], [5, 5, 43], [3, 5, 18], [4, 5, 41], [5, 0, 84], [6, 0, 80],
@@ -50,7 +50,6 @@ export function stageAfterRound() {
   G.log = ['VICTORY — Brute through ice.', 'Round 3: 6 slid, 1 through.'];
   G.stats = { won: 3, drowned: 10, saved: 2, iceBroken: 23, combos: 7, misses: 2, score: 1490 };
   G.floaters = [
-    { x: 522, y: 196, text: 'THROUGH THE ICE', color: '#b8f1ff', life: 99 },
     { x: 626, y: 300, text: '-7', color: '#ffb3a7', life: 99 },
     { x: 470, y: 210, text: '-5', color: '#ffb3a7', life: 99 },
   ];
@@ -71,6 +70,8 @@ export function stageShot(name) {
   else if (name === 'codex') { startBattle(4, 'codex'); G.codexClass = 0; G.codexTab = 'combos'; }
   else if (name === 'atlas') { seedLedgerDemo(); startBattle(36, 'atlas'); seedLedgerDemo(); }
   else if (name === 'ledger') { startBattle(36, 'ledger'); seedLedgerDemo(); }
+  else if (name === 'howto') { startBattle(4, 'howto'); G.returnScene = 'menu'; }
+  else if (name === 'squad') { startBattle(4, 'squad'); }
   else if (name === 'menu' || name === 'start') { startBattle(4, 'menu'); }
   else startBattle(4, 'menu');
 }

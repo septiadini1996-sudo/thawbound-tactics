@@ -8,7 +8,8 @@ export function checkFall(unit) {
   if (!tile) return false;
   if (tile.ice <= fallThreshold(unit.weight)) {
     unit.alive = false;
-    unit.fallT = 1;
+    unit.fallT = 0.04;
+    tile.ice = 0;
     unit.hp = 0;
     spawnShards(unit.x, unit.y, 26, '#bfe6f5');
     addFloater(unit.x, unit.y, 'THROUGH THE ICE', '#ffd166');
