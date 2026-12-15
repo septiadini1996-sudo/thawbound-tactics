@@ -42,9 +42,10 @@ export function drawUnitAt(ctx, unit, x, y, s, time, opts = {}) {
   }
   if (!sil && opts.shadow !== false) drawContactShadow(ctx, x, y, s * (look.bulk || 1));
   if (!sil && opts.outline !== false) {
-    // Firm dark outer contour, TIPWATER-style: the silhouette stamped in
-    // eight directions behind the figure so it reads at a glance on snow.
-    const r = Math.max(1.5, 3.4 * s);
+    // Bold black outer contour, stronger than v26 (Cio 15:33 WIB): the
+    // silhouette stamped in eight directions behind the figure, near-black
+    // and wide, so every figure reads at a glance on the snow.
+    const r = Math.max(2.4, 5.2 * s);
     for (let a = 0; a < 8; a++) {
       const t = a * Math.PI / 4;
       drawUnitAt(ctx, unit, x + Math.cos(t) * r, yy + Math.sin(t) * r, s, time,

@@ -1,6 +1,6 @@
 import { COLS, ROWS, tileCorners } from '../engine/isometric-grid-math-for-the-lake.js';
 import { poly, ell, seg, circ } from './unit-body-coat-belt-and-boots.js';
-export const BOARD_DEPTH = 58;
+export const BOARD_DEPTH = 36;
 export function boardOutline() {
   return {
     top: tileCorners(0, 0)[0], right: tileCorners(COLS - 1, 0)[1],
@@ -19,7 +19,7 @@ function sideFace(ctx, a, b, colors) {
   }
   for (let i = 0; i < 15; i++) {
     const t = (i + 0.5) / 15, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t + BOARD_DEPTH;
-    poly(ctx, [[x - 4.6, y], [x + 4.6, y], [x, y + 10 + ((i * 29) % 17)]], 'rgba(214,240,250,0.92)');
+    poly(ctx, [[x - 3.6, y], [x + 3.6, y], [x, y + 5 + ((i * 29) % 8)]], 'rgba(214,240,250,0.8)');
   }
 }
 function dockRim(ctx, a, b, lit) {
@@ -43,15 +43,35 @@ function dockRim(ctx, a, b, lit) {
 }
 export function drawBoardSides(ctx) {
   const { top, right, bottom, left } = boardOutline();
-  ell(ctx, 392, bottom.y + BOARD_DEPTH + 22, 380, 48, 'rgba(4,30,48,0.55)');
-  ell(ctx, 392, bottom.y + BOARD_DEPTH + 13, 336, 35, 'rgba(24,100,134,0.4)');
-  for (let i = 0; i < 16; i++)
-    ell(ctx, 70 + i * 42 + (i % 3) * 9, bottom.y + BOARD_DEPTH + 16 + Math.abs(i - 8) * -2.2 + (i % 2) * 7,
-      22, 4.6, 'rgba(230,246,252,0.4)');
+  // Tight contact shadow on the water directly under the hull, no air gap:
+  // the floe sits IN the lake, it never hovers above it.
+  ell(ctx, 392, bottom.y + BOARD_DEPTH + 7, 352, 34, 'rgba(4,30,48,0.5)');
+  ell(ctx, 392, bottom.y + BOARD_DEPTH + 3, 318, 26, 'rgba(24,100,134,0.38)');
   sideFace(ctx, left, bottom, ['#7fb6d4', '#5d97bc', '#417fa8', '#2c658e', '#1c4c70']);
   sideFace(ctx, bottom, right, ['#5d97bc', '#417fa8', '#2c658e', '#1c4c70', '#123a58']);
-  seg(ctx, left.x, left.y + BOARD_DEPTH, bottom.x, bottom.y + BOARD_DEPTH, 3.4, 'rgba(240,250,253,0.85)');
-  seg(ctx, bottom.x, bottom.y + BOARD_DEPTH, right.x, right.y + BOARD_DEPTH, 3.4, 'rgba(240,250,253,0.7)');
+  // Submerged hull: lake water washes over the lower strata, so the waterline
+  // cuts the floe and the board reads seated in the water, not on top of it.
+  const wl = BOARD_DEPTH * 0.52;
+  poly(ctx, [[left.x, left.y + wl], [bottom.x, bottom.y + wl],
+    [bottom.x, bottom.y + BOARD_DEPTH + 7], [left.x, left.y + BOARD_DEPTH + 7]],
+    'rgba(16,84,116,0.52)');
+  poly(ctx, [[bottom.x, bottom.y + wl], [right.x, right.y + wl],
+    [right.x, right.y + BOARD_DEPTH + 7], [bottom.x, bottom.y + BOARD_DEPTH + 7]],
+    'rgba(12,70,100,0.55)');
+  // Foam contact line where hull meets water, broken into laps along both edges.
+  for (const [a, b] of [[left, bottom], [bottom, right]]) {
+    for (let i = 0; i < 14; i++) {
+      const t0 = i / 14, t1 = t0 + 0.045;
+      seg(ctx, a.x + (b.x - a.x) * t0, a.y + (b.y - a.y) * t0 + wl,
+        a.x + (b.x - a.x) * t1, a.y + (b.y - a.y) * t1 + wl,
+        2.6, 'rgba(238,250,253,0.9)');
+      const mx = a.x + (b.x - a.x) * (t0 + 0.02);
+      const my = a.y + (b.y - a.y) * (t0 + 0.02) + BOARD_DEPTH + 5;
+      ell(ctx, mx, my, 15, 3.4, 'rgba(230,246,252,0.42)');
+    }
+  }
+  seg(ctx, left.x, left.y + BOARD_DEPTH, bottom.x, bottom.y + BOARD_DEPTH, 2.4, 'rgba(190,228,244,0.55)');
+  seg(ctx, bottom.x, bottom.y + BOARD_DEPTH, right.x, right.y + BOARD_DEPTH, 2.4, 'rgba(190,228,244,0.45)');
   poly(ctx, [[top.x, top.y - 6], [right.x + 8, right.y], [bottom.x, bottom.y + 6], [left.x - 8, left.y]],
     '#dceef6');
   dockRim(ctx, left, bottom, true);

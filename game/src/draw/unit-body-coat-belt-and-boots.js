@@ -1,4 +1,4 @@
-export const SIL = '#241a3e';
+export const SIL = '#0d0a14';
 export function shadeColor(hex, amt) {
   if (!hex.startsWith('#')) return hex;
   const n = parseInt(hex.slice(1), 16), cl = (v) => Math.max(0, Math.min(255, v));

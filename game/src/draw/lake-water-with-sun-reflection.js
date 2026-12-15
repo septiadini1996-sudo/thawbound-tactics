@@ -1,6 +1,6 @@
 import { ell, seg, poly } from './unit-body-coat-belt-and-boots.js';
 export function drawWater(ctx, w, h, water, time) {
-  const hz = 292, g = ctx.createLinearGradient(0, hz, 0, h);
+  const hz = 260, g = ctx.createLinearGradient(0, hz, 0, h);
   g.addColorStop(0, '#2a7a94'); g.addColorStop(0.3, water); g.addColorStop(0.72, '#0c3c56'); g.addColorStop(1, '#062638');
   ctx.fillStyle = g; ctx.fillRect(0, hz, w, h - hz);
   ell(ctx, w * 0.34, hz + 9, 230, 13, 'rgba(255,196,116,0.42)');

@@ -9,12 +9,12 @@ import { blitCachedLayer, worldSignature } from '../draw/cached-lake-layers-keep
 import { finishWorld } from '../draw/material-finish-ice-wood-and-fur.js';
 function paintStillLake(ctx, w, h, lake, props) {
   drawSky(ctx, w, h, lake.sky, 1.2);
-  drawMountains(ctx, 292);
+  drawMountains(ctx, 244);
   drawWater(ctx, w, h, lake.water, 1.2);
   drawPineShore(ctx);
   if (props) {
-    drawCabin(ctx, 52, 398, 0.84);
-    drawBarrel(ctx, 742, 428, 1.25);
+    drawCabin(ctx, 58, 262, 0.52);
+    drawBarrel(ctx, 716, 266, 0.72);
   }
   finishWorld(ctx, w, h);
 }
