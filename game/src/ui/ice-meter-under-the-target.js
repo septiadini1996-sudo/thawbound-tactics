@@ -15,9 +15,10 @@ export function drawIceMeter(ctx) {
   ctx.setLineDash([]);
   ctx.beginPath(); ctx.ellipse(c.x, c.y + 8, 42, 21, 0, 0, Math.PI * 2);
   ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 3; ctx.stroke();
-  // Payoff pill big enough to read across the board at a glance.
-  pill(ctx, px, py, 190, 56, 'rgba(96,26,18,0.96)', '#ffb3a7');
-  text(ctx, `${ability.dmg[0]}-${ability.dmg[1]} · ${fc.hit}%`, px + 95, py + 19, 23, '#ffffff', 'center', 900);
+  // Payoff pill readable across the board, small enough not to bury
+  // the target figure and the tiles around it.
+  pill(ctx, px, py, 158, 46, 'rgba(96,26,18,0.94)', '#ffb3a7');
+  text(ctx, `${ability.dmg[0]}-${ability.dmg[1]} · ${fc.hit}%`, px + 79, py + 16, 20, '#ffffff', 'center', 900);
   text(ctx, fc.falls ? `then ${target.short} FALLS` : `ice ${fc.iceBefore}% → ${fc.iceAfter}%`,
-    px + 95, py + 42, 15.5, '#ffd166', 'center', 900);
+    px + 79, py + 36, 14, '#ffd166', 'center', 900);
 }

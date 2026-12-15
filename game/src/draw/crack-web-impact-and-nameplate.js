@@ -96,6 +96,7 @@ export function drawSelectedNameplate(ctx) {
 
 export function drawCrackWebFinish(ctx, scene) {
   if (scene !== 'battle') return 0;
-  const spokes = drawCrackWeb(ctx);
-  return spokes + drawSelectedNameplate(ctx);
+  // No nameplate over the selected figure any more: the gold ring and
+  // the unit card already name the actor, and the plate crowded heads.
+  return drawCrackWeb(ctx);
 }

@@ -14,8 +14,8 @@ export function drawMoveOverlay(ctx, tiles, time) {
 export function drawRangeOverlay(ctx, tiles) {
   for (const t of tiles) {
     diamond(ctx, t.x, t.y, -7);
-    ctx.strokeStyle = 'rgba(255,110,80,0.9)'; ctx.lineWidth = 2.4;
-    ctx.setLineDash([7, 5]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(255,110,80,0.55)'; ctx.lineWidth = 1.8;
+    ctx.setLineDash([3, 6]); ctx.stroke(); ctx.setLineDash([]);
   }
 }
 export function drawHoverTile(ctx, tile) {
@@ -25,7 +25,7 @@ export function drawHoverTile(ctx, tile) {
 }
 export function drawSelectionRing(ctx, unit, time, color = '#ffd166') {
   const c = tileCenter(unit.x, unit.y), r = 40 + Math.sin(time * 5) * 3.4;
-  for (const [rr, col, lw] of [[r, color, 3.6], [r - 8, 'rgba(255,209,102,0.5)', 2.2]]) {
+  for (const [rr, col, lw] of [[r, color, 3.2]]) { // one clean ring per figure
     ctx.beginPath(); ctx.ellipse(c.x, c.y + 8, rr, rr / 2, 0, 0, Math.PI * 2);
     ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
   }
