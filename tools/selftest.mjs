@@ -81,6 +81,10 @@ import {
   FORECAST_AIR_FIXES, PAYOFF_TEXT_SIZE, REASON_ROW_AIR,
   drawForecastAirFinish,
 } from '../game/src/draw/forecast-big-numbers-quiet-air.js';
+import {
+  GLASS_STAGE_FIXES, GLASS_HEART_ALPHA, glassDepth,
+  drawGlassStageFinish,
+} from '../game/src/draw/deep-glass-centre-clean-figure-stage.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -286,4 +290,12 @@ ok(drawForecastAirFinish(iceCtx, 'battle') === 1, 'airy forecast redraws on cove
 stageAfterRound();
 ok(drawForecastAirFinish(iceCtx, 'battle') === 1, 'airy missed panel redraws after round');
 ok(drawForecastAirFinish(iceCtx, 'codex') === 0, 'forecast air stays on battle frame');
+ok(GLASS_STAGE_FIXES.length === 5, 'glass stage audit names five material fixes');
+ok(glassDepth(30) > glassDepth(90), 'thin ice shows deeper lake blue');
+ok(GLASS_HEART_ALPHA < 0.4, 'glass heart deepens without hiding the tile');
+stageCover();
+ok(drawGlassStageFinish(iceCtx, 'battle') > 20, 'glass hearts and foot rings stage the cover');
+ok(drawGlassStageFinish(iceCtx, 'codex') === 16, 'sixteen codex plinths gain contact cores');
+ok(drawGlassStageFinish(iceCtx, 'ledger') === 1, 'ledger corners take the warm vignette');
+ok(drawGlassStageFinish(iceCtx, 'menu') === 0, 'glass stage leaves other scenes alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);

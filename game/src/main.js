@@ -24,6 +24,7 @@ import './draw/chase-depth-foreground-and-ledger-hulls.js';
 import './draw/warm-clean-figures-sunset-contrast.js';
 import './draw/quiet-panel-airy-figures.js';
 import './draw/forecast-big-numbers-quiet-air.js';
+import './draw/deep-glass-centre-clean-figure-stage.js';
 import { G } from './engine/game-state-holds-the-whole-lake.js';
 import { clearButtons } from './engine/click-regions-registered-while-drawing.js';
 import { startBattle } from './engine/start-a-battle-from-the-campaign.js';
@@ -53,6 +54,8 @@ import { drawChaseDepthFinish } from './draw/chase-depth-foreground-and-ledger-h
 import { drawWarmCleanFinish } from './draw/warm-clean-figures-sunset-contrast.js';
 import { drawQuietPanelFinish } from './draw/quiet-panel-airy-figures.js';
 import { drawForecastAirFinish } from './draw/forecast-big-numbers-quiet-air.js';
+import { drawGlassStageFinish }
+  from './draw/deep-glass-centre-clean-figure-stage.js';
 import { drawCodex } from './scenes/codex-twelve-classes-sixty-abilities.js';
 import { drawAtlas } from './scenes/atlas-six-lakes-thirty-battles.js';
 import { drawLedger } from './scenes/ledger-the-campaign-remembered.js';
@@ -166,6 +169,7 @@ function frame(now) {
   drawWarmCleanFinish(ctx, G.scene);
   drawQuietPanelFinish(ctx, G.scene);
   drawForecastAirFinish(ctx, G.scene);
+  drawGlassStageFinish(ctx, G.scene);
   if (G.paused && G.scene === 'battle') drawPause(ctx);
   requestAnimationFrame(frame);
 }
