@@ -47,8 +47,8 @@ function wallSegment(ctx, x1, y1, x2, y2, depth) {
 
 export function drawBoardSideWall(ctx) {
   let drawn = 0;
-  drawn += wallSegment(ctx, 10, 362, 302, 472, 17);
-  drawn += wallSegment(ctx, 482, 472, 774, 362, 17);
+  drawn += wallSegment(ctx, 10, 362, 302, 472, 26);
+  drawn += wallSegment(ctx, 482, 472, 774, 362, 26);
   return drawn;
 }
 
