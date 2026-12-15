@@ -120,6 +120,10 @@ import {
   MISS_PILL_Y, MISS_PILL_H,
   payoffPillSpot, hpBarSpot, drawClearCoverFinish,
 } from '../game/src/draw/clear-cover-no-overlap-finish.js';
+import {
+  CLEAN_SCENE_FIXES, CLEAN_CHIP_W, SATURATION_GRADE,
+  cleanMissSpot, cleanChipSpot, drawCleanScene,
+} from '../game/src/draw/one-clean-scene-ten-second-hook.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -436,4 +440,22 @@ const livingSpots = G.units.filter((u) => u.alive)
 ok(new Set(livingSpots.map(([x, y]) => `${x},${y}`)).size
   === livingSpots.length,
   'after-round survivors each own a separate tile');
+ok(CLEAN_SCENE_FIXES.length === 8,
+  'clean scene audit names eight removals and keeps');
+ok(cleanMissSpot().gap >= 24,
+  'miss pill floats a clear gap above the catalogue banner');
+ok(CLEAN_CHIP_W <= 160
+  && cleanChipSpot({ x: 546, y: 367 }).y > 367,
+  'through-ice chip stays small below the broken hole');
+stageAfterRound();
+ok(drawCleanScene(iceCtx, 'battle') === 2,
+  'after-round frame keeps only miss pill and small chip');
+stageCover();
+ok(drawCleanScene(iceCtx, 'battle') === 0,
+  'cover carries no extra label beyond the one payoff');
+ok(drawCleanScene(iceCtx, 'codex') === 0,
+  'clean scene leaves the codex alone');
+ok(SATURATION_GRADE.includes('saturate(1.3)')
+  && SATURATION_GRADE.includes('contrast(1.08)'),
+  'saturation and contrast sharpened, no new strokes');
 console.log(`SELFTEST PASS ${checks}/${checks}`);

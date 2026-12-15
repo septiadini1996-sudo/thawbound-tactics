@@ -73,8 +73,10 @@ export function drawUnitAt(ctx, unit, x, y, s, time, opts = {}) {
 }
 export function drawUnitOnTile(ctx, unit, time) {
   const c = tileCenter(unit.x, unit.y);
-  // No health bar here: the clear-cover finish draws the
-  // single bar last, clear of every head.
-  drawUnitAt(ctx, unit, c.x, c.y + 10, unitScale(unit) * 0.6, time,
+  // Figures drawn once at full clean scale, never
+  // redrawn larger over themselves by a finish pass.
+  // No health bar here: the clear-cover pass draws
+  // the single bar last, clear of every head.
+  drawUnitAt(ctx, unit, c.x, c.y + 10, unitScale(unit) * 0.72, time,
     { hp: false });
 }

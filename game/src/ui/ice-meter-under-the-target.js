@@ -14,12 +14,9 @@ export function drawIceMeter(ctx) {
   const c = tileCenter(target.x, target.y);
   const spot = payoffPillSpot(c);
   const px = spot.x, py = spot.y;
-  ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 2.6; ctx.setLineDash([5, 4]);
-  ctx.beginPath();
-  ctx.moveTo(px + PAYOFF_PILL_W - 34, py + PAYOFF_PILL_H);
-  ctx.lineTo(c.x + 16, c.y - 118);
-  ctx.stroke();
-  ctx.setLineDash([]);
+  // One payoff pill only, no dashed leader scribble
+  // crossing the board: the red ring on the target
+  // tile already ties the decision to its figure.
   ctx.beginPath(); ctx.ellipse(c.x, c.y + 8, 42, 21, 0, 0, Math.PI * 2);
   ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 3; ctx.stroke();
   // Payoff pill readable across the board, small enough not to bury
