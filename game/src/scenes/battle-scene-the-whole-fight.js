@@ -1,6 +1,8 @@
 import { G, selectedUnit, targetUnit } from '../engine/game-state-holds-the-whole-lake.js';
 import { drawWorld } from './world-backdrop-lake-at-sunset.js';
-import { drawBoardSides, drawWaterlineWaves } from '../draw/board-sides-strata-and-icicles.js';
+import {
+  drawBoardSides, drawWaterlineWaves,
+} from '../draw/board-sides-strata-and-icicles.js';
 import { drawTileTop } from '../draw/tile-tops-ice-texture-and-sheen.js';
 import { drawCracks } from '../draw/cracks-holes-and-melt-pools.js';
 import { blitCachedCrop, boardSignature } from '../draw/cached-lake-layers-keep-sixty-frames.js';
@@ -36,8 +38,8 @@ export function drawBattle(ctx, w, h) {
       for (const tile of tiles) drawTileTop(layer, tile, 1.2);
       for (const tile of tiles) drawCracks(layer, tile, 1.2);
       finishBoard(layer, tiles);
-    }, { x: 0, y: 120, w: 770, h: 400 });
-    drawWaterlineWaves(ctx, G.time);
+    }, { x: 0, y: 90 + 30, w: 760 + 10, h: 450 - 50 });
+    drawWaterlineWaves(ctx, G.time * 1);
   });
   withFloatingBoard(ctx, G, G.time, () => {
   const sel = selectedUnit();

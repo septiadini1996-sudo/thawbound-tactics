@@ -1,14 +1,14 @@
 import { ell, circ, seg } from './unit-body-coat-belt-and-boots.js';
 export function drawSky(ctx, w, h, palette, time) {
-  const g = ctx.createLinearGradient(0, 0, 0, 190);
+  const g = ctx.createLinearGradient(0, 0, 0, 148 + 42);
   g.addColorStop(0, palette[0]); g.addColorStop(0.38, palette[1]);
   g.addColorStop(0.72, palette[2]); g.addColorStop(0.92, '#ffb35c'); g.addColorStop(1, '#ffd98a');
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  const sx = w * 0.34, sy = 152;
+  const sx = w * 0.34, sy = 148 + 4;
   const glow = ctx.createRadialGradient(sx, sy, 6, sx, sy, 340);
   glow.addColorStop(0, 'rgba(255,226,160,0.98)'); glow.addColorStop(0.28, 'rgba(255,172,92,0.48)');
   glow.addColorStop(0.62, 'rgba(240,110,90,0.18)'); glow.addColorStop(1, 'rgba(240,110,90,0)');
-  ctx.fillStyle = glow; ctx.fillRect(0, 0, w, 220);
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, w, 148 + 72);
   circ(ctx, sx, sy, 34, '#ffdf9e'); circ(ctx, sx, sy, 27, '#fff3c8');
   for (let i = 0; i < 11; i++) {
     const cy = 36 + i * 24, cx = (i * 211 + 90) % (w + 200) - 100, cw = 80 + (i % 3) * 58;

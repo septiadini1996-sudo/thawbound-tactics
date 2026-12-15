@@ -18,8 +18,8 @@ export function drawMenu(ctx, w, h) {
     blitCachedCrop(ctx, 'board', boardSignature(tiles), w, h, (layer) => {
       drawBoardSides(layer, 1.2);
       for (const tile of tiles) { drawTileTop(layer, tile, 1.2); drawCracks(layer, tile, 1.2); }
-    }, { x: 0, y: 120, w: 770, h: 400 });
-    drawWaterlineWaves(ctx, G.time);
+    }, { x: 0, y: 90 + 30, w: 760 + 10, h: 450 - 50 });
+    drawWaterlineWaves(ctx, G.time * 1);
     for (const unit of G.units.filter((u) => u.alive)) drawUnitOnTile(ctx, unit, G.time);
   });
   panel(ctx, 232, 36, 560, 196, 'rgba(8,28,44,0.88)', '#ffd166');

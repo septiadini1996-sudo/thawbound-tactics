@@ -2,7 +2,8 @@ export const COLS = 7;
 export const ROWS = 6;
 export const TILE_W = 104;
 export const TILE_H = 52;
-export const ORIGIN = { x: 366, y: 180 };
+// Board origin sits low enough that the whole sheet is below the horizon.
+export const ORIGIN = { x: 366, y: 152 + 28 };
 export function tileCenter(x, y) {
   return { x: ORIGIN.x + (x - y) * (TILE_W / 2), y: ORIGIN.y + (x + y) * (TILE_H / 2) };
 }
