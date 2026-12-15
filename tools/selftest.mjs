@@ -101,6 +101,10 @@ import {
   BIGGER_FIGURE_FIXES, FIGURE_GROWTH, ledgerFloeSpot,
   drawBiggerFigureFinish,
 } from '../game/src/draw/bigger-figures-warm-ledger-hulls.js';
+import {
+  CODEX_ALIGN_FIXES, CODEX_COLUMN_STEP, alignedNameSpot,
+  drawCodexAlignFinish,
+} from '../game/src/draw/codex-names-aligned-combo-arrows.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -356,4 +360,12 @@ ok(drawBiggerFigureFinish(iceCtx, 'ledger') === 6,
   'six ledger hulls hung under the floes');
 ok(drawBiggerFigureFinish(iceCtx, 'codex') === 0,
   'bigger figures leave the codex alone');
+ok(CODEX_ALIGN_FIXES.length === 5, 'codex alignment audit names five fixes');
+ok(alignedNameSpot(7).x - alignedNameSpot(0).x === 7 * CODEX_COLUMN_STEP,
+  'name chips walk the exact figure grid, no drift');
+ok(alignedNameSpot(15).x + 59 < 1010, 'last chip stays inside the panel');
+ok(drawCodexAlignFinish(iceCtx, 'codex') === 22,
+  'halo sixteen chips and five combo arrows drawn');
+ok(drawCodexAlignFinish(iceCtx, 'battle') === 0,
+  'codex alignment leaves the battle alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
