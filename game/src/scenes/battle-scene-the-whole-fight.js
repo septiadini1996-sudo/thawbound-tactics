@@ -47,7 +47,7 @@ export function drawBattle(ctx, w, h) {
       drawReferenceIceTint(layer, tiles);
       drawThickIceSlab(layer, tiles);
       drawFloeEdge(layer);
-    }, { x: 0, y: 90 + 30, w: 790 + 10, h: 450 - 50 });
+    }, { x: 0, y: 120, w: 800, h: 400 }); // cached crop covers wider board
     drawWaterlineWaves(ctx, G.time * 1);
   });
   drawFloatingShards(ctx, G.time);

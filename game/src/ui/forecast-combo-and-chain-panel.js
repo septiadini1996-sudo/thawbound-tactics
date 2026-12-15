@@ -30,7 +30,7 @@ export function drawForecastPanel(ctx) {
   // Payoff, not a zero: the ice breaking under them is the kill here, so
   // the big third number shouts FALLS instead of advertising 0% KILL.
   const payoff = fc.falls
-    ? { big: 'FALLS', size: 26, color: '#ffd166', label: 'THROUGH ICE' }
+    ? { big: 'FALLS', size: 26, color: '#ffd166', label: 'THROUGH ICE' } // payoff shouts
     : fc.kill > 0
       ? { big: `${fc.kill}%`, size: 32, color: '#ffffff', label: 'KILL' }
       : { big: `${fc.iceBefore}→${fc.iceAfter}%`, size: 24, color: '#b8f1ff', label: 'ICE AFTER' };

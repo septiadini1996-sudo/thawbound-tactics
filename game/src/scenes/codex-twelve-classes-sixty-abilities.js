@@ -16,7 +16,8 @@ const iceText = (a) => (a.ice > 0 ? `ice -${a.ice}%` : a.ice < 0 ? `ice +${-a.ic
 export function drawCodex(ctx, w, h) {
   drawWorld(ctx, w, h, { props: false });
   textShadow(ctx, 'CODEX · 12 CLASSES · 60 ABILITIES', 512, 40, 34, '#ffd166', 'center', 900);
-  textShadow(ctx, '24 FOES · 6 BOSSES · 72 COMBOS · 36 TERRAIN · 36 BATTLES', 512, 74, 21, '#ffffff', 'center', 900);
+  const catalogueLine = '24 FOES · 6 BOSSES · 72 COMBOS · 36 TERRAIN · 36 BATTLES';
+  textShadow(ctx, catalogueLine, 512, 74, 21, '#ffffff', 'center', 900);
   [['1 CLASSES', 'tabClasses'], ['2 FOES', 'tabFoes'], ['3 TERRAIN', 'tabTerrain'],
     ['4 COMBOS', 'tabCombos'], ['5 STATUSES', 'tabStatuses'], ['← BACK', 'back']]
     .forEach(([label, action], i) => button(ctx, 196 + i * 106, 94, 100, 30, label, action,
@@ -35,6 +36,7 @@ export function drawCodex(ctx, w, h) {
   });
   veilCodexSun(ctx, w, h);
   panel(ctx, 24, 318, 976, 302);
+  // Live systems strip proves depth below the combo catalogue.
   if (drawCodexList(ctx)) { drawLiveSystemsStrip(ctx); return; }
   const cls = CLASSES[G.codexClass], first = abilitiesOf(cls.id)[0];
   ctx.beginPath(); ctx.ellipse(132, 566, 62, 16, 0, 0, Math.PI * 2);

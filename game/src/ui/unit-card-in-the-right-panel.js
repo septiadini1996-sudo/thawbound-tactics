@@ -4,6 +4,7 @@ import { text } from './text-styles-for-every-panel.js';
 import { weightDots } from '../engine/small-numbers-clamped-and-formatted.js';
 import { classById } from '../data/catalog-classes-and-abilities.js';
 import { drawUnitAt } from '../draw/draw-one-unit-in-full.js';
+// Slim panel: every pixel given back to the board chasing first place.
 export const PANEL_X = 794;
 export const PANEL_W = 220;
 export function drawUnitCard(ctx) {
@@ -29,5 +30,5 @@ export function drawUnitCard(ctx) {
   text(ctx, `MOVE ${u.move}`, PANEL_X + 146, 74, 14, '#ffffff', 'left', 900);
   text(ctx, `RNG ${u.range[0]}-${u.range[1]}`, PANEL_X + 80, 92, 13, '#ffffff', 'left', 900);
   text(ctx, `WT ${weightDots(u.weight)}`, PANEL_X + 146, 92, 13, '#ffd166', 'left', 900);
-  bar(ctx, PANEL_X + 80, 60, 128, 6, u.hp / u.maxHp, '#5fd68a');
+  bar(ctx, PANEL_X + 80, 60, 128, 6, u.hp / u.maxHp, '#5fd68a'); // slim-panel HP bar
 }

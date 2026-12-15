@@ -15,6 +15,7 @@ export function drawIceMeter(ctx) {
   ctx.setLineDash([]);
   ctx.beginPath(); ctx.ellipse(c.x, c.y + 8, 42, 21, 0, 0, Math.PI * 2);
   ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 3; ctx.stroke();
+  // Payoff pill big enough to read across the board at a glance.
   pill(ctx, px, py, 190, 56, 'rgba(96,26,18,0.96)', '#ffb3a7');
   text(ctx, `${ability.dmg[0]}-${ability.dmg[1]} · ${fc.hit}%`, px + 95, py + 19, 23, '#ffffff', 'center', 900);
   text(ctx, fc.falls ? `then ${target.short} FALLS` : `ice ${fc.iceBefore}% → ${fc.iceAfter}%`,
