@@ -26,6 +26,7 @@ import './draw/quiet-panel-airy-figures.js';
 import './draw/forecast-big-numbers-quiet-air.js';
 import './draw/deep-glass-centre-clean-figure-stage.js';
 import './draw/sunset-backdrop-richness-water-sparkle.js';
+import './draw/front-hull-gold-edge-foam-scallops.js';
 import { G } from './engine/game-state-holds-the-whole-lake.js';
 import { clearButtons } from './engine/click-regions-registered-while-drawing.js';
 import { startBattle } from './engine/start-a-battle-from-the-campaign.js';
@@ -59,6 +60,8 @@ import { drawGlassStageFinish }
   from './draw/deep-glass-centre-clean-figure-stage.js';
 import { drawBackdropRichnessFinish }
   from './draw/sunset-backdrop-richness-water-sparkle.js';
+import { drawFrontHullFinish }
+  from './draw/front-hull-gold-edge-foam-scallops.js';
 import { drawCodex } from './scenes/codex-twelve-classes-sixty-abilities.js';
 import { drawAtlas } from './scenes/atlas-six-lakes-thirty-battles.js';
 import { drawLedger } from './scenes/ledger-the-campaign-remembered.js';
@@ -174,6 +177,7 @@ function frame(now) {
   drawForecastAirFinish(ctx, G.scene);
   drawGlassStageFinish(ctx, G.scene);
   drawBackdropRichnessFinish(ctx, G.scene);
+  drawFrontHullFinish(ctx, G.scene);
   if (G.paused && G.scene === 'battle') drawPause(ctx);
   requestAnimationFrame(frame);
 }

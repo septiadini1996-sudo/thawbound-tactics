@@ -89,6 +89,10 @@ import {
   BACKDROP_RICHNESS_FIXES, SPARKLE_COUNT, sparkleSpot,
   drawBackdropRichnessFinish,
 } from '../game/src/draw/sunset-backdrop-richness-water-sparkle.js';
+import {
+  FRONT_HULL_FIXES, FOAM_SCALLOPS, frontEdgePoint,
+  drawFrontHullFinish,
+} from '../game/src/draw/front-hull-gold-edge-foam-scallops.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -310,4 +314,10 @@ ok(drawBackdropRichnessFinish(iceCtx, 'battle') === SPARKLE_COUNT + 4,
 ok(drawBackdropRichnessFinish(iceCtx, 'codex') === 5, 'five combo rows gain warm edges');
 ok(drawBackdropRichnessFinish(iceCtx, 'ledger') === 1, 'ledger title gains its gold rule');
 ok(drawBackdropRichnessFinish(iceCtx, 'menu') === 0, 'backdrop leaves other scenes alone');
+ok(FRONT_HULL_FIXES.length === 5, 'front hull audit names five contact fixes');
+ok(frontEdgePoint(0.5).y > frontEdgePoint(0).y, 'front edge walks down to the sheet corner');
+stageCover();
+ok(drawFrontHullFinish(iceCtx, 'battle') === FOAM_SCALLOPS + 17,
+  'gold edge foam and snow sparkles ground the sheet');
+ok(drawFrontHullFinish(iceCtx, 'codex') === 0, 'front hull stays on the battle frame');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
