@@ -70,6 +70,16 @@ export function finishUnit(ctx, x, y, s, unit, sil) {
     seg(ctx, x - 18 * s, y - 34 * s, x + 19 * s, y - 34 * s, 1.6 * s, 'rgba(255,225,170,0.42)');
     ell(ctx, x - 8 * s, y - 98 * s, 5 * s, 9 * s, 'rgba(255,235,205,0.20)');
     seg(ctx, x + 24 * s, y - 88 * s, x + 34 * s, y - 62 * s, 1.7 * s, 'rgba(255,244,205,0.58)');
+    // Character life: cold cheeks, striped scarf, snow on shoulders,
+    // breath in the freezing air. Big readable marks, not scribble.
+    ell(ctx, x - 11 * s, y - 92 * s, 4.6 * s, 3.2 * s, 'rgba(244,130,110,0.55)');
+    ell(ctx, x + 12 * s, y - 92 * s, 4.6 * s, 3.2 * s, 'rgba(244,130,110,0.45)');
+    seg(ctx, x - 15 * s, y - 82 * s, x + 16 * s, y - 82 * s, 5 * s, 'rgba(255,209,102,0.85)');
+    seg(ctx, x - 15 * s, y - 79 * s, x + 16 * s, y - 79 * s, 2 * s, 'rgba(178,52,44,0.85)');
+    ell(ctx, x - 19 * s, y - 74 * s, 8 * s, 3.4 * s, 'rgba(255,255,255,0.92)');
+    ell(ctx, x + 19 * s, y - 74 * s, 8 * s, 3.4 * s, 'rgba(255,255,255,0.85)');
+    ell(ctx, x + 22 * s, y - 96 * s, 6 * s, 3.6 * s, 'rgba(255,255,255,0.34)');
+    ell(ctx, x + 30 * s, y - 99 * s, 4 * s, 2.6 * s, 'rgba(255,255,255,0.22)');
   }
   ctx.restore();
 }
