@@ -77,6 +77,10 @@ import {
   QUIET_PANEL_FIXES, INTENT_ROW_AIR, LOG_TEXT_SIZE,
   drawQuietPanelFinish,
 } from '../game/src/draw/quiet-panel-airy-figures.js';
+import {
+  FORECAST_AIR_FIXES, PAYOFF_TEXT_SIZE, REASON_ROW_AIR,
+  drawForecastAirFinish,
+} from '../game/src/draw/forecast-big-numbers-quiet-air.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -275,4 +279,11 @@ ok(drawQuietPanelFinish(iceCtx, 'battle') >= 8, 'foot ellipses and airy intents 
 ok(drawQuietPanelFinish(iceCtx, 'codex') === 7, 'six whole tabs plus live systems strip');
 ok(drawQuietPanelFinish(iceCtx, 'ledger') === 6, 'six crew name chips separate the roster');
 ok(drawQuietPanelFinish(iceCtx, 'menu') === 0, 'quiet finish leaves other scenes alone');
+ok(FORECAST_AIR_FIXES.length === 5, 'forecast air audit names five calm fixes');
+ok(PAYOFF_TEXT_SIZE >= 28 && REASON_ROW_AIR >= 22, 'payoff shouts, reasons breathe');
+stageCover();
+ok(drawForecastAirFinish(iceCtx, 'battle') === 1, 'airy forecast redraws on cover');
+stageAfterRound();
+ok(drawForecastAirFinish(iceCtx, 'battle') === 1, 'airy missed panel redraws after round');
+ok(drawForecastAirFinish(iceCtx, 'codex') === 0, 'forecast air stays on battle frame');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
