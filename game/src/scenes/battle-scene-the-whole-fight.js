@@ -26,6 +26,9 @@ import { text } from '../ui/text-styles-for-every-panel.js';
 import { finishBoard } from '../draw/material-finish-ice-wood-and-fur.js';
 import { drawDangerTip, drawFallWater } from './parity-systems-how-squad-pause.js';
 import { drawLivingLake, withFloatingBoard } from '../draw/living-lake-board-floats-on-water.js';
+import {
+  drawIceSurface, drawFloeEdge, drawFloatingShards,
+} from '../draw/ice-sheet-surface-detail-perfect-float.js';
 export function drawBattle(ctx, w, h) {
   ctx.save();
   if (G.shake > 0) ctx.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
@@ -38,9 +41,12 @@ export function drawBattle(ctx, w, h) {
       for (const tile of tiles) drawTileTop(layer, tile, 1.2);
       for (const tile of tiles) drawCracks(layer, tile, 1.2);
       finishBoard(layer, tiles);
+      drawIceSurface(layer, tiles);
+      drawFloeEdge(layer);
     }, { x: 0, y: 90 + 30, w: 760 + 10, h: 450 - 50 });
     drawWaterlineWaves(ctx, G.time * 1);
   });
+  drawFloatingShards(ctx, G.time);
   withFloatingBoard(ctx, G, G.time, () => {
   const sel = selectedUnit();
   const target = targetUnit();

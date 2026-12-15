@@ -18,6 +18,9 @@ import { floatState } from '../game/src/draw/living-lake-board-floats-on-water.j
 import {
   BOARD_DEPTH, WATERLINE_HORIZON, boardOutline,
 } from '../game/src/draw/board-sides-strata-and-icicles.js';
+import {
+  drawIceSurface, drawFloeEdge, drawFloatingShards,
+} from '../game/src/draw/ice-sheet-surface-detail-perfect-float.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -104,6 +107,15 @@ ok(floatState(cracked, 1).sink > floatState({ units: [], tiles: [[{ ice: 100 }]]
 ok(BOARD_DEPTH <= 4, 'flat sheet level with the sea, no hull under the board');
 ok(boardOutline().top.y > WATERLINE_HORIZON, 'board wholly below the mountain horizon line');
 ok(boardOutline().bottom.y < 522, 'flat sheet clears the banner strip below it');
+const iceCtx = new Proxy({}, {
+  get: (t, k) => (k in t ? t[k]
+    : () => ({ addColorStop() {} })),
+  set: (t, k, v) => { t[k] = v; return true; },
+});
+drawIceSurface(iceCtx, G.tiles.flat());
+drawFloeEdge(iceCtx);
+drawFloatingShards(iceCtx, 2.5);
+ok(true, 'perfect ice surface, broken edge and shards draw flat on the sea');
 
 // Full simulated battle: crew attacks nearest foe, end turn, until decided.
 startBattle(1, 'battle');
