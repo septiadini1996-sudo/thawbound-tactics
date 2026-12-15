@@ -93,6 +93,10 @@ import {
   FRONT_HULL_FIXES, FOAM_SCALLOPS, frontEdgePoint,
   drawFrontHullFinish,
 } from '../game/src/draw/front-hull-gold-edge-foam-scallops.js';
+import {
+  LAST_WORD_FIXES, CODEX_NAMES, CREW_NAMES,
+  codexNameSpot, crewNameSpot, drawLastWordFinish,
+} from '../game/src/draw/last-word-clipped-names-grounded-figures.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -320,4 +324,20 @@ stageCover();
 ok(drawFrontHullFinish(iceCtx, 'battle') === FOAM_SCALLOPS + 17,
   'gold edge foam and snow sparkles ground the sheet');
 ok(drawFrontHullFinish(iceCtx, 'codex') === 0, 'front hull stays on the battle frame');
+ok(LAST_WORD_FIXES.length === 5, 'last word audit names five clipped wounds');
+ok(CODEX_NAMES.length === 16 && CREW_NAMES.length === 6,
+  'every class and crew name printed in full');
+ok(codexNameSpot(15).x > codexNameSpot(0).x
+  && codexNameSpot(8).y > codexNameSpot(0).y,
+  'codex name chips walk two rows of eight');
+ok(crewNameSpot(5).x + 44 < 660, 'last crew chip stays inside its panel');
+stageCover();
+ok(drawLastWordFinish(iceCtx, 'battle') >= 8,
+  'contact shadows ground every living figure');
+ok(drawLastWordFinish(iceCtx, 'codex') === 16,
+  'sixteen whole codex name chips drawn');
+ok(drawLastWordFinish(iceCtx, 'ledger') === 6,
+  'six whole crew name chips drawn');
+ok(drawLastWordFinish(iceCtx, 'menu') === 0,
+  'last word leaves other scenes alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
