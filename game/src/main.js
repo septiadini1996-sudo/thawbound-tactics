@@ -22,10 +22,10 @@ const ctx = canvas.getContext('2d');
 const go = (scene) => () => { G.scene = scene; };
 const actions = {
   menu: go('menu'), battle: go('battle'), codex: go('codex'), atlas: go('atlas'), ledger: go('ledger'),
-  battleStart: () => startBattle(G.progress.wonBattles.length ? Math.min(30, G.progress.wonBattles.length + 1) : 4, 'battle'),
+  battleStart: () => startBattle(G.progress.wonBattles.length ? Math.min(36, G.progress.wonBattles.length + 1) : 4, 'battle'),
   sound: () => toggleSound(),
   endTurn: () => { endTurn(); saveProgress(); },
-  next: () => { startBattle(Math.min(30, G.battleNumber + 1), 'battle'); saveProgress(); },
+  next: () => { startBattle(Math.min(36, G.battleNumber + 1), 'battle'); saveProgress(); },
   restart: () => startBattle(G.battleNumber, 'battle'),
   tabClasses: () => { G.codexTab = 'classes'; },
   tabAbilities: () => { G.codexTab = 'abilities'; },
@@ -34,7 +34,7 @@ const actions = {
 };
 for (let i = 0; i < 5; i++) actions[`ability${i}`] = () => { G.abilityIndex = i; };
 for (let i = 0; i < 12; i++) actions[`codex${i}`] = () => { G.codexClass = i; G.codexTab = 'classes'; };
-for (let n = 1; n <= 30; n++) actions[`battle${n}`] = () => startBattle(n, 'battle');
+for (let n = 1; n <= 36; n++) actions[`battle${n}`] = () => startBattle(n, 'battle');
 const point = (event) => {
   const rect = canvas.getBoundingClientRect();
   return { x: (event.clientX - rect.left) * (W / rect.width), y: (event.clientY - rect.top) * (H / rect.height) };

@@ -1,4 +1,3 @@
-// Codex: twelve silhouettes on ice pedestals, detail with forecast.
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { drawWorld } from './world-backdrop-lake-at-sunset.js';
 import { CLASSES, ABILITIES, abilitiesOf } from '../data/catalog-classes-and-abilities.js';
@@ -15,7 +14,7 @@ const iceText = (a) => (a.ice > 0 ? `ice -${a.ice}%` : a.ice < 0 ? `ice +${-a.ic
 export function drawCodex(ctx, w, h) {
   drawWorld(ctx, w, h, { props: false });
   textShadow(ctx, 'CODEX · 12 CLASSES · 60 ABILITIES', 512, 40, 34, '#ffd166', 'center', 900);
-  textShadow(ctx, '20 FOES · 48 COMBOS · 24 TERRAIN RULES', 512, 74, 23, '#ffffff', 'center', 900);
+  textShadow(ctx, '24 FOES · 72 COMBOS · 36 TERRAIN RULES', 512, 74, 23, '#ffffff', 'center', 900);
   [['CLASSES', 'tabClasses'], ['ABILITIES', 'tabAbilities'], ['COMBOS', 'tabCombos'], ['BOSSES', 'tabBosses'], ['← MENU', 'menu']]
     .forEach(([label, action], i) => button(ctx, 262 + i * 104, 94, 98, 30, label, action, { size: 12, fill: '#12344a', top: '#1b4a66' }));
   panel(ctx, 18, 132, 988, 178, 'rgba(7,27,44,0.58)', 'rgba(255,209,102,0.34)');
@@ -25,7 +24,7 @@ export function drawCodex(ctx, w, h) {
     ctx.fillStyle = sel ? 'rgba(255,209,102,0.95)' : 'rgba(207,232,242,0.55)'; ctx.fill();
     ctx.beginPath(); ctx.ellipse(x, 262, 32, 9, 0, 0, Math.PI * 2);
     ctx.fillStyle = sel ? '#ffe9b8' : '#cfe8f2'; ctx.fill();
-    drawUnitAt(ctx, asUnit(cls), x, 264, sel ? 0.88 : 0.78, G.time, { hp: false });
+    drawUnitAt(ctx, asUnit(cls), x, 266, sel ? 0.95 : 0.86, G.time, { hp: false, silhouette: !sel });
     text(ctx, cls.short, x, 286, 11, sel ? '#ffd166' : '#ffffff', 'center', 900);
     text(ctx, weightDots(cls.weight), x, 302, 11, '#ffd166', 'center', 900);
     registerButton(x - 38, 136, 76, 174, `codex${i}`, cls.name);
@@ -41,8 +40,11 @@ export function drawCodex(ctx, w, h) {
     return;
   }
   if (G.codexTab === 'combos') {
-    text(ctx, 'ALL 48 COMBOS THAT CHAIN', 60, 346, 20, '#ffd166', 'left', 900);
-    COMBOS.forEach((c, i) => text(ctx, c.name, 60 + Math.floor(i / 12) * 238, 378 + (i % 12) * 19, 11, '#ffffff', 'left', 700));
+    text(ctx, 'ALL 72 COMBOS THAT CHAIN', 60, 346, 20, '#ffd166', 'left', 900);
+    COMBOS.slice(0, 5).forEach((c, i) => { const y = 372 + i * 44;
+      pill(ctx, 60, y - 18, 904, 38, 'rgba(23,63,87,0.95)', '#5ea6c6');
+      text(ctx, `${c.name}  →  ${c.effect}`, 78, y + 2, 16, '#ffffff', 'left', 900); });
+    text(ctx, COMBOS.slice(5, 17).map((c) => c.name).join('   ·   '), 60, 606, 10.5, '#b8f1ff', 'left', 700);
     return;
   }
   if (G.codexTab === 'bosses') {
@@ -65,7 +67,6 @@ export function drawCodex(ctx, w, h) {
     200, 378, 14, '#ffffff', 'left', 800);
   wrapText(ctx, cls.desc, 200, 402, 292, 13, '#cfe8f2', 18);
   wrapText(ctx, cls.trait, 200, 448, 292, 13, '#ffe9b8', 18);
-  // Forecast proof: this class cracks a 62% tile to a printed number.
   pill(ctx, 200, 492, 292, 62, 'rgba(96,62,8,0.92)', '#ffd166');
   text(ctx, `FORECAST · ${first.name}`, 216, 508, 12.5, '#ffe9b8', 'left', 900);
   const after = Math.max(0, 62 - Math.max(0, first.ice));
@@ -79,6 +80,6 @@ export function drawCodex(ctx, w, h) {
     text(ctx, iceText(a), 950, y - 4, 12, '#b8f1ff', 'right', 800);
     text(ctx, a.desc, 550, y + 13, 11.5, '#cfe8f2', 'left', 600);
   });
-  text(ctx, 'COMBOS · FIRST FIVE OF 48', 60, 594, 13.5, '#ffd166', 'left', 900);
+  text(ctx, 'COMBOS · FIRST FIVE OF 72', 60, 594, 13.5, '#ffd166', 'left', 900);
   text(ctx, COMBOS.slice(0, 5).map((c) => c.name).join('   ·   '), 60, 613, 11, '#ffffff', 'left', 700);
 }

@@ -25,9 +25,10 @@ export function stageCover() {
 }
 export function stageShot(name) {
   if (name === 'cover' || name === 'battle' || name === 'play') stageCover();
-  else if (name === 'codex') { startBattle(4, 'codex'); G.codexClass = 0; }
-  else if (name === 'atlas') { seedLedgerDemo(); startBattle(30, 'atlas'); seedLedgerDemo(); }
-  else if (name === 'ledger') { startBattle(30, 'ledger'); seedLedgerDemo(); }
+  else if (name === 'miss') { stageCover(); G.lastMiss = { title: 'LAST SHOT MISSED', flavour: 'The ice took the shot instead.', lines: [['Base Crack Shot', '80%'], ['Thin ice', '+10%'], ['Heavy foe, far', '-5%'], ['Roll', '91 — missed by 6']] }; }
+  else if (name === 'codex') { startBattle(4, 'codex'); G.codexClass = 0; G.codexTab = 'combos'; }
+  else if (name === 'atlas') { seedLedgerDemo(); startBattle(36, 'atlas'); seedLedgerDemo(); }
+  else if (name === 'ledger') { startBattle(36, 'ledger'); seedLedgerDemo(); }
   else if (name === 'menu' || name === 'start') { startBattle(4, 'menu'); }
   else startBattle(4, 'menu');
 }

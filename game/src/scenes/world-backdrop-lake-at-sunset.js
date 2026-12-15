@@ -1,4 +1,3 @@
-// The world: sunset sky, faceted ridges, open water, shore camp.
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { drawSky } from '../draw/sky-sunset-and-low-sun.js';
 import { drawMountains } from '../draw/mountains-with-snow-caps.js';
@@ -15,10 +14,7 @@ function paintStillLake(ctx, w, h, lake, props) {
   drawPineShore(ctx);
   if (props) { // camp left, cargo right, all at building scale
     drawCabin(ctx, 52, 398, 0.84);
-    drawTent(ctx, 52, 478, 0.98);
-    drawSled(ctx, 96, 522, 1.0);
-    drawCrate(ctx, 712, 420, 1.35); drawCrate(ctx, 716, 382, 1.05); drawBarrel(ctx, 742, 428, 1.25);
-    drawThinIceSign(ctx, 714, 512);
+    drawBarrel(ctx, 742, 428, 1.25);
   }
   finishWorld(ctx, w, h);
 }

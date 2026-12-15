@@ -1,4 +1,3 @@
-// Snow: warm lit crest, blue hollow.
 import { tileCorners, tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { ell, seg, poly } from './unit-body-coat-belt-and-boots.js';
 

@@ -1,4 +1,3 @@
-// Board props with shadows: spire, lantern post, stump, anchor stone.
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { drawCrate, drawBarrel } from './shore-props-tent-crates-and-sign.js';
 import { drawPine } from './pine-trees-on-the-shore.js';

@@ -1,4 +1,3 @@
-// Beasts nothing like the crew: maned wolf, round cub, winged imp.
 import { shadeColor, poly, circ, ell, seg, SIL } from './unit-body-coat-belt-and-boots.js';
 export function drawBeast(ctx, x, y, s, u, sil) {
   const fur = sil ? SIL : u.color, dark = sil ? SIL : shadeColor(u.color, -48);
@@ -14,7 +13,6 @@ export function drawBeast(ctx, x, y, s, u, sil) {
     seg(ctx, x - 32 * s, y - 40 * s, x - 44 * s, y - 56 * s, 9 * s, dark);
     return;
   }
-  // Wolf: long body, spiked mane, bushy tail up, jaws open on teeth.
   const by = y - 44 * s;
   seg(ctx, x - 46 * s, by - 6 * s, x - 72 * s, by - 34 * s, 13 * s, dark);
   seg(ctx, x - 72 * s, by - 34 * s, x - 62 * s, by - 8 * s, 10 * s, fur);

@@ -1,4 +1,3 @@
-// One mechanic sentence a jury can repeat, catalogue beneath it.
 import { panel } from './panels-pills-and-bars.js';
 import { text } from './text-styles-for-every-panel.js';
 import { CATALOGUE_LINE } from './catalogue-counts-in-one-line.js';

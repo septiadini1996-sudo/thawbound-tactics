@@ -1,4 +1,3 @@
-// Selected crew card with a real portrait bust against the sunset.
 import { G, selectedUnit } from '../engine/game-state-holds-the-whole-lake.js';
 import { panel, bar, roundRect } from './panels-pills-and-bars.js';
 import { text } from './text-styles-for-every-panel.js';

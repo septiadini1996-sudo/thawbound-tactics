@@ -2,7 +2,6 @@ import { CLASSES } from '../data/catalog-classes-and-abilities.js';
 import { foeById } from '../data/catalog-foes-bosses-lakes.js';
 import { crewForBattle } from './crew-rotation-across-the-campaign.js';
 export const CREW_SLOTS = [[0, 3], [4, 4], [6, 5], [2, 1]];
-// Foe slots keep clear air around every beast, off the left rim.
 export const FOE_SLOTS = [[5, 2], [3, 5], [5, 0], [0, 5], [3, 1], [1, 2]];
 let nextId = 1;
 function baseUnit(side, def, x, y) {

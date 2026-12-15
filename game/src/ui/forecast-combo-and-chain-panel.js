@@ -1,4 +1,3 @@
-// The PLAN before you commit: big numbers, combo, chain to the end.
 import { G, selectedUnit, targetUnit } from '../engine/game-state-holds-the-whole-lake.js';
 import { panel, pill } from './panels-pills-and-bars.js';
 import { text } from './text-styles-for-every-panel.js';

@@ -12,9 +12,11 @@ import { slideCombos } from './combos/combos-that-slide-and-scatter.js';
 import { baitCombos } from './combos/combos-that-bait-the-foe.js';
 import { chainCombos } from './combos/combos-that-chain-across-tiles.js';
 import { saveCombos } from './combos/combos-that-save-the-crew.js';
+import { secondThawBattles } from './battles/battles-thirtyone-to-thirtysix-second-thaw.js';
+import { editionTwoCombos } from './combos/combos-edition-two-that-chain-further.js';
 export const BATTLES = [...thawingBattles, ...netyardBattles, ...ropewalkBattles,
-  ...cooperageBattles, ...chainBattles, ...hulkBattles];
+  ...cooperageBattles, ...chainBattles, ...hulkBattles, ...secondThawBattles];
 export const COMBOS = [...breakCombos, ...meltCombos, ...moveCombos, ...holdCombos,
-  ...slideCombos, ...baitCombos, ...chainCombos, ...saveCombos];
+  ...slideCombos, ...baitCombos, ...chainCombos, ...saveCombos, ...editionTwoCombos];
 export const battleByNumber = (n) => BATTLES.find((b) => b.n === n);
 export const comboFor = (abilityId, tag) => COMBOS.find((c) => c.a === abilityId && c.b === tag);

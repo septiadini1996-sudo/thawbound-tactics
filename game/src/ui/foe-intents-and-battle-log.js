@@ -1,4 +1,3 @@
-// Every foe telegraphs its next move; the log keeps the story short.
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { panel } from './panels-pills-and-bars.js';
 import { text } from './text-styles-for-every-panel.js';

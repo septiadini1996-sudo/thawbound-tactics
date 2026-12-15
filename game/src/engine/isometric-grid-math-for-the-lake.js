@@ -1,4 +1,3 @@
-// The lake board: seven by six tiles, wide enough to own the frame.
 export const COLS = 7;
 export const ROWS = 6;
 export const TILE_W = 104;

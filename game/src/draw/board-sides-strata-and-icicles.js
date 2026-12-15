@@ -1,4 +1,3 @@
-// Floe strata, dock rim, foam.
 import { COLS, ROWS, tileCorners } from '../engine/isometric-grid-math-for-the-lake.js';
 import { poly, ell, seg, circ } from './unit-body-coat-belt-and-boots.js';
 export const BOARD_DEPTH = 58;
@@ -23,7 +22,6 @@ function sideFace(ctx, a, b, colors) {
     poly(ctx, [[x - 4.6, y], [x + 4.6, y], [x, y + 10 + ((i * 29) % 17)]], 'rgba(214,240,250,0.92)');
   }
 }
-// Worn timber dock rim: planks, grain, iron nails, rope fenders.
 function dockRim(ctx, a, b, lit) {
   const n = 12;
   for (let i = 0; i < n; i++) {

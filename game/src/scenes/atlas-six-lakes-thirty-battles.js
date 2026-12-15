@@ -10,8 +10,8 @@ import { registerButton } from '../engine/click-regions-registered-while-drawing
 import { blitCachedLayer } from '../draw/cached-lake-layers-keep-sixty-frames.js';
 function paintAtlas(ctx, w, h) {
   drawWorld(ctx, w, h, { props: false });
-  textShadow(ctx, 'ATLAS · 6 LAKES · 30 BATTLES', 512, 40, 34, '#ffd166', 'center', 900);
-  text(ctx, `${G.progress.wonBattles.length}/30 battles won · ${G.stats.drowned} foes through the ice · ${G.stats.saved} crew saved · score ${G.stats.score}`,
+  textShadow(ctx, 'ATLAS · 6 LAKES · 36 BATTLES', 512, 40, 34, '#ffd166', 'center', 900);
+  text(ctx, `${G.progress.wonBattles.length}/36 battles won · ${G.stats.drowned} foes through the ice · ${G.stats.saved} crew saved · score ${G.stats.score}`,
     512, 72, 15, '#ffffff', 'center', 800);
   LAKES.forEach((lake, li) => {
     const x = 18 + li * 166;
@@ -21,23 +21,23 @@ function paintAtlas(ctx, w, h) {
     text(ctx, `ice ${lake.iceBase}%`, x + 78, 134, 11, '#b8f1ff', 'center', 800);
     const battles = BATTLES.filter((b) => b.lake === lake.id);
     battles.forEach((battle, bi) => {
-      const cy = 180 + bi * 73;
+      const cy = 168 + bi * 64;
       const won = G.progress.wonBattles.includes(battle.n);
       drawMiniBoard(ctx, x + 78, cy, battle, won);
       if (won) text(ctx, '✓', x + 140, cy - 24, 16, '#5fd68a', 'center', 900);
-      if (bi < 4) {
+      if (bi < 5) {
         ctx.strokeStyle = 'rgba(255,209,102,0.55)';
         ctx.lineWidth = 2;
         ctx.setLineDash([4, 5]);
         ctx.beginPath();
-        ctx.moveTo(x + 78, cy + 52);
-        ctx.lineTo(x + 78, cy + 73);
+        ctx.moveTo(x + 78, cy + 44);
+        ctx.lineTo(x + 78, cy + 64);
         ctx.stroke();
         ctx.setLineDash([]);
       }
     });
     battles.forEach((battle, bi) => {
-      const cy = 180 + bi * 73;
+      const cy = 168 + bi * 64;
       const won = G.progress.wonBattles.includes(battle.n);
       ctx.fillStyle = 'rgba(8,28,44,0.94)';
       ctx.fillRect(x + 12, cy + 36, 132, 16);
@@ -55,5 +55,5 @@ export function drawAtlas(ctx, w, h) {
   blitCachedLayer(ctx, 'atlas', sig, w, h, (layer) => paintAtlas(layer, w, h));
   button(ctx, 896, 18, 110, 34, '← MENU', 'menu', { size: 13 });
   LAKES.forEach((lake, li) => BATTLES.filter((b) => b.lake === lake.id)
-    .forEach((b, bi) => registerButton(26 + li * 166, 132 + bi * 73, 140, 96, `battle${b.n}`, b.name)));
+    .forEach((b, bi) => registerButton(26 + li * 166, 124 + bi * 64, 140, 96, `battle${b.n}`, b.name)));
 }

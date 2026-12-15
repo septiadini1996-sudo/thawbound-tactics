@@ -22,11 +22,11 @@ export function drawMenu(ctx, w, h) {
   text(ctx, 'Every attack cracks the ice under both of you —', 512, 132, 19, '#ffffff', 'center', 800);
   text(ctx, 'break them through, do not fall with them.', 512, 158, 19, '#ffffff', 'center', 800);
   text(ctx, CATALOGUE_LINE, 512, 192, 13, '#b8f1ff', 'center', 800);
-  text(ctx, `Campaign: ${G.progress.wonBattles.length}/30 battles won · score ${G.stats.score}`, 512, 214, 13, '#ffd166', 'center', 800);
+  text(ctx, `Campaign: ${G.progress.wonBattles.length}/36 battles won · score ${G.stats.score}`, 512, 214, 13, '#ffd166', 'center', 800);
   const items = [
     ['▶  BATTLE', 'battleStart', 'continue the campaign'],
     ['CODEX', 'codex', '12 classes · 60 abilities'],
-    ['ATLAS', 'atlas', '6 lakes · 30 battles'],
+    ['ATLAS', 'atlas', '6 lakes · 36 battles'],
     ['LEDGER', 'ledger', 'the campaign remembered'],
   ];
   items.forEach(([label, action, sub], i) => {

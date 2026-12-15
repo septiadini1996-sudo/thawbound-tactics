@@ -1,4 +1,3 @@
-// Five ability cards: damage, hit, ice cost, cooldown, key number.
 import { G, selectedUnit } from '../engine/game-state-holds-the-whole-lake.js';
 import { roundRect } from './panels-pills-and-bars.js';
 import { text } from './text-styles-for-every-panel.js';

@@ -1,4 +1,3 @@
-// Snow pines, warm rim.
 import { poly, seg } from './unit-body-coat-belt-and-boots.js';
 export function drawPine(ctx, x, y, s, tone = '#21543f') {
   ctx.fillStyle = 'rgba(8,34,52,0.4)';

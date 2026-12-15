@@ -1,4 +1,3 @@
-// Move tiles glow green, targets ring red, selection pulses gold.
 import { tileCorners, tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 function diamond(ctx, x, y, grow = 0) {
   ctx.beginPath();

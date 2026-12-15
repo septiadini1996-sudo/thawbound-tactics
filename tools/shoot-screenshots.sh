@@ -18,6 +18,6 @@ shoot() {
   echo "screenshots/$name.jpg $(stat -c%s "screenshots/$name.jpg") bytes"
 }
 shoot 1-cover cover
-shoot 2-codex codex
-shoot 3-atlas atlas
+shoot 2-miss miss
+shoot 3-codex codex
 shoot 4-ledger ledger

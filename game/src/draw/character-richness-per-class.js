@@ -1,4 +1,3 @@
-// One readable signature per class, no label needed.
 import { poly, circ, ell, seg, SIL, shadeColor } from './unit-body-coat-belt-and-boots.js';
 
 export function drawCharacterRichness(ctx, x, y, s, u, sil, time = 0) {
@@ -9,7 +8,6 @@ export function drawCharacterRichness(ctx, x, y, s, u, sil, time = 0) {
   const shY = y - 80 * h, hipY = y - 48 * h, hy = y - 95 * h, r = 15 * s;
   const sway = sil ? 0 : Math.sin(time * 2.6 + (u.bobSeed || 0)) * 3 * s;
 
-  // --- signature silhouette behind the shoulders ---
   if (id === 'frostbow' || id === 'archer') { // quiver with three arrow heads
     poly(ctx, [[x - 30 * b, shY - 16 * s], [x - 18 * b, shY - 20 * s], [x - 14 * b, hipY], [x - 26 * b, hipY]], leather, ink, 2 * s);
     for (const dx of [-27, -22, -17]) {
@@ -89,12 +87,10 @@ export function drawCharacterRichness(ctx, x, y, s, u, sil, time = 0) {
     poly(ctx, [[x + 36 * b, shY - 44 * s], [x + 44 * b, shY - 30 * s], [x + 36 * b, shY - 16 * s], [x + 28 * b, shY - 30 * s]], C('#b388ff'), ink, 2 * s);
   }
 
-  // --- cloth life shared by all: fur collar, coat fold, mitten cuffs ---
   ell(ctx, x, shY + 3 * s, 17 * b, 6.5 * s, white);
   seg(ctx, x - 4 * b, shY + 12 * s, x - 7 * b, hipY + 16 * s, 2.2 * s, C('rgba(16,18,44,0.45)'));
   seg(ctx, x + 6 * b, shY + 12 * s, x + 9 * b, hipY + 16 * s, 2.2 * s, C('rgba(255,220,170,0.5)'));
 
-  // --- face life: bigger eyes with glint, brow, nose, cold breath ---
   if (!sil && id !== 'hag') {
     for (const d of [-1, 1]) {
       circ(ctx, x + d * r * 0.38, hy - r * 0.05, 2.9 * s, '#241a12');

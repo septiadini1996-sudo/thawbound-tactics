@@ -1,4 +1,3 @@
-// Ice that holds, ice that fails: the first six terrain rules.
 export const iceTerrain = [
   { id: 'thick-ice', name: 'Thick Ice', color: '#82b6d2', iceMod: 18, moveCost: 1, effect: 'Cracks 40% slower' },
   { id: 'thin-ice', name: 'Thin Ice', color: '#5f9abe', iceMod: -22, moveCost: 1, effect: 'Cracks 60% faster, +10% hit' },

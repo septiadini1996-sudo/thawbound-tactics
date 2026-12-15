@@ -1,4 +1,3 @@
-// Atlas thumbnail: a real little floe, terrain, cracks, prop, flag.
 import { makeRng } from '../engine/seeded-random-keeps-battles-fair.js';
 import { poly, seg } from './unit-body-coat-belt-and-boots.js';
 export function drawMiniBoard(ctx, cx, cy, battle, won) {

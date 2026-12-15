@@ -1,10 +1,6 @@
-// The last four percent, drawn as one soft finishing pass over the battle.
-// Three named gaps close here: figures read at a glance, snow reads as snow,
-// and a missed shot explains itself in one big banner with the arithmetic.
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 
-// Deterministic sparkle placement so the snow never shimmers between frames.
 function seeded(n) {
   const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
   return v - Math.floor(v);
@@ -17,8 +13,6 @@ function ellipse(ctx, x, y, rx, ry, fill) {
   ctx.fill();
 }
 
-// Snow drifts banked against the south edge of empty tiles, plus glints.
-// White mounds with a blue shadow lip are what the eye reads as snow first.
 function snowDrifts(ctx) {
   const occupied = new Set(G.units.filter(u => u.hp > 0).map(u => u.x + ',' + u.y));
   for (const tile of G.tiles) {
@@ -45,8 +39,6 @@ function snowDrifts(ctx) {
   }
 }
 
-// A warm rim of sunset light down each figure's left side, a cold cheek,
-// and a breath puff. Soft shapes only: richness without scribble.
 function figureLife(ctx, time) {
   for (const u of G.units) {
     if (u.hp <= 0) continue;
@@ -75,8 +67,6 @@ function figureLife(ctx, time) {
   }
 }
 
-// The miss banner: one big reason, the arithmetic under it, nothing else.
-// Shown while the last miss is the freshest event in the battle log.
 function missBanner(ctx, w) {
   const miss = G.lastMiss;
   if (!miss || !miss.lines || !miss.lines.length) return;
@@ -114,8 +104,6 @@ function missBanner(ctx, w) {
   ctx.restore();
 }
 
-// Staging for frame proof: ?miss=1 shows the banner with real arithmetic,
-// ?bench=1 counts animation frames for two seconds into the page title.
 const stageMiss = typeof location !== 'undefined' && location.search.includes('miss=1');
 if (typeof location !== 'undefined' && location.search.includes('bench=1')) {
   let frames = 0;

@@ -1,4 +1,3 @@
-// Scenery cached; units live.
 const layers = new Map();
 export function blitCachedLayer(ctx, key, signature, w, h, paint) {
   const hit = layers.get(key);

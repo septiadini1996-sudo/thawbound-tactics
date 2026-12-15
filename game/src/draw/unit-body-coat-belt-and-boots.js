@@ -1,4 +1,3 @@
-// Paint helpers and crew body.
 export const SIL = '#241a3e';
 export function shadeColor(hex, amt) {
   if (!hex.startsWith('#')) return hex;
@@ -41,7 +40,6 @@ export function drawBody(ctx, x, y, s, u, sil) {
     ctx.fillStyle = sil ? SIL : '#a8763e'; ctx.fillRect(x - 38 * s, y - 13 * s, 62 * s, 7 * s);
     ctx.fillStyle = sil ? SIL : '#e8dcc0'; ctx.fillRect(x - 30 * s, y - 22 * s, 34 * s, 10 * s);
   }
-  // Legs in a stance, fur-trimmed boots planted apart.
   for (const d of [-1, 1]) {
     poly(ctx, [[x + d * 4 * b, y - 38 * h], [x + d * 13 * b, y - 38 * h],
       [x + d * 16 * b, y - 6 * s], [x + d * 6 * b, y - 6 * s]], sil ? SIL : '#33404f');
@@ -49,7 +47,6 @@ export function drawBody(ctx, x, y, s, u, sil) {
       [x + d * 20 * b, y], [x + d * 4 * b, y]], sil ? SIL : '#2a1d12');
     ctx.fillStyle = trim; ctx.fillRect(x + d * 5 * b - (d < 0 ? 12 * b : 0), y - 11 * s, 13 * b, 4 * s);
   }
-  // Rounded coat, cel shade, sunset edge.
   const sh = 20 * b, sk = (26 + robe * 0.4) * b, top = y - 82 * h, hem = y - (30 - robe) * h;
   ctx.beginPath(); ctx.moveTo(x - sh, top + 8 * s);
   ctx.quadraticCurveTo(x - sh, top - 4 * s, x - sh * 0.4, top - 4 * s);
@@ -64,14 +61,12 @@ export function drawBody(ctx, x, y, s, u, sil) {
   poly(ctx, [[x - sh, top + 4 * s], [x - sh + 7 * b, top], [x - sk + 8 * b, hem], [x - sk, hem]], lite);
   seg(ctx, x - sh + 1, top + 5 * s, x - sk + 1, hem - 2, 2.6 * s, sil ? SIL : 'rgba(255,196,130,0.75)');
   if (u.kind === 'brute') ell(ctx, x, y - 52 * h, 17 * b, 15 * h, sil ? SIL : shadeColor(u.color, 22)); // belly
-  // Fur collar, chest strap, belt with buckle, hem trim.
   ell(ctx, x, top + 3 * s, sh * 0.98, 8.4 * s, sil ? SIL : '#f0e4cc');
   ell(ctx, x - sh * 0.4, top + 1 * s, sh * 0.4, 5 * s, sil ? SIL : '#fff6e2');
   seg(ctx, x - sh * 0.8, top + 10 * s, x + sh * 0.8, y - 50 * h, 6 * s, sil ? SIL : '#5d3a18');
   ctx.fillStyle = sil ? SIL : '#4a2c12'; ctx.fillRect(x - sk * 0.92, y - 52 * h, sk * 1.84, 8 * s);
   circ(ctx, x, y - 48 * h, 5 * s, sil ? SIL : '#ffd166');
   ctx.fillStyle = trim; ctx.fillRect(x - sk, hem - 5 * s, sk * 2, 5 * s);
-  // Arms reach for the weapon; mittens, not bare dots.
   seg(ctx, x - sh, top + 8 * s, x - 31 * b, y - 46 * h, 13 * s, coat);
   seg(ctx, x + sh, top + 8 * s, x + 31 * b, y - 54 * h, 13 * s, dark);
   circ(ctx, x - 31 * b, y - 45 * h, 7.2 * s, sil ? SIL : u.trim);

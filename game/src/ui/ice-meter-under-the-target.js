@@ -1,4 +1,3 @@
-// Aim callout pinned to the target tile: damage, hit, consequence.
 import { selectedUnit, targetUnit } from '../engine/game-state-holds-the-whole-lake.js';
 import { pill } from './panels-pills-and-bars.js';
 import { text } from './text-styles-for-every-panel.js';

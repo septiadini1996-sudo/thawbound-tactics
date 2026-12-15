@@ -1,4 +1,3 @@
-// Sunset sky: violet zenith, ember horizon, layered clouds, low sun.
 import { ell, circ, seg } from './unit-body-coat-belt-and-boots.js';
 export function drawSky(ctx, w, h, palette, time) {
   const g = ctx.createLinearGradient(0, 0, 0, 316);

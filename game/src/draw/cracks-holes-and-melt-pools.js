@@ -1,4 +1,3 @@
-// Breaking snow: fractures, shards, black water.
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
 import { ell, seg, poly } from './unit-body-coat-belt-and-boots.js';
@@ -34,10 +33,9 @@ export function drawCracks(ctx, tile, time) {
     return;
   }
   if (tile.terrain === 'melt-pool') ell(ctx, c.x, c.y, 31, 15, 'rgba(38,130,175,0.65)');
-  const sev = tile.ice < 34 ? 3 : tile.ice < 58 ? 2
-    : tile.terrain === 'thin-ice' ? 1 : 0;
+  const sev = tile.ice < 30 ? 3 : tile.ice < 48 ? 2 : tile.ice < 58 ? 1 : 0;
   if (!sev) return;
-  const arms = 4 + sev * 2;
+  const arms = 3 + sev;
   for (let i = 0; i < arms; i++) {
     const a = i / arms * Math.PI * 2 + (seed % 10) / 7;
     const len = 30 + sev * 9 + ((seed + i * 37) % 13);

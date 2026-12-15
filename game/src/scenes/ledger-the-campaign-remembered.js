@@ -1,4 +1,3 @@
-// Ledger: big numbers, every battle, the crew standing by name.
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { drawWorld } from './world-backdrop-lake-at-sunset.js';
 import { ledgerTotals, ledgerRows } from '../engine/ledger-numbers-from-the-campaign.js';
@@ -11,7 +10,7 @@ import { text, textShadow } from '../ui/text-styles-for-every-panel.js';
 import { button } from '../ui/buttons-that-register-their-clicks.js';
 export function drawLedger(ctx, w, h) {
   drawWorld(ctx, w, h, { props: false });
-  textShadow(ctx, 'LEDGER · 30 BATTLES · 6 BOSSES', 512, 36, 32, '#ffd166', 'center', 900);
+  textShadow(ctx, 'LEDGER · 36 BATTLES · 6 BOSSES', 512, 36, 32, '#ffd166', 'center', 900);
   button(ctx, 896, 14, 110, 34, '← MENU', 'menu', { size: 13 });
   ledgerTotals().forEach((stat, i) => {
     const x = 18 + i * 166;
@@ -27,14 +26,13 @@ export function drawLedger(ctx, w, h) {
     text(ctx, 'SCORE', x + 388, 192, 11, '#9fcbe2', 'right', 900);
   }
   ledgerRows().forEach((row, i) => {
-    const x = 42 + Math.floor(i / 15) * 498, y = 214 + (i % 15) * 19.4;
+    const x = 42 + Math.floor(i / 18) * 498, y = 210 + (i % 18) * 16.4;
     if (row.boss) { ctx.fillStyle = 'rgba(255,209,102,0.13)'; ctx.fillRect(x - 8, y - 9, 452, 18); }
     text(ctx, `${row.n}. ${row.name}`, x, y, 12.5, row.boss ? '#ffe9b8' : '#ffffff', 'left', row.boss ? 900 : 700);
     text(ctx, row.result === 'WON' ? '✓ WON' : row.result, x + 288, y, 11.5,
       row.result === 'WON' ? '#5fd68a' : '#ffb3a7', 'left', 900);
     text(ctx, row.score ? `${row.score}` : '—', x + 388, y, 13.5, '#ffd166', 'right', 900);
   });
-  // The crew who did it, standing on the ice with their names.
   panel(ctx, 18, 508, 640, 116);
   text(ctx, 'THE CREW', 38, 526, 13, '#ffd166', 'left', 900);
   CLASSES.slice(0, 6).forEach((cls, i) => {
@@ -42,7 +40,7 @@ export function drawLedger(ctx, w, h) {
     ctx.beginPath(); ctx.ellipse(x, 592, 34, 9, 0, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(207,232,242,0.75)'; ctx.fill();
     drawUnitAt(ctx, { ...cls, defId: cls.id, side: 'crew', kind: 'hero', hp: cls.hp, maxHp: cls.hp, bobSeed: i, alive: true },
-      x, 592, 0.52, G.time, { hp: false });
+      x, 594, 0.72, G.time, { hp: false });
     text(ctx, cls.short, x, 610, 10.5, '#ffffff', 'center', 900);
   });
   LAKES.forEach((lake, i) => {

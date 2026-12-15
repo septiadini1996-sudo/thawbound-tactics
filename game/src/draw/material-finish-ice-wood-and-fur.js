@@ -1,9 +1,7 @@
-// Material finish under one low sun.
 import { tileCenter, tileCorners } from '../engine/isometric-grid-math-for-the-lake.js';
 import { ell, seg, poly } from './unit-body-coat-belt-and-boots.js';
 const hash = (a, b, c = 0) => Math.abs(Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453) % 1;
 export function finishBoard(ctx, tiles) {
-  // Broad soft light; calm at thumbnail size.
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
   for (const tile of tiles) {
@@ -78,7 +76,6 @@ export function finishUnit(ctx, x, y, s, unit, sil) {
     seg(ctx, x - 18 * s, y - 34 * s, x + 19 * s, y - 34 * s, 1.6 * s, 'rgba(255,225,170,0.42)');
     ell(ctx, x - 8 * s, y - 98 * s, 5 * s, 9 * s, 'rgba(255,235,205,0.20)');
     seg(ctx, x + 24 * s, y - 88 * s, x + 34 * s, y - 62 * s, 1.7 * s, 'rgba(255,244,205,0.58)');
-    // Cold cheeks, scarf, snow, breath.
     ell(ctx, x - 11 * s, y - 92 * s, 4.6 * s, 3.2 * s, 'rgba(244,130,110,0.55)');
     ell(ctx, x + 12 * s, y - 92 * s, 4.6 * s, 3.2 * s, 'rgba(244,130,110,0.45)');
     seg(ctx, x - 15 * s, y - 82 * s, x + 16 * s, y - 82 * s, 5 * s, 'rgba(255,209,102,0.85)');

@@ -1,14 +1,9 @@
-// Layered ridges, gully snow, pines.
 import { poly, seg } from './unit-body-coat-belt-and-boots.js';
 
-// One crest is a walk of peaks, shoulders and saddles; no two slopes
-// mirror each other, so the silhouette reads as a range, not a stamp.
 function crestPath(pts, baseY) {
   return [...pts, [1064, baseY + 6], [-48, baseY + 6]];
 }
 
-// A lit face hangs off one peak: a torn polygon from the crest down
-// to a spine that kinks twice before it reaches the foot of the slope.
 function litFace(ctx, peak, left, foot, tone) {
   const [px, py] = peak;
   const spineTop = [px + 13, py + 34];
@@ -19,8 +14,6 @@ function litFace(ctx, peak, left, foot, tone) {
   seg(ctx, spineTop[0], spineTop[1], spineMid[0], spineMid[1], 1.8, 'rgba(255,199,141,0.34)');
 }
 
-// Snow follows the ridge: a long torn ribbon over the crest with
-// fingers reaching down the gullies, longer on the shaded side.
 function ridgeSnow(ctx, peak, span, tone, shadeTone) {
   const [px, py] = peak;
   const reach = span * 0.76;
@@ -52,8 +45,6 @@ function ridgeSnow(ctx, peak, span, tone, shadeTone) {
     2.4, shadeTone);
 }
 
-// A rank of small pines where the near ridge meets the shore; heights
-// wander so the tree line breathes instead of ruling a straight edge.
 function treeLine(ctx, baseY, tone) {
   let x = -14;
   let step = 0;
@@ -87,7 +78,6 @@ function range(ctx, baseY, crest, faces, snowPeaks, palette) {
 }
 
 export function drawMountains(ctx, horizon = 292) {
-  // Far range: palest mauve, tallest crests, snow on every high peak.
   range(ctx, horizon - 6,
     [[-48, 238], [6, 196], [44, 214], [96, 158], [138, 188], [176, 176],
      [224, 122], [262, 164], [306, 150], [352, 188], [404, 138], [448, 172],
@@ -106,7 +96,6 @@ export function drawMountains(ctx, horizon = 292) {
      [[540, 114], 40], [[724, 132], 34], [[862, 120], 37], [[1002, 182], 24]],
     { lit: '#7d6a9e', shade: '#554a7d', snow: 'rgba(253,241,238,0.97)',
       snowShade: 'rgba(196,204,238,0.9)' });
-  // Middle range: deeper violet, overlapping feet hide the far base.
   range(ctx, horizon + 4,
     [[-48, 262], [-6, 224], [38, 240], [84, 196], [124, 228], [168, 210],
      [214, 172], [256, 214], [298, 198], [344, 234], [392, 186], [436, 220],
@@ -124,8 +113,6 @@ export function drawMountains(ctx, horizon = 292) {
     [[[214, 172], 27], [[526, 164], 30], [[846, 168], 28], [[84, 196], 21]],
     { lit: '#4c4276', shade: '#332c5c', snow: 'rgba(244,236,250,0.94)',
       snowShade: 'rgba(176,186,228,0.88)' });
-  // Near range: darkest, low and broken, pines along its foot. The
-  // board sits in front of it, so it frames without swallowing play.
   range(ctx, horizon + 14,
     [[-48, 288], [-10, 254], [30, 272], [72, 238], [112, 266], [156, 250],
      [202, 226], [244, 262], [286, 248], [332, 276], [378, 240], [420, 268],

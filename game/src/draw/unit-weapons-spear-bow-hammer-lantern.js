@@ -1,4 +1,3 @@
-// Heroic class weapons.
 import { lanternGlow } from './snowfall-and-lantern-glow.js';
 import { poly, circ, seg, SIL } from './unit-body-coat-belt-and-boots.js';
 export function drawWeapon(ctx, x, y, s, u, sil, time = 0) {

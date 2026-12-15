@@ -1,4 +1,3 @@
-// Faces and class hats.
 import { shadeColor, poly, circ, seg, SIL } from './unit-body-coat-belt-and-boots.js';
 const BEARD = { lanternkeeper: '#f0e8d8', mender: '#cfd4da', icebreaker: '#7a4a26', hookhand: '#3a2c20', brute: '#4a3220' };
 export function drawHead(ctx, x, y, s, u, sil) {

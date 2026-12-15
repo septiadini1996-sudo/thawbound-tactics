@@ -1,4 +1,3 @@
-// Board figures at TIPWATER scale.
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { drawBody } from './unit-body-coat-belt-and-boots.js';
 import { drawHead } from './unit-head-face-beard-and-hats.js';

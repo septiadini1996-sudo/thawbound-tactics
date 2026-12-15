@@ -1,4 +1,3 @@
-// Objective, turn, lake ice, and the order chips across the top.
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { panel, bar } from './panels-pills-and-bars.js';
 import { text } from './text-styles-for-every-panel.js';
@@ -6,7 +5,7 @@ import { averageIce } from '../engine/build-the-ice-tiles-for-a-battle.js';
 import { turnOrder } from '../engine/foe-intents-shown-before-they-act.js';
 export function drawTopStrip(ctx) {
   panel(ctx, 10, 10, 322, 58);
-  text(ctx, `${G.lake.name} · BATTLE ${G.battle.n}/30`, 24, 28, 15.5, '#ffd166', 'left', 900);
+  text(ctx, `${G.lake.name} · BATTLE ${G.battle.n}/36`, 24, 28, 15.5, '#ffd166', 'left', 900);
   text(ctx, G.battle.objective, 24, 51, 14.5, '#ffffff', 'left', 700);
   panel(ctx, 340, 10, 416, 58);
   text(ctx, `TURN ${G.turn}`, 356, 28, 18, '#ffffff', 'left', 900);

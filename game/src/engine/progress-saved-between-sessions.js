@@ -1,4 +1,3 @@
-// Campaign progress persisted locally; screenshots never depend on it.
 import { G } from './game-state-holds-the-whole-lake.js';
 const STORAGE_NAME = 'thawbound-campaign-v1';
 export function saveProgress() {

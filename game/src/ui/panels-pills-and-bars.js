@@ -1,4 +1,3 @@
-// Premium panels: deep gradient, lit top edge, thin gold rule.
 import { finishPanel } from '../draw/material-finish-ice-wood-and-fur.js';
 export function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();

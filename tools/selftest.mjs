@@ -18,15 +18,15 @@ const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${c
 ok(CLASSES.length === 12, '12 classes');
 ok(ABILITIES.length === 60, '60 abilities');
 ok(CLASSES.every((c) => abilitiesOf(c.id).length === 5), '5 abilities per class');
-ok(COMBOS.length === 48, '48 combos');
-ok(FOES.length === 20, '20 foes');
+ok(COMBOS.length === 72, '72 combos');
+ok(FOES.length === 24, '24 foes');
 ok(BOSSES.length === 6, '6 bosses');
 ok(LAKES.length === 6, '6 lakes');
-ok(BATTLES.length === 30, '30 battles');
-ok(TERRAIN.length === 24, '24 terrain rules');
+ok(BATTLES.length === 36, '36 battles');
+ok(TERRAIN.length === 36, '36 terrain rules');
 ok(BATTLES.every((b) => b.foes.every((f) => foeById(f))), 'every battle foe exists');
-ok(new Set(BATTLES.map((b) => b.n)).size === 30, 'battle numbers unique');
-ok(LAKES.every((l) => BATTLES.filter((b) => b.lake === l.id).length === 5), '5 battles per lake');
+ok(new Set(BATTLES.map((b) => b.n)).size === 36, 'battle numbers unique');
+ok(LAKES.every((l) => BATTLES.filter((b) => b.lake === l.id).length === 6), '6 battles per lake');
 
 stageCover();
 const spear = G.units.find((u) => u.defId === 'spearwarden');
