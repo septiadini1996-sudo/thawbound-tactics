@@ -52,6 +52,9 @@ import {
 import {
   LEDGER_LAKE_FIXES, drawLedgerLakeFinish,
 } from '../game/src/draw/ledger-lake-cards-visual-campaign.js';
+import {
+  BOARD_WALL_FIXES, drawBoardWallFinish,
+} from '../game/src/draw/board-side-wall-and-calm-backdrop.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -209,4 +212,7 @@ ok(drawCodexScaleFinish(iceCtx, 'battle') === 0, 'codex scale stays on the codex
 ok(LEDGER_LAKE_FIXES.length === 4, 'ledger lake audit names four visual fixes');
 ok(drawLedgerLakeFinish(iceCtx, 'ledger') === 6, 'six lake cards draw the visual campaign');
 ok(drawLedgerLakeFinish(iceCtx, 'codex') === 0, 'lake cards stay on the ledger frame');
+ok(BOARD_WALL_FIXES.length === 4, 'board wall audit names four grounding fixes');
+ok(drawBoardWallFinish(iceCtx, 'battle') === 3, 'side wall and calm veil draw on battle');
+ok(drawBoardWallFinish(iceCtx, 'ledger') === 0, 'board wall stays on the battle frame');
 console.log(`SELFTEST PASS ${checks}/${checks}`);

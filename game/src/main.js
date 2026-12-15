@@ -16,6 +16,7 @@ import './draw/ledger-boss-chips-and-combo-arrows.js';
 import './draw/crack-web-impact-and-nameplate.js';
 import './draw/codex-big-figures-five-combos.js';
 import './draw/ledger-lake-cards-visual-campaign.js';
+import './draw/board-side-wall-and-calm-backdrop.js';
 import { G } from './engine/game-state-holds-the-whole-lake.js';
 import { clearButtons } from './engine/click-regions-registered-while-drawing.js';
 import { startBattle } from './engine/start-a-battle-from-the-campaign.js';
@@ -37,6 +38,7 @@ import { drawLedgerComboFinish } from './draw/ledger-boss-chips-and-combo-arrows
 import { drawCrackWebFinish } from './draw/crack-web-impact-and-nameplate.js';
 import { drawCodexScaleFinish } from './draw/codex-big-figures-five-combos.js';
 import { drawLedgerLakeFinish } from './draw/ledger-lake-cards-visual-campaign.js';
+import { drawBoardWallFinish } from './draw/board-side-wall-and-calm-backdrop.js';
 import { drawCodex } from './scenes/codex-twelve-classes-sixty-abilities.js';
 import { drawAtlas } from './scenes/atlas-six-lakes-thirty-battles.js';
 import { drawLedger } from './scenes/ledger-the-campaign-remembered.js';
@@ -134,6 +136,7 @@ function frame(now) {
   clearButtons();
   ctx.clearRect(0, 0, W, H);
   (scenes[G.scene] || drawBattle)(ctx, W, H);
+  drawBoardWallFinish(ctx, G.scene);
   finishFourPercent(ctx, W, H);
   drawChampionFinish(ctx, G.scene);
   drawFinalChaseFinish(ctx, G.scene, W, H);
