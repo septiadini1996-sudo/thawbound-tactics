@@ -32,6 +32,7 @@ import './draw/bigger-figures-warm-ledger-hulls.js';
 import './draw/codex-names-aligned-combo-arrows.js';
 import './draw/warm-board-calm-panel-whole-labels.js';
 import './draw/codex-gap-clean-crew-chip-finish.js';
+import './draw/warm-champion-rim-and-chain-chip.js';
 import { G } from './engine/game-state-holds-the-whole-lake.js';
 import { clearButtons } from './engine/click-regions-registered-while-drawing.js';
 import { startBattle } from './engine/start-a-battle-from-the-campaign.js';
@@ -77,6 +78,8 @@ import { drawWarmBoardFinish }
   from './draw/warm-board-calm-panel-whole-labels.js';
 import { drawGapCleanFinish }
   from './draw/codex-gap-clean-crew-chip-finish.js';
+import { drawWarmRimFinish }
+  from './draw/warm-champion-rim-and-chain-chip.js';
 import { drawCodex } from './scenes/codex-twelve-classes-sixty-abilities.js';
 import { drawAtlas } from './scenes/atlas-six-lakes-thirty-battles.js';
 import { drawLedger } from './scenes/ledger-the-campaign-remembered.js';
@@ -198,6 +201,7 @@ function frame(now) {
   drawCodexAlignFinish(ctx, G.scene);
   drawWarmBoardFinish(ctx, G.scene);
   drawGapCleanFinish(ctx, G.scene);
+  drawWarmRimFinish(ctx, G.scene);
   if (G.paused && G.scene === 'battle') drawPause(ctx);
   requestAnimationFrame(frame);
 }

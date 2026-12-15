@@ -111,6 +111,9 @@ import {
 import {
   GAP_CLEAN_FIXES, drawGapCleanFinish,
 } from '../game/src/draw/codex-gap-clean-crew-chip-finish.js';
+import {
+  WARM_RIM_FIXES, drawWarmRimFinish,
+} from '../game/src/draw/warm-champion-rim-and-chain-chip.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -391,4 +394,9 @@ ok(drawGapCleanFinish(iceCtx, 'ledger') === 5,
   'ledger crew chip gaps cleaned');
 ok(drawGapCleanFinish(iceCtx, 'battle') === 0,
   'gap clean leaves the battle alone');
+ok(WARM_RIM_FIXES.length === 4, 'warm rim audit names four fixes');
+ok(drawWarmRimFinish(iceCtx, 'battle') === 5,
+  'warm pool, front rim and chain chip drawn');
+ok(drawWarmRimFinish(iceCtx, 'codex') === 0,
+  'warm rim leaves the codex alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
