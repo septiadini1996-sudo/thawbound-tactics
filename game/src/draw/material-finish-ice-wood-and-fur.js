@@ -7,8 +7,8 @@ export function finishBoard(ctx, tiles) {
   ctx.globalCompositeOperation = 'multiply';
   for (const tile of tiles) {
     const c = tileCenter(tile.x, tile.y), deep = tile.ice < 55;
-    ell(ctx, c.x + 7, c.y + 7, 46, 20, deep ? 'rgba(16,76,118,0.48)' : 'rgba(63,119,158,0.34)');
-    ell(ctx, c.x - 18, c.y - 5, 25, 9, 'rgba(255,255,255,0.28)');
+    ell(ctx, c.x + 7, c.y + 7, 40, 17, deep ? 'rgba(30,96,140,0.30)' : 'rgba(96,150,186,0.20)');
+    ell(ctx, c.x - 18, c.y - 5, 25, 9, 'rgba(255,255,255,0.34)');
   }
   ctx.restore();
   for (const tile of tiles) {

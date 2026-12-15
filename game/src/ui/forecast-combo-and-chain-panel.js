@@ -26,11 +26,11 @@ export function drawForecastPanel(ctx) {
   const ability = currentAbility(u), fc = forecast(u, ability, target);
   text(ctx, `FORECAST · ${ability.name}`, X + 16, y + 23, 14, '#ffd166', 'left', 900);
   const dmg = ability.dmg[0] === ability.dmg[1] ? `${ability.dmg[0]}` : `${ability.dmg[0]}-${ability.dmg[1]}`;
-  text(ctx, dmg, X + 16, y + 62, 38, '#ffffff', 'left', 900);
-  text(ctx, `${fc.hit}%`, X + 96, y + 62, 38, '#5fd68a', 'left', 900);
-  text(ctx, `${fc.kill}%`, X + PANEL_W - 16, y + 62, 38, '#ffffff', 'right', 900);
+  text(ctx, dmg, X + 16, y + 64, 40, '#ffffff', 'left', 900);
+  text(ctx, `${fc.hit}%`, X + 88, y + 64, 38, '#5fd68a', 'left', 900);
+  text(ctx, `${fc.kill}%`, X + PANEL_W - 16, y + 64, 40, '#ffffff', 'right', 900);
   text(ctx, 'DMG', X + 16, y + 90, 11, '#9fcbe2', 'left', 800);
-  text(ctx, 'HIT', X + 96, y + 90, 11, '#9fcbe2', 'left', 800);
+  text(ctx, 'HIT', X + 88, y + 90, 11, '#9fcbe2', 'left', 800);
   text(ctx, 'KILL', X + PANEL_W - 16, y + 90, 11, '#9fcbe2', 'right', 800);
   fc.reasons.slice(0, 2).forEach(([label, value], i) => {
     text(ctx, label, X + 16, y + 110 + i * 19, 13, '#ffffff', 'left', 700);

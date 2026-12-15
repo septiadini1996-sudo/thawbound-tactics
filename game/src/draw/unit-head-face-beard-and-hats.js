@@ -3,7 +3,7 @@ import { shadeColor, poly, circ, seg, SIL } from './unit-body-coat-belt-and-boot
 const BEARD = { lanternkeeper: '#f0e8d8', mender: '#cfd4da', icebreaker: '#7a4a26', hookhand: '#3a2c20', brute: '#4a3220' };
 export function drawHead(ctx, x, y, s, u, sil) {
   const skin = sil ? SIL : u.skin, coat = sil ? SIL : u.color, dark = sil ? SIL : shadeColor(u.color, -46);
-  const h = (u.hgt || 1) * s, hy = y - 96 * h, r = (u.kind === 'brute' ? 13 : 13.5) * s, id = u.defId || u.kind;
+  const h = (u.hgt || 1) * s, hy = y - 95 * h, r = (u.kind === 'brute' ? 14.6 : 15) * s, id = u.defId || u.kind;
   if (u.kind === 'hag') // wild grey hair explodes around the face
     for (let i = 0; i < 9; i++) {
       const a = Math.PI * (0.85 + i * 0.16);

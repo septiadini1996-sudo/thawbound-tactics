@@ -25,7 +25,7 @@ export function drawCodex(ctx, w, h) {
     ctx.fillStyle = sel ? 'rgba(255,209,102,0.95)' : 'rgba(207,232,242,0.55)'; ctx.fill();
     ctx.beginPath(); ctx.ellipse(x, 262, 32, 9, 0, 0, Math.PI * 2);
     ctx.fillStyle = sel ? '#ffe9b8' : '#cfe8f2'; ctx.fill();
-    drawUnitAt(ctx, asUnit(cls), x, 264, sel ? 0.98 : 0.86, G.time, { hp: false });
+    drawUnitAt(ctx, asUnit(cls), x, 264, sel ? 0.88 : 0.78, G.time, { hp: false });
     text(ctx, cls.short, x, 286, 11, sel ? '#ffd166' : '#ffffff', 'center', 900);
     text(ctx, weightDots(cls.weight), x, 302, 11, '#ffd166', 'center', 900);
     registerButton(x - 38, 136, 76, 174, `codex${i}`, cls.name);

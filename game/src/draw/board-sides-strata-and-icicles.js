@@ -1,7 +1,7 @@
-// The floe is a thing in the world: thick strata sides, icicles, foam.
+// The floe is a thing in the world: deep strata, timber dock rim, foam.
 import { COLS, ROWS, tileCorners } from '../engine/isometric-grid-math-for-the-lake.js';
-import { poly, ell, seg } from './unit-body-coat-belt-and-boots.js';
-export const BOARD_DEPTH = 54;
+import { poly, ell, seg, circ } from './unit-body-coat-belt-and-boots.js';
+export const BOARD_DEPTH = 58;
 export function boardOutline() {
   return {
     top: tileCorners(0, 0)[0], right: tileCorners(COLS - 1, 0)[1],
@@ -13,24 +13,49 @@ function sideFace(ctx, a, b, colors) {
     const y0 = BOARD_DEPTH / colors.length * i, y1 = BOARD_DEPTH / colors.length * (i + 1);
     poly(ctx, [[a.x, a.y + y0], [b.x, b.y + y0], [b.x, b.y + y1], [a.x, a.y + y1]], color);
   });
-  for (let i = 1; i < 7; i++) { // vertical fracture seams down the strata
-    const t = i / 7, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
-    seg(ctx, x, y + 4, x + (i % 2 ? 3 : -3), y + BOARD_DEPTH - 5, 1.8, 'rgba(225,244,252,0.5)');
+  for (let i = 1; i < 9; i++) { // vertical fracture seams down the strata
+    const t = i / 9, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+    seg(ctx, x, y + 6, x + (i % 2 ? 4 : -4), y + BOARD_DEPTH - 6, 2, 'rgba(210,238,250,0.45)');
+    seg(ctx, x + 9, y + 16, x + 20, y + 30, 1.4, 'rgba(8,44,74,0.35)');
   }
-  for (let i = 0; i < 13; i++) { // icicles along the waterline
-    const t = (i + 0.5) / 13, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t + BOARD_DEPTH;
-    poly(ctx, [[x - 4.6, y], [x + 4.6, y], [x, y + 10 + ((i * 29) % 17)]], 'rgba(222,243,251,0.92)');
+  for (let i = 0; i < 15; i++) { // icicles along the waterline
+    const t = (i + 0.5) / 15, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t + BOARD_DEPTH;
+    poly(ctx, [[x - 4.6, y], [x + 4.6, y], [x, y + 10 + ((i * 29) % 17)]], 'rgba(214,240,250,0.92)');
   }
+}
+// Worn timber dock rim: planks, grain, iron nails, rope fenders.
+function dockRim(ctx, a, b, lit) {
+  const n = 12;
+  for (let i = 0; i < n; i++) {
+    const t0 = i / n, t1 = (i + 1) / n;
+    const p = (t, dy) => [a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t + dy];
+    poly(ctx, [p(t0, -3), p(t1, -3), p(t1, 9), p(t0, 9)],
+      i % 2 ? (lit ? '#8a5a30' : '#6e4525') : (lit ? '#9c6a38' : '#7d5029'),
+      'rgba(46,28,12,0.8)', 1.4);
+    const [gx, gy] = p(t0 + 0.02, 3), [hx, hy] = p(t1 - 0.02, 3);
+    seg(ctx, gx, gy, hx, hy, 1.3, 'rgba(58,36,16,0.55)');
+    const [nx, ny] = p(t0 + 0.5 / n, 3);
+    circ(ctx, nx, ny, 1.8, '#2e2a26');
+    if (i % 3 === 1) { // rope fender hanging off the rim
+      seg(ctx, nx, ny + 5, nx, ny + 20, 3.4, '#c9a876');
+      ell(ctx, nx, ny + 24, 5, 7, '#a8763e');
+    }
+  }
+  seg(ctx, a.x, a.y - 3, b.x, b.y - 3, 2.6, lit ? 'rgba(255,214,150,0.75)' : 'rgba(255,200,140,0.4)');
 }
 export function drawBoardSides(ctx) {
   const { top, right, bottom, left } = boardOutline();
-  ell(ctx, 392, bottom.y + BOARD_DEPTH + 20, 372, 46, 'rgba(5,36,54,0.5)');
-  ell(ctx, 392, bottom.y + BOARD_DEPTH + 12, 330, 34, 'rgba(20,90,120,0.35)');
-  sideFace(ctx, left, bottom, ['#b7e0f0', '#93c9e2', '#71b1d0', '#5296ba', '#3a7ca2']);
-  sideFace(ctx, bottom, right, ['#93c9e2', '#71b1d0', '#5296ba', '#3a7ca2', '#2a658c']);
+  ell(ctx, 392, bottom.y + BOARD_DEPTH + 22, 380, 48, 'rgba(4,30,48,0.55)');
+  ell(ctx, 392, bottom.y + BOARD_DEPTH + 13, 336, 35, 'rgba(24,100,134,0.4)');
+  for (let i = 0; i < 16; i++) // foam lace where ice meets water
+    ell(ctx, 70 + i * 42 + (i % 3) * 9, bottom.y + BOARD_DEPTH + 16 + Math.abs(i - 8) * -2.2 + (i % 2) * 7,
+      22, 4.6, 'rgba(230,246,252,0.4)');
+  sideFace(ctx, left, bottom, ['#7fb6d4', '#5d97bc', '#417fa8', '#2c658e', '#1c4c70']);
+  sideFace(ctx, bottom, right, ['#5d97bc', '#417fa8', '#2c658e', '#1c4c70', '#123a58']);
   seg(ctx, left.x, left.y + BOARD_DEPTH, bottom.x, bottom.y + BOARD_DEPTH, 3.4, 'rgba(240,250,253,0.85)');
   seg(ctx, bottom.x, bottom.y + BOARD_DEPTH, right.x, right.y + BOARD_DEPTH, 3.4, 'rgba(240,250,253,0.7)');
-  // Snow rim crowns the whole floe before tiles are laid.
-  poly(ctx, [[top.x, top.y - 5], [right.x + 7, right.y], [bottom.x, bottom.y + 5], [left.x - 7, left.y]],
-    '#eaf6fb');
+  poly(ctx, [[top.x, top.y - 6], [right.x + 8, right.y], [bottom.x, bottom.y + 6], [left.x - 8, left.y]],
+    '#dceef6');
+  dockRim(ctx, left, bottom, true);
+  dockRim(ctx, bottom, right, false);
 }

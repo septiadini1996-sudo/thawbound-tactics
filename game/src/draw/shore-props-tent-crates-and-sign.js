@@ -38,6 +38,23 @@ export function drawThinIceSign(ctx, x, y) {
   ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(x - 40, y - 78, 80, 5);
   text(ctx, 'THIN ICE', x, y - 58, 15, '#2e1f0e', 'center', 900);
 }
+export function drawCabin(ctx, x, y, s = 1) { // log cabin, lit window, snow roof, chimney smoke
+  shadow(ctx, x, y, 58 * s);
+  ctx.fillStyle = '#6e4525'; ctx.fillRect(x - 46 * s, y - 52 * s, 92 * s, 52 * s);
+  for (let i = 0; i < 5; i++) seg(ctx, x - 46 * s, y - (10 + i * 10) * s, x + 46 * s, y - (10 + i * 10) * s, 2.4 * s, 'rgba(46,28,12,0.6)');
+  poly(ctx, [[x + 30 * s, y - 52 * s], [x + 46 * s, y - 52 * s], [x + 46 * s, y], [x + 30 * s, y]], '#59371e');
+  poly(ctx, [[x - 56 * s, y - 50 * s], [x, y - 92 * s], [x + 56 * s, y - 50 * s]], '#4a2c18');
+  poly(ctx, [[x - 56 * s, y - 50 * s], [x, y - 92 * s], [x + 10 * s, y - 50 * s]], '#f2f7fb');
+  poly(ctx, [[x, y - 92 * s], [x + 56 * s, y - 50 * s], [x + 10 * s, y - 50 * s]], '#d8e8f2');
+  ctx.fillStyle = '#5d4a3a'; ctx.fillRect(x + 26 * s, y - 92 * s, 13 * s, 26 * s);
+  for (let i = 0; i < 3; i++) ell(ctx, x + (34 + i * 7) * s, y - (100 + i * 13) * s, (6 + i * 3) * s, (4 + i * 2) * s, 'rgba(240,240,248,0.55)');
+  ctx.fillStyle = '#ffcf6e'; ctx.fillRect(x - 34 * s, y - 40 * s, 20 * s, 20 * s);
+  ctx.strokeStyle = '#3a2410'; ctx.lineWidth = 2.4 * s; ctx.strokeRect(x - 34 * s, y - 40 * s, 20 * s, 20 * s);
+  seg(ctx, x - 24 * s, y - 40 * s, x - 24 * s, y - 20 * s, 2 * s, '#3a2410');
+  ctx.fillStyle = '#3a2410'; ctx.fillRect(x + 8 * s, y - 38 * s, 20 * s, 38 * s);
+  circ2(ctx, x + 23 * s, y - 19 * s, 2.2 * s, '#ffd166');
+}
+function circ2(ctx, x, y, r, fill) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); }
 export function drawSled(ctx, x, y, s = 1) {
   shadow(ctx, x, y, 44 * s);
   ctx.strokeStyle = '#7a4a26'; ctx.lineWidth = 4.4 * s; ctx.lineCap = 'round';
