@@ -11,11 +11,13 @@ export function panel(ctx, x, y, w, h, fill, stroke = 'rgba(127,196,216,0.85)') 
   if (fill) ctx.fillStyle = fill;
   else {
     const g = ctx.createLinearGradient(x, y, x, y + h);
-    g.addColorStop(0, 'rgba(18,52,76,0.96)'); g.addColorStop(1, 'rgba(7,26,42,0.96)');
+    g.addColorStop(0, 'rgba(13,44,92,0.97)'); g.addColorStop(1, 'rgba(4,20,48,0.97)');
     ctx.fillStyle = g;
   }
   ctx.fill();
   ctx.strokeStyle = stroke; ctx.lineWidth = 1.7; ctx.stroke();
+  roundRect(ctx, x + 2.6, y + 2.6, w - 5.2, h - 5.2, 10.5);
+  ctx.strokeStyle = 'rgba(255,209,102,0.34)'; ctx.lineWidth = 1; ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(x + 14, y + 2.4); ctx.lineTo(x + w - 14, y + 2.4); ctx.stroke();
   finishPanel(ctx, x, y, w, h);

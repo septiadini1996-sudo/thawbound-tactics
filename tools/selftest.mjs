@@ -24,6 +24,9 @@ import {
 import {
   drawCelFinish, veilCodexSun,
 } from '../game/src/draw/figure-cel-finish-clean-silhouette.js';
+import {
+  drawReferenceBackdrop, drawReferenceIceTint,
+} from '../game/src/draw/sunset-reference-grade-vivid-lake.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -122,6 +125,9 @@ ok(true, 'perfect ice surface, broken edge and shards draw flat on the sea');
 drawCelFinish(iceCtx, 200, 300, 0.7, { alive: true, bulk: 1.1 }, false);
 veilCodexSun(iceCtx, 1024, 640);
 ok(true, 'cel finish and codex sun veil draw without error');
+drawReferenceBackdrop(iceCtx, 1024, 640, true);
+drawReferenceIceTint(iceCtx, G.tiles.flat());
+ok(true, 'vivid sunset reference grade draws backdrop and glass ice tint');
 
 // Full simulated battle: crew attacks nearest foe, end turn, until decided.
 startBattle(1, 'battle');

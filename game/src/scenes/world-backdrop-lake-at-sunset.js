@@ -7,6 +7,7 @@ import { drawTent, drawCabin, drawCrate, drawBarrel, drawThinIceSign, drawSled }
 import { drawSnow } from '../draw/snowfall-and-lantern-glow.js';
 import { blitCachedLayer, worldSignature } from '../draw/cached-lake-layers-keep-sixty-frames.js';
 import { finishWorld } from '../draw/material-finish-ice-wood-and-fur.js';
+import { drawReferenceBackdrop } from '../draw/sunset-reference-grade-vivid-lake.js';
 function paintStillLake(ctx, w, h, lake, props) {
   drawSky(ctx, w, h, lake.sky, 1.2);
   drawMountains(ctx, 140 + 8);
@@ -17,6 +18,7 @@ function paintStillLake(ctx, w, h, lake, props) {
     drawBarrel(ctx, 716, 148 + 18, 0.45);
   }
   finishWorld(ctx, w, h);
+  drawReferenceBackdrop(ctx, w, h, props);
 }
 export function drawWorld(ctx, w, h, opts = {}) {
   const lake = G.lake || { sky: ['#2b2a5e', '#b84a6e', '#f2994a'], water: '#14586e' };
