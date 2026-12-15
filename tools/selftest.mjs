@@ -61,6 +61,9 @@ import {
 import {
   BOARD_FACET_FIXES, facetTint, drawBoardFacetFinish,
 } from '../game/src/draw/board-facet-contrast-physical-ice.js';
+import {
+  CRITIC_GAP_FIXES, HULL_DEPTH, CODEX_FIGURE_SCALE, drawCriticGapFinish,
+} from '../game/src/draw/critic-gaps-physical-board-calm-panels.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -230,4 +233,12 @@ ok(facetTint(20) > facetTint(95), 'weak ice tinted deeper than strong ice');
 stageCover();
 ok(drawBoardFacetFinish(iceCtx, 'battle') > 30, 'every tile faceted as a physical plate');
 ok(drawBoardFacetFinish(iceCtx, 'ledger') === 0, 'facets stay on the battle frame');
+ok(CRITIC_GAP_FIXES.length === 4, 'critic gap audit names four wounds');
+ok(HULL_DEPTH >= 28, 'board hull wall deep enough to read physical');
+ok(CODEX_FIGURE_SCALE > 0.55, 'codex figures a third larger than miniatures');
+stageCover();
+ok(drawCriticGapFinish(iceCtx, 'battle') >= 3, 'hull wall and outline ground the board');
+ok(drawCriticGapFinish(iceCtx, 'ledger') === 6, 'six distinct lake cards redrawn');
+ok(drawCriticGapFinish(iceCtx, 'codex') === 16, 'sixteen bigger codex figures redrawn');
+ok(drawCriticGapFinish(iceCtx, 'menu') === 0, 'critic finish leaves other scenes alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);

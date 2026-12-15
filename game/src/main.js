@@ -19,6 +19,7 @@ import './draw/ledger-lake-cards-visual-campaign.js';
 import './draw/board-side-wall-and-calm-backdrop.js';
 import './draw/round-order-big-faces.js';
 import './draw/board-facet-contrast-physical-ice.js';
+import './draw/critic-gaps-physical-board-calm-panels.js';
 import { G } from './engine/game-state-holds-the-whole-lake.js';
 import { clearButtons } from './engine/click-regions-registered-while-drawing.js';
 import { startBattle } from './engine/start-a-battle-from-the-campaign.js';
@@ -43,6 +44,7 @@ import { drawLedgerLakeFinish } from './draw/ledger-lake-cards-visual-campaign.j
 import { drawBoardWallFinish } from './draw/board-side-wall-and-calm-backdrop.js';
 import { drawRoundFaceFinish } from './draw/round-order-big-faces.js';
 import { drawBoardFacetFinish } from './draw/board-facet-contrast-physical-ice.js';
+import { drawCriticGapFinish } from './draw/critic-gaps-physical-board-calm-panels.js';
 import { drawCodex } from './scenes/codex-twelve-classes-sixty-abilities.js';
 import { drawAtlas } from './scenes/atlas-six-lakes-thirty-battles.js';
 import { drawLedger } from './scenes/ledger-the-campaign-remembered.js';
@@ -151,6 +153,7 @@ function frame(now) {
   drawCodexScaleFinish(ctx, G.scene);
   drawLedgerLakeFinish(ctx, G.scene);
   drawRoundFaceFinish(ctx, G.scene);
+  drawCriticGapFinish(ctx, G.scene);
   if (G.paused && G.scene === 'battle') drawPause(ctx);
   requestAnimationFrame(frame);
 }
