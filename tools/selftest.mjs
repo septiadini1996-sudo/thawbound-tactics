@@ -34,6 +34,9 @@ import { LIVE_SYSTEMS } from '../game/src/draw/chase-first-place-live-systems.js
 import {
   CHAMPION_GAP_FIXES, drawChampionFinish,
 } from '../game/src/draw/champion-gap-clean-figures-readable-payoff.js';
+import {
+  FINAL_CHASE_FIXES, drawFinalChaseFinish,
+} from '../game/src/draw/final-chase-intent-arrows-and-colour-codex.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -167,4 +170,9 @@ ok(drawChampionFinish(iceCtx, 'battle') >= 8, 'battle finish grounds every livin
 ok(drawChampionFinish(iceCtx, 'codex') === 16, 'codex finish draws sixteen classes in two rows');
 ok(drawChampionFinish(iceCtx, 'ledger') === 6, 'ledger finish chips six crew names');
 ok(drawChampionFinish(iceCtx, 'menu') === 0, 'scenes without a named gap stay untouched');
+ok(FINAL_CHASE_FIXES.length === 5, 'final chase audit names five reading-speed fixes');
+stageCover();
+ok(drawFinalChaseFinish(iceCtx, 'battle') >= 4, 'intent arrows run from every foe to its target');
+ok(drawFinalChaseFinish(iceCtx, 'codex') === 16, 'colour codex draws sixteen classes with roles');
+ok(drawFinalChaseFinish(iceCtx, 'ledger') === 0, 'ledger frame stays exactly as v37 left it');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
