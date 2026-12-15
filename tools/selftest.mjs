@@ -64,6 +64,9 @@ import {
 import {
   CRITIC_GAP_FIXES, HULL_DEPTH, CODEX_FIGURE_SCALE, drawCriticGapFinish,
 } from '../game/src/draw/critic-gaps-physical-board-calm-panels.js';
+import {
+  CHASE_DEPTH_FIXES, drawChaseDepthFinish,
+} from '../game/src/draw/chase-depth-foreground-and-ledger-hulls.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -241,4 +244,8 @@ ok(drawCriticGapFinish(iceCtx, 'battle') >= 3, 'hull wall and outline ground the
 ok(drawCriticGapFinish(iceCtx, 'ledger') === 6, 'six distinct lake cards redrawn');
 ok(drawCriticGapFinish(iceCtx, 'codex') === 16, 'sixteen bigger codex figures redrawn');
 ok(drawCriticGapFinish(iceCtx, 'menu') === 0, 'critic finish leaves other scenes alone');
+ok(CHASE_DEPTH_FIXES.length === 3, 'chase depth audit names three depth fixes');
+ok(drawChaseDepthFinish(iceCtx, 'battle') === 3, 'foreground ice chunks deepen the sea');
+ok(drawChaseDepthFinish(iceCtx, 'ledger') === 6, 'six ledger floes gain hulls');
+ok(drawChaseDepthFinish(iceCtx, 'codex') === 1, 'selected codex figure spotlighted');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
