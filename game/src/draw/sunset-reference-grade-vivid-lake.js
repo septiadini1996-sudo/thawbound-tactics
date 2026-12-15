@@ -216,14 +216,16 @@ export function drawReferenceBackdrop(ctx, w, h, props = true) {
       [422, 134], [500, 94], [578, 130], [654, 104], [732, 134], [810, 98],
       [886, 132], [962, 108], [1064, 140]],
     '#5f4da8', '#372a72', 15);
-  const sunGlow = ctx.createRadialGradient(SUN_X, SUN_Y, 4, SUN_X, SUN_Y, 190);
-  sunGlow.addColorStop(0, 'rgba(255,238,180,0.95)');
-  sunGlow.addColorStop(0.35, 'rgba(255,178,96,0.45)');
+  // The sun itself sits behind the ranges: its disc is painted in
+  // vividSky before the mountains, so the ridges occlude it. Only its
+  // light spreads over the sky and ridge line here -- no sun circle is
+  // ever drawn in front of the mountains.
+  const sunGlow = ctx.createRadialGradient(SUN_X, SUN_Y, 30, SUN_X, SUN_Y, 300);
+  sunGlow.addColorStop(0, 'rgba(255,214,140,0.30)');
+  sunGlow.addColorStop(0.45, 'rgba(255,164,96,0.16)');
   sunGlow.addColorStop(1, 'rgba(255,140,110,0)');
   ctx.fillStyle = sunGlow;
-  ctx.fillRect(SUN_X - 200, 0, 400, HORIZON + 30);
-  ell(ctx, SUN_X, SUN_Y, 24, 24, '#ffedae');
-  ell(ctx, SUN_X, SUN_Y, 17, 17, '#fff8dc');
+  ctx.fillRect(SUN_X - 310, 0, 620, HORIZON + 30);
   poly(ctx, [[-48, HORIZON], [1064, HORIZON], [1064, HORIZON + 15],
     [-48, HORIZON + 15]], '#eef6fd');
   poly(ctx, [[-48, HORIZON + 12], [1064, HORIZON + 12],
