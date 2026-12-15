@@ -43,6 +43,9 @@ import {
 import {
   LEDGER_COMBO_FIXES, drawLedgerComboFinish,
 } from '../game/src/draw/ledger-boss-chips-and-combo-arrows.js';
+import {
+  CRACK_WEB_FIXES, crackSpokes, drawCrackWebFinish,
+} from '../game/src/draw/crack-web-impact-and-nameplate.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -189,4 +192,9 @@ ok(LEDGER_COMBO_FIXES.length === 3, 'ledger combo audit names three proof fixes'
 ok(drawLedgerComboFinish(iceCtx, 'ledger') === 6, 'six boss chips mark the highlighted battles');
 ok(drawLedgerComboFinish(iceCtx, 'codex') === 9, 'nine combo arrows chain ingredients to results');
 ok(drawLedgerComboFinish(iceCtx, 'battle') === 0, 'battle frame untouched by ledger finish');
+ok(CRACK_WEB_FIXES.length === 4, 'crack web audit names four cause fixes');
+ok(crackSpokes(20) > crackSpokes(90), 'weaker ice carries a denser crack web');
+stageCover();
+ok(drawCrackWebFinish(iceCtx, 'battle') > 5, 'crack web and nameplate draw on the cover');
+ok(drawCrackWebFinish(iceCtx, 'ledger') === 0, 'crack web stays on the battle frame');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
