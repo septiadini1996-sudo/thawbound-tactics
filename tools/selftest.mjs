@@ -105,6 +105,9 @@ import {
   CODEX_ALIGN_FIXES, CODEX_COLUMN_STEP, alignedNameSpot,
   drawCodexAlignFinish,
 } from '../game/src/draw/codex-names-aligned-combo-arrows.js';
+import {
+  WARM_BOARD_FIXES, BOARD_CORNERS, drawWarmBoardFinish,
+} from '../game/src/draw/warm-board-calm-panel-whole-labels.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -368,4 +371,14 @@ ok(drawCodexAlignFinish(iceCtx, 'codex') === 22,
   'halo sixteen chips and five combo arrows drawn');
 ok(drawCodexAlignFinish(iceCtx, 'battle') === 0,
   'codex alignment leaves the battle alone');
+ok(WARM_BOARD_FIXES.length === 6, 'warm board audit names six fixes');
+ok(BOARD_CORNERS[1][0] < 790 && BOARD_CORNERS[3][0] > 0,
+  'board diamond stays clear of the right panel');
+stageCover();
+ok(drawWarmBoardFinish(iceCtx, 'battle') >= 3,
+  'sunset wash gold rim and panel air drawn');
+ok(drawWarmBoardFinish(iceCtx, 'ledger') === 6,
+  'six whole lake names reprinted');
+ok(drawWarmBoardFinish(iceCtx, 'codex') === 0,
+  'warm board leaves the codex alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
