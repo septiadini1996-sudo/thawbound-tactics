@@ -26,6 +26,7 @@ import { drawBattle } from './scenes/battle-scene-the-whole-fight.js';
 import { finishFourPercent } from './draw/final-four-percent-figure-and-snow.js';
 import { drawChampionFinish } from './draw/champion-gap-clean-figures-readable-payoff.js';
 import { drawFinalChaseFinish } from './draw/final-chase-intent-arrows-and-colour-codex.js';
+import { drawThroughIceFinish } from './draw/through-ice-payoff-splash-and-label.js';
 import { drawCodex } from './scenes/codex-twelve-classes-sixty-abilities.js';
 import { drawAtlas } from './scenes/atlas-six-lakes-thirty-battles.js';
 import { drawLedger } from './scenes/ledger-the-campaign-remembered.js';
@@ -126,6 +127,7 @@ function frame(now) {
   finishFourPercent(ctx, W, H);
   drawChampionFinish(ctx, G.scene);
   drawFinalChaseFinish(ctx, G.scene, W, H);
+  drawThroughIceFinish(ctx, G.scene);
   if (G.paused && G.scene === 'battle') drawPause(ctx);
   requestAnimationFrame(frame);
 }

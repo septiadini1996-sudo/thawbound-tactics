@@ -37,6 +37,9 @@ import {
 import {
   FINAL_CHASE_FIXES, drawFinalChaseFinish,
 } from '../game/src/draw/final-chase-intent-arrows-and-colour-codex.js';
+import {
+  THROUGH_ICE_FIXES, drawThroughIceFinish,
+} from '../game/src/draw/through-ice-payoff-splash-and-label.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -175,4 +178,8 @@ stageCover();
 ok(drawFinalChaseFinish(iceCtx, 'battle') >= 4, 'intent arrows run from every foe to its target');
 ok(drawFinalChaseFinish(iceCtx, 'codex') === 16, 'colour codex draws sixteen classes with roles');
 ok(drawFinalChaseFinish(iceCtx, 'ledger') === 0, 'ledger frame stays exactly as v37 left it');
+ok(THROUGH_ICE_FIXES.length === 4, 'through-ice audit names four payoff fixes');
+stageAfterRound();
+ok(drawThroughIceFinish(iceCtx, 'battle') === 1, 'falling Brute staged half-sunk with splash payoff');
+ok(drawThroughIceFinish(iceCtx, 'codex') === 0, 'payoff staging stays on the battle frame');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
