@@ -36,11 +36,11 @@ export function drawLedger(ctx, w, h) {
   panel(ctx, 18, 508, 640, 116);
   text(ctx, 'THE CREW', 38, 526, 13, '#ffd166', 'left', 900);
   CLASSES.slice(0, 6).forEach((cls, i) => {
-    const x = 140 + i * 88;
+    const x = 146 + i * 86;
     ctx.beginPath(); ctx.ellipse(x, 592, 34, 9, 0, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(207,232,242,0.75)'; ctx.fill();
     drawUnitAt(ctx, { ...cls, defId: cls.id, side: 'crew', kind: 'hero', hp: cls.hp, maxHp: cls.hp, bobSeed: i, alive: true },
-      x, 594, 0.72, G.time, { hp: false });
+      x, 596, 0.62, G.time, { hp: false });
     text(ctx, cls.short, x, 610, 10.5, '#ffffff', 'center', 900);
   });
   LAKES.forEach((lake, i) => {

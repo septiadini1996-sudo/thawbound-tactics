@@ -21,6 +21,9 @@ import {
 import {
   drawIceSurface, drawFloeEdge, drawFloatingShards,
 } from '../game/src/draw/ice-sheet-surface-detail-perfect-float.js';
+import {
+  drawCelFinish, veilCodexSun,
+} from '../game/src/draw/figure-cel-finish-clean-silhouette.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -116,6 +119,9 @@ drawIceSurface(iceCtx, G.tiles.flat());
 drawFloeEdge(iceCtx);
 drawFloatingShards(iceCtx, 2.5);
 ok(true, 'perfect ice surface, broken edge and shards draw flat on the sea');
+drawCelFinish(iceCtx, 200, 300, 0.7, { alive: true, bulk: 1.1 }, false);
+veilCodexSun(iceCtx, 1024, 640);
+ok(true, 'cel finish and codex sun veil draw without error');
 
 // Full simulated battle: crew attacks nearest foe, end turn, until decided.
 startBattle(1, 'battle');

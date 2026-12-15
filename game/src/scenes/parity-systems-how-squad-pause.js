@@ -219,11 +219,13 @@ export function drawPause(ctx) {
         color: i ? '#ffffff' : '#2e1f0e' }));
 }
 function scrollRows(ctx, rows, render) {
-  const max = Math.max(0, rows.length - 9);
+  // Ten rows fill the codex panel to its foot: no dead empty band under
+  // the catalogue, and one more combo of the 72 is visible at a glance.
+  const max = Math.max(0, rows.length - 10);
   G.codexScroll = Math.max(0, Math.min(max, G.codexScroll || 0));
-  rows.slice(G.codexScroll, G.codexScroll + 9).forEach((row, i) => render(row, 372 + i * 27));
+  rows.slice(G.codexScroll, G.codexScroll + 10).forEach((row, i) => render(row, 370 + i * 24.5));
   if (max) {
-    bar(ctx, 966, 352, 8, 238, (G.codexScroll + 9) / rows.length, '#ffd166');
+    bar(ctx, 966, 352, 8, 238, (G.codexScroll + 10) / rows.length, '#ffd166');
     text(ctx, 'wheel / ↑↓ scroll', 880, 612, 11, '#9fcbe2', 'center', 800);
   }
 }

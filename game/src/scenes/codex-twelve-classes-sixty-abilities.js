@@ -9,6 +9,7 @@ import { button } from '../ui/buttons-that-register-their-clicks.js';
 import { registerButton } from '../engine/click-regions-registered-while-drawing.js';
 import { weightDots } from '../engine/small-numbers-clamped-and-formatted.js';
 import { drawCodexList } from './parity-systems-how-squad-pause.js';
+import { veilCodexSun } from '../draw/figure-cel-finish-clean-silhouette.js';
 const asUnit = (cls) => ({ ...cls, defId: cls.id, side: 'crew', kind: 'hero', hp: cls.hp, maxHp: cls.hp, bobSeed: 1, alive: true });
 const iceText = (a) => (a.ice > 0 ? `ice -${a.ice}%` : a.ice < 0 ? `ice +${-a.ice}%` : 'no crack');
 export function drawCodex(ctx, w, h) {
@@ -21,7 +22,7 @@ export function drawCodex(ctx, w, h) {
       { size: 11.5, fill: '#12344a', top: '#1b4a66' }));
   panel(ctx, 18, 132, 988, 178, 'rgba(7,27,44,0.58)', 'rgba(255,209,102,0.34)');
   CLASSES.forEach((cls, i) => {
-    const x = 76 + i * 79, sel = i === G.codexClass;
+    const x = 86 + i * 77, sel = i === G.codexClass;
     ctx.beginPath(); ctx.ellipse(x, 266, 36, 11, 0, 0, Math.PI * 2);
     ctx.fillStyle = sel ? 'rgba(255,209,102,0.95)' : 'rgba(207,232,242,0.55)'; ctx.fill();
     ctx.beginPath(); ctx.ellipse(x, 262, 32, 9, 0, 0, Math.PI * 2);
@@ -31,6 +32,7 @@ export function drawCodex(ctx, w, h) {
     text(ctx, weightDots(cls.weight), x, 302, 11, '#ffd166', 'center', 900);
     registerButton(x - 38, 136, 76, 174, `codex${i}`, cls.name);
   });
+  veilCodexSun(ctx, w, h);
   panel(ctx, 24, 318, 976, 302);
   if (drawCodexList(ctx)) return;
   const cls = CLASSES[G.codexClass], first = abilitiesOf(cls.id)[0];

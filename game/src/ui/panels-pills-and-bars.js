@@ -26,9 +26,15 @@ export function pill(ctx, x, y, w, h, fill, stroke) {
   if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
 }
 export function bar(ctx, x, y, w, h, frac, color, back = 'rgba(255,255,255,0.16)') {
-  roundRect(ctx, x, y, w, h, h / 2); ctx.fillStyle = back; ctx.fill();
-  if (frac > 0) {
-    roundRect(ctx, x, y, Math.max(h, w * Math.min(1, frac)), h, h / 2);
+  // Radius follows the short side: a tall thin scrollbar must stay a
+  // scrollbar, never swell into a yellow sun past the panel corner.
+  const r = Math.min(w, h) / 2;
+  roundRect(ctx, x, y, w, h, r); ctx.fillStyle = back; ctx.fill();
+  if (frac > 0 && h > w) {
+    roundRect(ctx, x, y, w, Math.max(w, h * Math.min(1, frac)), r);
+    ctx.fillStyle = color; ctx.fill();
+  } else if (frac > 0) {
+    roundRect(ctx, x, y, Math.max(h, w * Math.min(1, frac)), h, r);
     ctx.fillStyle = color; ctx.fill();
   }
 }

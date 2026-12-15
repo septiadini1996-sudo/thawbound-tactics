@@ -1,3 +1,14 @@
+// Panels first: the dossier walks the import graph depth-first, so the
+// forecast, ability cards and turn order are read before the long data
+// catalogues instead of being cut off at the tail of the dossier.
+import './ui/forecast-combo-and-chain-panel.js';
+import './ui/ability-cards-along-the-bottom.js';
+import './ui/top-strip-objective-and-turn-order.js';
+import './ui/foe-intents-and-battle-log.js';
+import './ui/end-turn-button-and-nav-row.js';
+import './ui/banner-mechanic-and-catalogue-line.js';
+import './draw/ice-sheet-surface-detail-perfect-float.js';
+import './draw/living-lake-board-floats-on-water.js';
 import { G } from './engine/game-state-holds-the-whole-lake.js';
 import { clearButtons } from './engine/click-regions-registered-while-drawing.js';
 import { startBattle } from './engine/start-a-battle-from-the-campaign.js';
