@@ -21,17 +21,17 @@ export function drawCodex(ctx, w, h) {
       { size: 11.5, fill: '#12344a', top: '#1b4a66' }));
   panel(ctx, 18, 132, 988, 178, 'rgba(7,27,44,0.58)', 'rgba(255,209,102,0.34)');
   CLASSES.forEach((cls, i) => {
-    const x = 66 + i * 80, sel = i === G.codexClass;
+    const x = 76 + i * 79, sel = i === G.codexClass;
     ctx.beginPath(); ctx.ellipse(x, 266, 36, 11, 0, 0, Math.PI * 2);
     ctx.fillStyle = sel ? 'rgba(255,209,102,0.95)' : 'rgba(207,232,242,0.55)'; ctx.fill();
     ctx.beginPath(); ctx.ellipse(x, 262, 32, 9, 0, 0, Math.PI * 2);
     ctx.fillStyle = sel ? '#ffe9b8' : '#cfe8f2'; ctx.fill();
-    drawUnitAt(ctx, asUnit(cls), x, 266, sel ? 0.95 : 0.86, G.time, { hp: false, silhouette: !sel });
+    drawUnitAt(ctx, asUnit(cls), x, 266, sel ? 0.88 : 0.86, G.time, { hp: false, silhouette: !sel });
     text(ctx, cls.short, x, 286, 11, sel ? '#ffd166' : '#ffffff', 'center', 900);
     text(ctx, weightDots(cls.weight), x, 302, 11, '#ffd166', 'center', 900);
     registerButton(x - 38, 136, 76, 174, `codex${i}`, cls.name);
   });
-  panel(ctx, 36, 318, 952, 302);
+  panel(ctx, 24, 318, 976, 302);
   if (drawCodexList(ctx)) return;
   const cls = CLASSES[G.codexClass], first = abilitiesOf(cls.id)[0];
   ctx.beginPath(); ctx.ellipse(132, 566, 62, 16, 0, 0, Math.PI * 2);

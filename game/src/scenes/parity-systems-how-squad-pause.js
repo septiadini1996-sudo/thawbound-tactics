@@ -134,7 +134,9 @@ export function drawFallWater(ctx, time) {
         ctx.fillStyle = 'rgba(235,252,255,0.95)'; ctx.fill();
       }
     }
-    text(ctx, 'THROUGH THE ICE', c.x, c.y - 58 - t * 8, 13, '#b8f1ff', 'center', 900);
+    ctx.beginPath(); ctx.roundRect(c.x - 76, c.y - 96 - t * 8, 152, 24, 12);
+    ctx.fillStyle = 'rgba(7,27,44,0.88)'; ctx.fill();
+    text(ctx, 'THROUGH THE ICE', c.x, c.y - 79 - t * 8, 13, '#b8f1ff', 'center', 900);
   }
 }
 const asCrew = (cls) => ({ ...cls, defId: cls.id, side: 'crew', kind: 'hero',

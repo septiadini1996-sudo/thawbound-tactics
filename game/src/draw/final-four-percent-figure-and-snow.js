@@ -105,7 +105,7 @@ function sunkBrute(ctx, time) {
 function missBanner(ctx, w) {
   const miss = G.lastMiss;
   if (!miss || !miss.lines || !miss.lines.length) return;
-  const bw = 430, bh = 92, bx = (w - 250 - bw) / 2, by = 452;
+  const bw = 430, bh = 78, bx = (w - 250 - bw) / 2, by = 446;
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.45)';
   ctx.shadowBlur = 14;
@@ -120,8 +120,8 @@ function missBanner(ctx, w) {
   ctx.stroke();
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffd9d0';
-  ctx.font = '800 27px system-ui, sans-serif';
-  ctx.fillText(miss.title || 'MISSED', bx + bw / 2, by + 34);
+  ctx.font = '800 24px system-ui, sans-serif';
+  ctx.fillText(miss.title || 'MISSED', bx + bw / 2, by + 28);
   ctx.font = '600 16px system-ui, sans-serif';
   ctx.fillStyle = '#ffb3a7';
   const reason = miss.lines.map(pair => Array.isArray(pair) ? pair.join(' ') : pair).join('  ·  ');
@@ -130,11 +130,11 @@ function missBanner(ctx, w) {
     size--;
     ctx.font = `600 ${size}px system-ui, sans-serif`;
   }
-  ctx.fillText(reason, bx + bw / 2, by + 60);
+  ctx.fillText(reason, bx + bw / 2, by + 50);
   if (miss.flavour) {
     ctx.font = 'italic 600 14px system-ui, sans-serif';
     ctx.fillStyle = '#e8c9c2';
-    ctx.fillText(miss.flavour, bx + bw / 2, by + 82);
+    ctx.fillText(miss.flavour, bx + bw / 2, by + 69);
   }
   ctx.restore();
 }
