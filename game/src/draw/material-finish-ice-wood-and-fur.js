@@ -3,28 +3,24 @@ import { tileCenter, tileCorners } from '../engine/isometric-grid-math-for-the-l
 import { ell, seg, poly } from './unit-body-coat-belt-and-boots.js';
 const hash = (a, b, c = 0) => Math.abs(Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453) % 1;
 export function finishBoard(ctx, tiles) {
+  // Clean glass finish: broad soft light only. No speckle, no dark
+  // flecks; the sheet must stay calm shrunk to judge thumbnail size.
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
   for (const tile of tiles) {
     const c = tileCenter(tile.x, tile.y), deep = tile.ice < 55;
-    ell(ctx, c.x + 7, c.y + 7, 40, 17, deep ? 'rgba(30,96,140,0.30)' : 'rgba(96,150,186,0.20)');
-    ell(ctx, c.x - 18, c.y - 5, 25, 9, 'rgba(255,255,255,0.34)');
+    ell(ctx, c.x + 8, c.y + 8, 42, 18,
+      deep ? 'rgba(70,140,180,0.22)' : 'rgba(140,190,218,0.16)');
+    ell(ctx, c.x - 16, c.y - 6, 27, 10, 'rgba(255,255,255,0.30)');
   }
   ctx.restore();
   for (const tile of tiles) {
     const c = tileCenter(tile.x, tile.y);
-    for (let i = 0; i < 9; i++) {
-      const px = c.x + (hash(tile.x, tile.y, i) - 0.5) * 76;
-      const py = c.y + (hash(tile.y, i, tile.x) - 0.5) * 31;
-      const warm = hash(i, tile.x + 3, tile.y + 5) > 0.72;
-      seg(ctx, px - 3, py, px + 3 + i % 3, py - 1, warm ? 1.5 : 1,
-        warm ? 'rgba(255,196,116,0.42)' : 'rgba(255,255,255,0.38)');
-    }
-    for (let i = 0; i < 3; i++) {
-      const px = c.x + (hash(tile.x + i, tile.y + 8) - 0.5) * 62;
-      const py = c.y + (hash(tile.y + i, tile.x + 4) - 0.5) * 24;
-      ell(ctx, px, py, 5 + i * 2, 1.8, 'rgba(37,105,145,0.20)');
-    }
+    const sway = (hash(tile.x, tile.y, 3) - 0.5) * 18;
+    seg(ctx, c.x - 34 + sway, c.y - 6, c.x + 6 + sway, c.y - 14, 3.4,
+      'rgba(255,255,255,0.20)');
+    seg(ctx, c.x - 6 - sway, c.y + 12, c.x + 34 - sway, c.y + 4, 2.6,
+      'rgba(255,206,140,0.18)');
   }
   const warm = ctx.createLinearGradient(40, 90, 760, 520);
   warm.addColorStop(0, 'rgba(255,183,102,0.20)');

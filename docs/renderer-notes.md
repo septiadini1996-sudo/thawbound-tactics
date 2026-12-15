@@ -8,8 +8,13 @@ particles, and panels stay live at sixty frames.
 
 ## Cover anatomy
 
-The floe owns the frame. Deep glass ice, four sun facets per tile, sunset
-streaks, frozen bubbles, fracture veins, five strata, icicles, foam, and
+The floe owns the frame. Clean glass ice with four quiet sun facets per
+tile, one sunset sheen, one snow drift, one fracture vein, and cracks
+drawn as a pale halo under a dark core so they stay sharp shrunk down.
+Behind the board, three mountain ranges layer by atmosphere: jagged
+asymmetric crests, torn lit faces, snow ribbons that follow the ridge
+and finger down the gullies, and a pine tree line at the near foot.
+Five strata, icicles, foam, and
 planked dock rim with rope fenders make one material. Tile colour and ice
 percentage show where weight is safe or fatal. Crew and foes stand chunky
 with saturated coats, fur collars, faces, weapons, contact shadows, and HP
