@@ -43,13 +43,16 @@ export function drawForecastPanel(ctx) {
     text(ctx, value, X + PANEL_W - 16, y + 110 + i * 19, 13,
       value.startsWith('+') ? '#5fd68a' : '#ffb3a7', 'right', 900);
   });
-  pill(ctx, X + 12, y + 140, PANEL_W - 24, 27, fc.combo ? 'rgba(18,86,48,0.95)' : 'rgba(28,58,82,0.92)',
-    fc.combo ? '#5fd68a' : '#5ea6c6');
-  text(ctx, fc.combo ? `COMBO: ${fc.combo.name} +${fc.combo.bonus}` : `PLAN: ${ability.desc}`,
-    X + PANEL_W / 2, y + 154, 10.5, fc.combo ? '#d8ffd8' : '#cfe8f2', 'center', 900);
-  pill(ctx, X + 12, y + 173, PANEL_W - 24, 33, 'rgba(96,62,8,0.96)', '#ffd166');
+  // Calm forecast: one hairline, then combo and chain as plain lines.
+  // Two coloured pills stacked here made the cover read busy at a glance;
+  // the champion panel lets big numbers carry and keeps the rest quiet.
+  ctx.strokeStyle = 'rgba(255,209,102,0.35)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(X + 16, y + 140); ctx.lineTo(X + PANEL_W - 16, y + 140); ctx.stroke();
+  text(ctx, fc.combo ? `COMBO +${fc.combo.bonus} WEIGHT` : `PLAN ${ability.desc}`,
+    X + 16, y + 160, 12.5, fc.combo ? '#5fd68a' : '#cfe8f2', 'left', 900);
   const parts = fc.chain.split(' → ');
-  text(ctx, `CHAIN: ${parts.slice(0, 2).join(' → ')} →`, X + PANEL_W / 2, y + 183, 11, '#ffe9b8', 'center', 900);
-  text(ctx, parts.slice(2).join(' → '), X + PANEL_W / 2, y + 198, 11, '#ffd166', 'center', 900);
+  text(ctx, parts.slice(0, 2).join(' → ') + ' →', X + 16, y + 182, 12, '#ffe9b8', 'left', 800);
+  text(ctx, parts.slice(2).join(' → ').replace('OBJECTIVE DONE', 'DONE'),
+    X + 16, y + 202, 13, '#ffd166', 'left', 900);
   if (!fc.inRange) text(ctx, 'OUT OF RANGE', X + PANEL_W / 2, y + 90, 12, '#ffb3a7', 'center', 900);
 }

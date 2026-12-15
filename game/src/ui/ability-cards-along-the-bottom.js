@@ -13,14 +13,15 @@ export function drawAbilityCards(ctx) {
     g.addColorStop(0, active ? '#9a6714' : '#1a4763'); g.addColorStop(1, active ? '#66400a' : '#0d2a3f');
     ctx.fillStyle = g; ctx.fill();
     ctx.strokeStyle = active ? '#ffd166' : '#5ea6c6'; ctx.lineWidth = active ? 2.8 : 1.5; ctx.stroke();
-    text(ctx, a.name, x + 11, y + 18, a.name.length > 12 ? 14 : 16, '#ffffff', 'left', 900);
+    // Three calm lines, bigger type: name, damage with hit, ice with cooldown.
+    text(ctx, a.name, x + 12, y + 21, a.name.length > 12 ? 15 : 17, '#ffffff', 'left', 900);
     const dmg = a.dmg[0] === 0 && a.dmg[1] === 0 ? (a.kind === 'anchor' ? 'hold ice' : a.kind)
       : a.dmg[0] < 0 ? `heal ${-a.dmg[0]}-${-a.dmg[1]}` : `${a.dmg[0]}-${a.dmg[1]} DMG`;
-    text(ctx, `[${i + 1}] ${dmg}`, x + 11, y + 40, 13.5, '#ffd166', 'left', 800);
-    text(ctx, `${a.hit}%`, x + w - 11, y + 40, 13.5, '#b8f1ff', 'right', 800);
-    text(ctx, a.ice > 0 ? `ice -${a.ice}%` : a.ice < 0 ? `ice +${-a.ice}%` : 'no crack',
-      x + 11, y + 57, 12, '#cfe8f2', 'left', 700);
-    text(ctx, a.cd ? `cd ${a.cd}` : 'ready', x + w - 11, y + 57, 12, '#9fcbe2', 'right', 700);
+    text(ctx, `${i + 1} · ${dmg}`, x + 12, y + 44, 13.5, '#ffd166', 'left', 900);
+    text(ctx, `${a.hit}%`, x + w - 12, y + 44, 13.5, '#b8f1ff', 'right', 900);
+    const iceLine = a.ice > 0 ? `ice -${a.ice}%` : a.ice < 0 ? `ice +${-a.ice}%` : 'no crack';
+    text(ctx, a.cd ? `${iceLine} · cd ${a.cd}` : `${iceLine} · ready`,
+      x + 12, y + 61, 12.5, '#cfe8f2', 'left', 700);
     registerButton(x, y, w, h, `ability${i}`, a.name);
   });
 }

@@ -8,7 +8,7 @@ export function drawIntentsAndLog(ctx) {
   panel(ctx, X, y, PANEL_W, 196);
   text(ctx, 'FOE INTENTS · NEXT', X + 16, y + 21, 14, '#ffd166', 'left', 900);
   allIntents().slice(0, 4).forEach((intent, i) => {
-    const yy = y + 46 + i * 24;
+    const yy = y + 48 + i * 27; // air between intent rows, calmer panel
     ctx.beginPath(); ctx.arc(X + 22, yy, 7, 0, Math.PI * 2);
     ctx.fillStyle = intent.foe.color; ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.3; ctx.stroke();

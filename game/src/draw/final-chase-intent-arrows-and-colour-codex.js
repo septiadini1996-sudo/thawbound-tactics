@@ -17,6 +17,9 @@ import { allIntents } from '../engine/foe-intents-shown-before-they-act.js';
 import { drawUnitAt } from './draw-one-unit-in-full.js';
 import { panel } from '../ui/panels-pills-and-bars.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
+import {
+  INTENT_ARC_ALPHA, INTENT_ARC_WIDTH, INTENT_ARC_DASH,
+} from './calm-cover-quiet-panels-clean-figures.js';
 
 export const FINAL_CHASE_FIXES = [
   'dashed intent arrow from every foe to its next target',
@@ -66,19 +69,16 @@ export function drawIntentArrows(ctx) {
     const midX = (x1 + x2) / 2;
     const midY = Math.max(84, Math.min(y1, y2) - lift);
     ctx.save();
-    ctx.strokeStyle = 'rgba(255,92,72,0.88)';
-    ctx.lineWidth = 2.6;
-    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = `rgba(255,92,72,${INTENT_ARC_ALPHA})`;
+    ctx.lineWidth = INTENT_ARC_WIDTH;
+    ctx.setLineDash(INTENT_ARC_DASH);
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.quadraticCurveTo(midX, midY - 12, x2, y2);
     ctx.stroke();
     ctx.restore();
     arrowHead(ctx, x2, y2, Math.atan2(y2 - (midY - 12), x2 - midX));
-    if (intent.dmg > 0) {
-      chip(ctx, midX - 17, midY - 24, 34, 17, 'rgba(90,16,12,0.94)');
-      text(ctx, `-${intent.dmg}`, midX, midY - 11, 11.5, '#ffffff', 'center', 900);
-    }
+    // damage stays in the intent panel; no chip rides the board
     drawn++;
   }
   return drawn;

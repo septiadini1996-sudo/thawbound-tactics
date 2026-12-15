@@ -7,8 +7,9 @@ export function drawTileProp(ctx, tile, time) {
   if (!tile.prop) return;
   const c = tileCenter(tile.x, tile.y), x = c.x, y = c.y + 12;
   ell(ctx, x + 7, y + 3, 30, 9, 'rgba(14,52,84,0.4)');
-  if (tile.prop === 'crate') { drawCrate(ctx, x, y, 1.3); drawBarrel(ctx, x + 30, y + 2, 0.95); }
-  else if (tile.prop === 'barrel') { drawBarrel(ctx, x - 8, y, 1.3); drawBarrel(ctx, x + 20, y + 3, 1.05); }
+  // One prop per tile: paired crates and barrels crowded the figures.
+  if (tile.prop === 'crate') { drawCrate(ctx, x, y, 1.18); }
+  else if (tile.prop === 'barrel') { drawBarrel(ctx, x, y, 1.18); }
   else if (tile.prop === 'pine-stump') {
     ctx.fillStyle = '#6b4a2f'; ctx.fillRect(x - 16, y - 30, 32, 30);
     ell(ctx, x, y - 30, 16, 6.6, '#d8ba8a'); ell(ctx, x, y - 30, 9, 3.6, '#c9a876');

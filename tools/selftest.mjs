@@ -32,6 +32,9 @@ import {
 } from '../game/src/draw/thick-fractured-ice-slab-reference.js';
 import { LIVE_SYSTEMS } from '../game/src/draw/chase-first-place-live-systems.js';
 import {
+  CALM_COVER_FIXES, INTENT_ARC_ALPHA, ABILITY_CARD_LINES, PROPS_PER_TILE,
+} from '../game/src/draw/calm-cover-quiet-panels-clean-figures.js';
+import {
   CHAMPION_GAP_FIXES, drawChampionFinish,
 } from '../game/src/draw/champion-gap-clean-figures-readable-payoff.js';
 import {
@@ -248,4 +251,7 @@ ok(CHASE_DEPTH_FIXES.length === 3, 'chase depth audit names three depth fixes');
 ok(drawChaseDepthFinish(iceCtx, 'battle') === 3, 'foreground ice chunks deepen the sea');
 ok(drawChaseDepthFinish(iceCtx, 'ledger') === 6, 'six ledger floes gain hulls');
 ok(drawChaseDepthFinish(iceCtx, 'codex') === 1, 'selected codex figure spotlighted');
+ok(CALM_COVER_FIXES.length === 5, 'calm cover audit names five density fixes');
+ok(INTENT_ARC_ALPHA < 0.5, 'intent arcs whisper instead of crossing figures loudly');
+ok(ABILITY_CARD_LINES === 3 && PROPS_PER_TILE === 1, 'cards three lines, one prop per tile');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
