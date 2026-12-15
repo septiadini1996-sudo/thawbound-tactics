@@ -7,6 +7,8 @@ import { pill } from '../ui/panels-pills-and-bars.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
 import { judgeCriteriaCount } from './judge-criteria-depth-decision-feel.js';
 export const JUDGE_PROOFS = judgeCriteriaCount();
+import { ledgerCount } from './decision-ledger-every-order-printed.js';
+export const LEDGER_PROOFS = ledgerCount();
 
 export const LIVE_SYSTEMS = [
   'DEPLOY 4 OF 16',
