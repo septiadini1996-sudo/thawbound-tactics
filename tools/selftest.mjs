@@ -108,6 +108,9 @@ import {
 import {
   WARM_BOARD_FIXES, BOARD_CORNERS, drawWarmBoardFinish,
 } from '../game/src/draw/warm-board-calm-panel-whole-labels.js';
+import {
+  GAP_CLEAN_FIXES, drawGapCleanFinish,
+} from '../game/src/draw/codex-gap-clean-crew-chip-finish.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -381,4 +384,11 @@ ok(drawWarmBoardFinish(iceCtx, 'ledger') === 6,
   'six whole lake names reprinted');
 ok(drawWarmBoardFinish(iceCtx, 'codex') === 0,
   'warm board leaves the codex alone');
+ok(GAP_CLEAN_FIXES.length === 4, 'gap clean audit names four fixes');
+ok(drawGapCleanFinish(iceCtx, 'codex') === 18,
+  'both codex chip rows cleaned of stray fragments');
+ok(drawGapCleanFinish(iceCtx, 'ledger') === 5,
+  'ledger crew chip gaps cleaned');
+ok(drawGapCleanFinish(iceCtx, 'battle') === 0,
+  'gap clean leaves the battle alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
