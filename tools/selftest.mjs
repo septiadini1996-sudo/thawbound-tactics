@@ -46,6 +46,9 @@ import {
 import {
   CRACK_WEB_FIXES, crackSpokes, drawCrackWebFinish,
 } from '../game/src/draw/crack-web-impact-and-nameplate.js';
+import {
+  CODEX_SCALE_FIXES, drawCodexScaleFinish,
+} from '../game/src/draw/codex-big-figures-five-combos.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -197,4 +200,7 @@ ok(crackSpokes(20) > crackSpokes(90), 'weaker ice carries a denser crack web');
 stageCover();
 ok(drawCrackWebFinish(iceCtx, 'battle') > 5, 'crack web and nameplate draw on the cover');
 ok(drawCrackWebFinish(iceCtx, 'ledger') === 0, 'crack web stays on the battle frame');
+ok(CODEX_SCALE_FIXES.length === 4, 'codex scale audit names four size fixes');
+ok(drawCodexScaleFinish(iceCtx, 'codex') === 21, 'sixteen big figures plus five combo chains');
+ok(drawCodexScaleFinish(iceCtx, 'battle') === 0, 'codex scale stays on the codex frame');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
