@@ -18,7 +18,7 @@ export function drawIntentsAndLog(ctx) {
   });
   ctx.strokeStyle = 'rgba(127,196,216,0.4)'; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(X + 16, y + 140); ctx.lineTo(X + PANEL_W - 16, y + 140); ctx.stroke();
-  text(ctx, 'BATTLE LOG', X + 16, y + 156, 12.5, '#ffd166', 'left', 900);
+  text(ctx, 'BATTLE LOG', X + 16, y + 152, 12.5, '#ffd166', 'left', 900);
   G.log.slice(0, 2).forEach((line, i) =>
-    text(ctx, line.length > 36 ? `${line.slice(0, 35)}…` : line, X + 16, y + 176 + i * 17, 12, '#ffffff', 'left', 600));
+    text(ctx, line.length > 36 ? `${line.slice(0, 35)}…` : line, X + 16, y + 170 + i * 16, 12, '#ffffff', 'left', 600));
 }

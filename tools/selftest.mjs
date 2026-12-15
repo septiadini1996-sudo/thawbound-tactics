@@ -56,6 +56,10 @@ ok(fc.dmg[0] === 7 && fc.dmg[1] === 9, 'cover forecast damage 7-9');
 ok(fc.hit === 85, `cover forecast hit 85% (got ${fc.hit})`);
 ok(fc.iceBefore === 62 && fc.iceAfter === 41, `cover ice 62->41 (got ${fc.iceBefore}->${fc.iceAfter})`);
 ok(fc.falls === true, 'cover chain: brute falls');
+ok(fc.kill === 0 && fc.falls, 'cover payoff reads FALLS, never 0% KILL');
+ok(boardOutline().right.x - boardOutline().left.x >= 730,
+  'board widened about ten percent for the playfield');
+ok(boardOutline().right.x < 766, 'wider board still clears the right panel');
 ok(fc.combo && fc.combo.name.includes('CRACK SHOT'), 'cover combo detected');
 ok(moveRange(spear).length > 0, 'spearwarden has move range');
 ok(allIntents().length === 4, 'four foe intents printed');

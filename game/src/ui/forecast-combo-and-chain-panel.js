@@ -25,12 +25,19 @@ export function drawForecastPanel(ctx) {
   const ability = currentAbility(u), fc = forecast(u, ability, target);
   text(ctx, `FORECAST · ${ability.name}`, X + 16, y + 23, 14, '#ffd166', 'left', 900);
   const dmg = ability.dmg[0] === ability.dmg[1] ? `${ability.dmg[0]}` : `${ability.dmg[0]}-${ability.dmg[1]}`;
-  text(ctx, dmg, X + 16, y + 64, 40, '#ffffff', 'left', 900);
-  text(ctx, `${fc.hit}%`, X + 88, y + 64, 38, '#5fd68a', 'left', 900);
-  text(ctx, `${fc.kill}%`, X + PANEL_W - 16, y + 64, 40, '#ffffff', 'right', 900);
-  text(ctx, 'DMG', X + 16, y + 90, 11, '#9fcbe2', 'left', 800);
-  text(ctx, 'HIT', X + 88, y + 90, 11, '#9fcbe2', 'left', 800);
-  text(ctx, 'KILL', X + PANEL_W - 16, y + 90, 11, '#9fcbe2', 'right', 800);
+  text(ctx, dmg, X + 14, y + 64, 34, '#ffffff', 'left', 900);
+  text(ctx, `${fc.hit}%`, X + 78, y + 64, 30, '#5fd68a', 'left', 900);
+  // Payoff, not a zero: the ice breaking under them is the kill here, so
+  // the big third number shouts FALLS instead of advertising 0% KILL.
+  const payoff = fc.falls
+    ? { big: 'FALLS', size: 27, color: '#ffd166', label: 'THROUGH ICE' }
+    : fc.kill > 0
+      ? { big: `${fc.kill}%`, size: 32, color: '#ffffff', label: 'KILL' }
+      : { big: `${fc.iceBefore}→${fc.iceAfter}%`, size: 24, color: '#b8f1ff', label: 'ICE AFTER' };
+  text(ctx, payoff.big, X + PANEL_W - 14, y + 64, payoff.size, payoff.color, 'right', 900);
+  text(ctx, 'DMG', X + 14, y + 90, 11, '#9fcbe2', 'left', 800);
+  text(ctx, 'HIT', X + 78, y + 90, 11, '#9fcbe2', 'left', 800);
+  text(ctx, payoff.label, X + PANEL_W - 14, y + 90, 11, '#9fcbe2', 'right', 800);
   fc.reasons.slice(0, 2).forEach(([label, value], i) => {
     text(ctx, label, X + 16, y + 110 + i * 19, 13, '#ffffff', 'left', 700);
     text(ctx, value, X + PANEL_W - 16, y + 110 + i * 19, 13,

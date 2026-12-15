@@ -22,9 +22,9 @@ export function floatState(G, time) {
 export function withFloatingBoard(ctx, G, time, paint, rotScale = 1) {
   const f = floatState(G, time);
   ctx.save();
-  ctx.translate(366 + 26 + f.x, 295 + 28 + f.y);
+  ctx.translate(352 + 28 + f.x, 291 + 28 + f.y);
   ctx.rotate(f.rot * rotScale);
-  ctx.translate(-366 - 26, -295 - 28);
+  ctx.translate(-352 - 28, -291 - 28);
   paint(f);
   ctx.restore();
   return f;
@@ -71,20 +71,20 @@ export function drawLivingLake(ctx, w, h, G, time) {
     ripple(ctx, x, y + 7 * s, 30 * s, 5 * s, 0.2);
   }
   // Water laps the floe edge: foam breathes with the same motion as the board.
-  const cx = 366 + 26 + f.x, cy = 295 + 28 + f.y;
+  const cx = 352 + 28 + f.x, cy = 291 + 28 + f.y;
   for (let k = 0; k < 2; k++) {
     const pulse = (time * 0.32 + k / 2) % 1;
     ctx.strokeStyle = `rgba(225,248,252,${0.34 * (1 - pulse)})`;
     ctx.lineWidth = 2.2 - pulse;
     ctx.beginPath();
-    ctx.moveTo(cx - 312 - 26 - pulse * 26, cy - 13 + pulse * 10);
-    ctx.lineTo(cx + 26, cy + 143 + 26 + pulse * 18);
-    ctx.lineTo(cx + 312 + 26 + pulse * 24, cy + 13 + pulse * 10);
+    ctx.moveTo(cx - 344 - 26 - pulse * 26, cy - 13 + pulse * 10);
+    ctx.lineTo(cx + 28, cy + 143 + 26 + pulse * 18);
+    ctx.lineTo(cx + 344 + 26 + pulse * 24, cy + 13 + pulse * 10);
     ctx.stroke();
   }
   for (let i = 0; i < 8; i++) {
     const a = i / 8, side = i % 2 ? 1 : -1;
-    const x = cx + side * (44 + a * 282) + Math.sin(time * 1.3 + i * 2.4) * 5;
+    const x = cx + side * (44 + a * 312) + Math.sin(time * 1.3 + i * 2.4) * 5;
     const y = cy + 134 + 26 - a * 140 + Math.cos(time * 1.1 + i) * 3;
     ripple(ctx, x, y, 13 + (i % 4) * 5, 3.2, 0.2 + 0.12 * Math.sin(time * 1.8 + i * 1.9));
   }

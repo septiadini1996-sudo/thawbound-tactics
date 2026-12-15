@@ -37,22 +37,23 @@ function orderPortrait(ctx, u, x, y, r) {
   ctx.restore();
 }
 export function drawTopStrip(ctx) {
-  panel(ctx, 10, 10, 322, 62);
-  text(ctx, `${G.lake.name} · BATTLE ${G.battle.n}/36`, 24, 30, 15.5, '#ffd166', 'left', 900);
-  text(ctx, G.battle.objective, 24, 54, 14.5, '#ffffff', 'left', 700);
-  panel(ctx, 340, 10, 416, 62);
-  text(ctx, `ROUND ${G.turn}/${G.roundLimit || 10}`, 354, 30, 17, '#ffffff', 'left', 900);
+  // Slimmer strip: the board grew, so the top chrome gives space back.
+  panel(ctx, 10, 8, 322, 52);
+  text(ctx, `${G.lake.name} · BATTLE ${G.battle.n}/36`, 24, 24, 15, '#ffd166', 'left', 900);
+  text(ctx, G.battle.objective, 24, 45, 13.5, '#ffffff', 'left', 700);
+  panel(ctx, 340, 8, 416, 52);
+  text(ctx, `ROUND ${G.turn}/${G.roundLimit || 10}`, 354, 24, 16, '#ffffff', 'left', 900);
   const avg = averageIce(G.tiles);
-  text(ctx, `ICE ${avg}%`, 354, 54, 13, '#b8f1ff', 'left', 800);
-  bar(ctx, 416, 50, 62, 8, avg / 100, avg > 55 ? '#5ea6c6' : '#ff7a5c');
+  text(ctx, `ICE ${avg}%`, 354, 45, 12.5, '#b8f1ff', 'left', 800);
+  bar(ctx, 414, 41, 62, 8, avg / 100, avg > 55 ? '#5ea6c6' : '#ff7a5c');
   turnOrder().slice(0, 8).forEach((u, i) => {
-    const x = 508 + i * 32.5, y = 34, sel = u.id === G.selectedId;
-    const r = sel ? 17.5 : 15.5;
+    const x = 508 + i * 32.5, y = 29, sel = u.id === G.selectedId;
+    const r = sel ? 15.5 : 13.5;
     orderPortrait(ctx, u, x, y, r);
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.strokeStyle = sel ? '#ffd166' : u.side === 'crew' ? '#5fd68a' : '#ff9d8a';
     ctx.lineWidth = sel ? 3.5 : 2; ctx.stroke();
-    bar(ctx, x - 13, 55, 26, 5, u.hp / u.maxHp,
+    bar(ctx, x - 12, 47, 24, 5, u.hp / u.maxHp,
       u.side === 'crew' ? '#5fd68a' : '#ff7a5c', 'rgba(0,0,0,0.5)');
   });
 }
