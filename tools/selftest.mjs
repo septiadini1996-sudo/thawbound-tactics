@@ -73,6 +73,10 @@ import {
 import {
   WARM_CLEAN_FIXES, WARM_RIM_ALPHA, drawWarmCleanFinish,
 } from '../game/src/draw/warm-clean-figures-sunset-contrast.js';
+import {
+  QUIET_PANEL_FIXES, INTENT_ROW_AIR, LOG_TEXT_SIZE,
+  drawQuietPanelFinish,
+} from '../game/src/draw/quiet-panel-airy-figures.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -264,4 +268,11 @@ ok(drawWarmCleanFinish(iceCtx, 'battle') >= 12, 'warm key light rims every livin
 ok(drawWarmCleanFinish(iceCtx, 'codex') === 48, 'sixteen codex figures share rim pool and plinth');
 ok(drawWarmCleanFinish(iceCtx, 'ledger') === 7, 'ledger warm grade plus six glass floes');
 ok(drawWarmCleanFinish(iceCtx, 'menu') === 0, 'warm finish leaves other scenes alone');
+ok(QUIET_PANEL_FIXES.length === 5, 'quiet panel audit names five density fixes');
+ok(INTENT_ROW_AIR >= 30 && LOG_TEXT_SIZE >= 13, 'intent rows airy, log readable');
+stageCover();
+ok(drawQuietPanelFinish(iceCtx, 'battle') >= 8, 'foot ellipses and airy intents draw on cover');
+ok(drawQuietPanelFinish(iceCtx, 'codex') === 7, 'six whole tabs plus live systems strip');
+ok(drawQuietPanelFinish(iceCtx, 'ledger') === 6, 'six crew name chips separate the roster');
+ok(drawQuietPanelFinish(iceCtx, 'menu') === 0, 'quiet finish leaves other scenes alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
