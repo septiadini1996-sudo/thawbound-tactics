@@ -12,7 +12,7 @@ export function drawTileTop(ctx, tile) {
   g.addColorStop(1, weak ? '#79b9dd' : '#93c9e8');
   poly(ctx, [[t.x, t.y], [r.x, r.y], [b.x, b.y], [l.x, l.y]], g);
   ell(ctx, c.x + 6, c.y + 13, 42, 13, 'rgba(165,205,232,0.20)');
-  ell(ctx, c.x - 18, c.y - 8, 34, 11, 'rgba(255,255,255,0.95)');
+  ell(ctx, c.x - 18, c.y - 8, 30, 9, 'rgba(255,255,255,0.42)');
   for (let i = 0; i < 3; i++) {
     const x = l.x + 18 + ((seed + i * 31) % 62);
     const y = b.y - 6 - ((seed + i * 7) % 8);
