@@ -11,6 +11,7 @@ import { screenToTile } from './engine/isometric-grid-math-for-the-lake.js';
 import { saveProgress, loadProgress } from './engine/progress-saved-between-sessions.js';
 import { drawMenu } from './scenes/main-menu-never-skipped.js';
 import { drawBattle } from './scenes/battle-scene-the-whole-fight.js';
+import { finishFourPercent } from './draw/final-four-percent-figure-and-snow.js';
 import { drawCodex } from './scenes/codex-twelve-classes-sixty-abilities.js';
 import { drawAtlas } from './scenes/atlas-six-lakes-thirty-battles.js';
 import { drawLedger } from './scenes/ledger-the-campaign-remembered.js';
@@ -69,6 +70,7 @@ function frame(now) {
   clearButtons();
   ctx.clearRect(0, 0, W, H);
   (scenes[G.scene] || drawBattle)(ctx, W, H);
+  finishFourPercent(ctx, W, H);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
