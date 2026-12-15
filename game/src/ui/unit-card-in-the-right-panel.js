@@ -4,8 +4,8 @@ import { text } from './text-styles-for-every-panel.js';
 import { weightDots } from '../engine/small-numbers-clamped-and-formatted.js';
 import { classById } from '../data/catalog-classes-and-abilities.js';
 import { drawUnitAt } from '../draw/draw-one-unit-in-full.js';
-export const PANEL_X = 766;
-export const PANEL_W = 248;
+export const PANEL_X = 794;
+export const PANEL_W = 220;
 export function drawUnitCard(ctx) {
   const u = selectedUnit();
   panel(ctx, PANEL_X, 10, PANEL_W, 94);
@@ -22,12 +22,12 @@ export function drawUnitCard(ctx) {
   ctx.restore();
   roundRect(ctx, PANEL_X + 9, 19, 66, 76, 10);
   ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.2; ctx.stroke();
-  text(ctx, u.name, PANEL_X + 86, 30, u.name.length > 11 ? 17 : 20, '#ffffff', 'left', 900);
+  text(ctx, u.name, PANEL_X + 80, 30, u.name.length > 11 ? 15 : 17, '#ffffff', 'left', 900);
   const level = 1 + Math.floor(G.battleNumber / 6);
-  text(ctx, `${cls ? cls.role.toUpperCase() : 'CREW'} · LEVEL ${level}`, PANEL_X + 86, 52, 11.5, '#9fcbe2', 'left', 800);
-  text(ctx, `HP ${u.hp}/${u.maxHp}`, PANEL_X + 86, 74, 15, '#ffd166', 'left', 900);
-  text(ctx, `MOVE ${u.move}`, PANEL_X + 158, 74, 14, '#ffffff', 'left', 900);
-  text(ctx, `RNG ${u.range[0]}-${u.range[1]}`, PANEL_X + 86, 92, 13, '#ffffff', 'left', 900);
-  text(ctx, `WT ${weightDots(u.weight)}`, PANEL_X + 158, 92, 13, '#ffd166', 'left', 900);
-  bar(ctx, PANEL_X + 86, 60, 148, 6, u.hp / u.maxHp, '#5fd68a');
+  text(ctx, `${cls ? cls.role.toUpperCase() : 'CREW'} · LEVEL ${level}`, PANEL_X + 80, 52, 11.5, '#9fcbe2', 'left', 800);
+  text(ctx, `HP ${u.hp}/${u.maxHp}`, PANEL_X + 80, 74, 15, '#ffd166', 'left', 900);
+  text(ctx, `MOVE ${u.move}`, PANEL_X + 146, 74, 14, '#ffffff', 'left', 900);
+  text(ctx, `RNG ${u.range[0]}-${u.range[1]}`, PANEL_X + 80, 92, 13, '#ffffff', 'left', 900);
+  text(ctx, `WT ${weightDots(u.weight)}`, PANEL_X + 146, 92, 13, '#ffd166', 'left', 900);
+  bar(ctx, PANEL_X + 80, 60, 128, 6, u.hp / u.maxHp, '#5fd68a');
 }

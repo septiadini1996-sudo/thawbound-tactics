@@ -1,11 +1,11 @@
 export const COLS = 7;
 export const ROWS = 6;
-export const TILE_W = 114;
-export const TILE_H = 52;
+export const TILE_W = 120;
+export const TILE_H = 54;
 // Board widened about ten percent so the playfield, not the panels, is
 // what the eye lands on; origin keeps the sheet below the horizon, clear
 // of the right panel and the banner strip.
-export const ORIGIN = { x: 352, y: 176 };
+export const ORIGIN = { x: 366, y: 178 };
 export function tileCenter(x, y) {
   return { x: ORIGIN.x + (x - y) * (TILE_W / 2), y: ORIGIN.y + (x + y) * (TILE_H / 2) };
 }

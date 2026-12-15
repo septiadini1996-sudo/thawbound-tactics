@@ -30,6 +30,7 @@ import {
 import {
   ICE_SLAB_THICKNESS, drawThickIceSlab,
 } from '../game/src/draw/thick-fractured-ice-slab-reference.js';
+import { LIVE_SYSTEMS } from '../game/src/draw/chase-first-place-live-systems.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -57,9 +58,9 @@ ok(fc.hit === 85, `cover forecast hit 85% (got ${fc.hit})`);
 ok(fc.iceBefore === 62 && fc.iceAfter === 41, `cover ice 62->41 (got ${fc.iceBefore}->${fc.iceAfter})`);
 ok(fc.falls === true, 'cover chain: brute falls');
 ok(fc.kill === 0 && fc.falls, 'cover payoff reads FALLS, never 0% KILL');
-ok(boardOutline().right.x - boardOutline().left.x >= 730,
+ok(boardOutline().right.x - boardOutline().left.x >= 775,
   'board widened about ten percent for the playfield');
-ok(boardOutline().right.x < 766, 'wider board still clears the right panel');
+ok(boardOutline().right.x < 794, 'chase-first board still clears the slim right panel');
 ok(fc.combo && fc.combo.name.includes('CRACK SHOT'), 'cover combo detected');
 ok(moveRange(spear).length > 0, 'spearwarden has move range');
 ok(allIntents().length === 4, 'four foe intents printed');
@@ -156,4 +157,5 @@ while (G.phase !== 'over' && guard++ < 40) {
   if (G.phase !== 'over') endTurn();
 }
 ok(G.phase === 'over', `simulated battle decided in ${guard} rounds (${G.message})`);
+ok(LIVE_SYSTEMS.length === 4, 'codex live-systems strip names four real systems');
 console.log(`SELFTEST PASS ${checks}/${checks}`);

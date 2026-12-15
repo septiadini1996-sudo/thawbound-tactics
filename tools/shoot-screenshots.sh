@@ -14,7 +14,7 @@ shoot() {
     --window-size=1024,640 --virtual-time-budget=3500 \
     --screenshot="/tmp/thawbound-shots/$name.png" \
     "http://localhost:8079/index.html?shot=$scene" >/dev/null 2>&1
-  ffmpeg -y -loglevel error -i "/tmp/thawbound-shots/$name.png" -q:v 4 "screenshots/$name.jpg"
+  ffmpeg -y -loglevel error -i "/tmp/thawbound-shots/$name.png" -q:v 6 "screenshots/$name.jpg"
   echo "screenshots/$name.jpg $(stat -c%s "screenshots/$name.jpg") bytes"
 }
 shoot 1-cover cover

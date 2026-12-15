@@ -5,7 +5,7 @@ import { fallThreshold } from '../engine/small-numbers-clamped-and-formatted.js'
 export function drawEndTurnAndNav(ctx) {
   const nav = [['UNDO Z', 'undo'], ['DANGER G', 'danger'], ['TIP T', 'tip'], ['PAUSE', 'pause']];
   nav.forEach(([label, action], i) => {
-    button(ctx, PANEL_X + i * 63, 538, 59, 26, label, action, { size: 10.5, fill: '#12344a', top: '#1b4a66' });
+    button(ctx, PANEL_X + i * 56, 538, 52, 26, label, action, { size: 9.5, fill: '#12344a', top: '#1b4a66' });
   });
   const ready = crewAlive().filter((u) => !u.acted).length;
   const target = targetUnit();

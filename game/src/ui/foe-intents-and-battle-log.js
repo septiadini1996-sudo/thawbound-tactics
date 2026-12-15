@@ -13,12 +13,12 @@ export function drawIntentsAndLog(ctx) {
     ctx.fillStyle = intent.foe.color; ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.3; ctx.stroke();
     text(ctx, intent.foe.name, X + 36, yy, 13, '#ffffff', 'left', 900);
-    text(ctx, intent.text, X + 104, yy, intent.text.length > 15 ? 10.5 : 12, '#cfe8f2', 'left', 700);
+    text(ctx, intent.text.replace('NETCASTER', 'NETCAST').replace('FROSTBOW', 'FROST'), X + 90, yy, 10, '#cfe8f2', 'left', 700);
     if (intent.dmg) text(ctx, `-${intent.dmg}`, X + PANEL_W - 14, yy, 14, '#ffb3a7', 'right', 900);
   });
   ctx.strokeStyle = 'rgba(127,196,216,0.4)'; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(X + 16, y + 140); ctx.lineTo(X + PANEL_W - 16, y + 140); ctx.stroke();
   text(ctx, 'BATTLE LOG', X + 16, y + 152, 12.5, '#ffd166', 'left', 900);
   G.log.slice(0, 2).forEach((line, i) =>
-    text(ctx, line.length > 36 ? `${line.slice(0, 35)}…` : line, X + 16, y + 170 + i * 16, 12, '#ffffff', 'left', 600));
+    text(ctx, line.length > 30 ? `${line.slice(0, 29)}…` : line, X + 16, y + 170 + i * 16, 12, '#ffffff', 'left', 600));
 }

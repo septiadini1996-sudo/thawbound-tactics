@@ -9,14 +9,14 @@ export function drawIceMeter(ctx) {
   if (!u || !target) return;
   const ability = currentAbility(u), fc = forecast(u, ability, target);
   const c = tileCenter(target.x, target.y);
-  const px = Math.min(596, Math.max(16, c.x + 44)), py = Math.max(84, c.y - 34);
+  const px = Math.min(560, Math.max(16, c.x + 44)), py = Math.max(84, c.y - 34);
   ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 2.6; ctx.setLineDash([5, 4]);
   ctx.beginPath(); ctx.moveTo(px, py + 22); ctx.lineTo(c.x + 18, c.y + 4); ctx.stroke();
   ctx.setLineDash([]);
   ctx.beginPath(); ctx.ellipse(c.x, c.y + 8, 42, 21, 0, 0, Math.PI * 2);
   ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 3; ctx.stroke();
-  pill(ctx, px, py, 158, 46, 'rgba(96,26,18,0.96)', '#ffb3a7');
-  text(ctx, `${ability.dmg[0]}-${ability.dmg[1]} · ${fc.hit}%`, px + 79, py + 16, 19, '#ffffff', 'center', 900);
+  pill(ctx, px, py, 190, 56, 'rgba(96,26,18,0.96)', '#ffb3a7');
+  text(ctx, `${ability.dmg[0]}-${ability.dmg[1]} · ${fc.hit}%`, px + 95, py + 19, 23, '#ffffff', 'center', 900);
   text(ctx, fc.falls ? `then ${target.short} FALLS` : `ice ${fc.iceBefore}% → ${fc.iceAfter}%`,
-    px + 79, py + 35, 12.5, '#ffd166', 'center', 900);
+    px + 95, py + 42, 15.5, '#ffd166', 'center', 900);
 }
