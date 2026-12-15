@@ -49,6 +49,9 @@ import {
 import {
   CODEX_SCALE_FIXES, drawCodexScaleFinish,
 } from '../game/src/draw/codex-big-figures-five-combos.js';
+import {
+  LEDGER_LAKE_FIXES, drawLedgerLakeFinish,
+} from '../game/src/draw/ledger-lake-cards-visual-campaign.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -203,4 +206,7 @@ ok(drawCrackWebFinish(iceCtx, 'ledger') === 0, 'crack web stays on the battle fr
 ok(CODEX_SCALE_FIXES.length === 4, 'codex scale audit names four size fixes');
 ok(drawCodexScaleFinish(iceCtx, 'codex') === 21, 'sixteen big figures plus five combo chains');
 ok(drawCodexScaleFinish(iceCtx, 'battle') === 0, 'codex scale stays on the codex frame');
+ok(LEDGER_LAKE_FIXES.length === 4, 'ledger lake audit names four visual fixes');
+ok(drawLedgerLakeFinish(iceCtx, 'ledger') === 6, 'six lake cards draw the visual campaign');
+ok(drawLedgerLakeFinish(iceCtx, 'codex') === 0, 'lake cards stay on the ledger frame');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
