@@ -1,5 +1,4 @@
-// One readable signature per class.
-// Drawn over the body so every class names itself without a label.
+// One readable signature per class, no label needed.
 import { poly, circ, ell, seg, SIL, shadeColor } from './unit-body-coat-belt-and-boots.js';
 
 export function drawCharacterRichness(ctx, x, y, s, u, sil, time = 0) {
@@ -103,6 +102,8 @@ export function drawCharacterRichness(ctx, x, y, s, u, sil, time = 0) {
       seg(ctx, x + d * r * 0.16, hy - r * 0.42, x + d * r * 0.58, hy - r * (id === 'brute' ? 0.3 : 0.46), 2.6 * s, '#3a2a18');
     }
     seg(ctx, x, hy + r * 0.08, x - 1.6 * s, hy + r * 0.34, 2 * s, 'rgba(150,90,55,0.8)');
+    ell(ctx, x - r * 0.62, hy + r * 0.34, 3.4 * s, 2.2 * s, 'rgba(240,120,110,0.5)');
+    ell(ctx, x + r * 0.62, hy + r * 0.34, 3.4 * s, 2.2 * s, 'rgba(240,120,110,0.5)');
     const puff = 0.5 + 0.5 * Math.sin(time * 1.7 + (u.bobSeed || 0) * 3);
     ell(ctx, x + r * 1.15, hy + r * 0.55, (4 + puff * 4) * s, (2.6 + puff * 2) * s, 'rgba(240,248,255,0.55)');
   }
