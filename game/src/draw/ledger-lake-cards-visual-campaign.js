@@ -37,8 +37,16 @@ function floe(ctx, cx, cy, seed) {
   ctx.lineTo(cx + 30, cy + 24);
   ctx.lineTo(cx - 42, cy + 22);
   ctx.closePath();
-  ctx.fillStyle = '#dff2fa';
+  const fg = ctx.createLinearGradient(cx - 86, cy - 30, cx + 88, cy + 24);
+  fg.addColorStop(0, '#eaf6fd'); fg.addColorStop(0.55, '#b9def3');
+  fg.addColorStop(1, '#7fb8dc');
+  ctx.fillStyle = fg;
   ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(cx - 86, cy); ctx.lineTo(cx - 42, cy + 22); ctx.lineTo(cx + 30, cy + 24);
+  ctx.lineTo(cx + 88, cy - 2); ctx.lineTo(cx + 84, cy + 8); ctx.lineTo(cx + 26, cy + 34);
+  ctx.lineTo(cx - 46, cy + 32); ctx.lineTo(cx - 88, cy + 8); ctx.closePath();
+  ctx.fillStyle = 'rgba(38,96,142,0.9)'; ctx.fill();
   ctx.strokeStyle = 'rgba(90,170,215,0.95)';
   ctx.lineWidth = 2.4;
   ctx.stroke();
