@@ -191,6 +191,11 @@ function frame(now) {
   if (G.scene === 'battle') {
     drawClearCoverFinish(ctx, G.scene);
     drawCleanScene(ctx, G.scene);
+  } else if (G.scene === 'codex') {
+    // Eighteen classes in two clean rows of nine; the
+    // old sixteen-figure finish stack would scribble
+    // over the new catalogue, so it stays off codex.
+    drawCodexScaleFinish(ctx, G.scene);
   } else {
   drawBoardWallFinish(ctx, G.scene);
   drawBoardFacetFinish(ctx, G.scene);

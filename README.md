@@ -1,4 +1,4 @@
-# THAWBOUND - every attack cracks the ice under both of you: 36 battles, 16 classes, 80 abilities, 96 combos
+# THAWBOUND - every attack cracks the ice under both of you: 42 battles, 18 classes, 90 abilities, 120 combos
 
 ![make.fun competition](https://make.fun/badge/best-turn-based-tactics-game-20261214-1600.svg)
 [![rank](https://make.fun/badge/best-turn-based-tactics-game-20261214-1600/septiadini1996-sudo/thawbound-tactics/rank.svg)](https://make.fun/c/best-turn-based-tactics-game-20261214-1600)
@@ -8,9 +8,9 @@ Entered in the [make.fun best turn-based tactics game competition](https://make.
 
 Every attack cracks the ice under both of you — break them through, do not fall with them.
 
-A turn-based tactics campaign on a thawing lake at sunset: 36 battles across
-6 lakes, 16 classes with 80 abilities, 96 combos, 30 foes, 12 bosses, and
-48 terrain rules. Ice integrity is printed in every forecast: damage, hit
+A turn-based tactics campaign on a thawing lake at sunset: 42 battles across
+7 lakes, 18 classes with 90 abilities, 120 combos, 36 foes, 14 bosses, and
+60 terrain rules. Ice integrity is printed in every forecast: damage, hit
 chance with reasons, combo, and the chain from hit to ice to fall — before
 you commit. Heavy units break thin ice; light units slide across it; fire
 melts it, cold refreezes it, and the lake thaws a little more every turn.

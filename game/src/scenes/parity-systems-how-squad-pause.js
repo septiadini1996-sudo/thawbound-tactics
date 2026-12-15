@@ -230,7 +230,7 @@ function scrollRows(ctx, rows, render) {
 }
 export function drawCodexList(ctx) {
   if (G.codexTab === 'foes') {
-    text(ctx, '30 FOES · 12 BOSSES · HOW THEY HUNT', 60, 346, 20, '#ffd166', 'left', 900);
+    text(ctx, '36 FOES · 14 BOSSES · HOW THEY HUNT', 60, 346, 20, '#ffd166', 'left', 900);
     scrollRows(ctx, [...FOES, ...BOSSES], (foe, y) => {
       text(ctx, foe.name, 60, y, 13.5, foe.boss ? '#ffb3a7' : '#ffffff', 'left', 900);
       text(ctx, `HP ${foe.hp} WT ${weightDots(foe.weight)}`, 300, y, 12, '#b8f1ff', 'left', 800);
@@ -239,7 +239,7 @@ export function drawCodexList(ctx) {
     return true;
   }
   if (G.codexTab === 'terrain') {
-    text(ctx, '48 TERRAIN RULES', 60, 346, 20, '#ffd166', 'left', 900);
+    text(ctx, '60 TERRAIN RULES', 60, 346, 20, '#ffd166', 'left', 900);
     scrollRows(ctx, TERRAIN, (rule, y) => {
       text(ctx, rule.name, 60, y, 13.5, '#ffffff', 'left', 900);
       text(ctx, rule.desc || rule.effect || rule.rule || '', 330, y, 12, '#eaf7fc', 'left', 700);
@@ -247,7 +247,7 @@ export function drawCodexList(ctx) {
     return true;
   }
   if (G.codexTab === 'combos') {
-    text(ctx, 'ALL 96 COMBOS THAT CHAIN', 60, 346, 20, '#ffd166', 'left', 900);
+    text(ctx, 'ALL 120 COMBOS THAT CHAIN', 60, 346, 20, '#ffd166', 'left', 900);
     scrollRows(ctx, COMBOS, (combo, y) => {
       text(ctx, combo.name, 60, y, 13.5, '#ffffff', 'left', 900);
       text(ctx, combo.effect, 470, y, 12.5, '#b8f1ff', 'left', 800);

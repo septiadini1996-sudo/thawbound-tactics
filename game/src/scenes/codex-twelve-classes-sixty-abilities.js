@@ -15,8 +15,8 @@ const asUnit = (cls) => ({ ...cls, defId: cls.id, side: 'crew', kind: 'hero', hp
 const iceText = (a) => (a.ice > 0 ? `ice -${a.ice}%` : a.ice < 0 ? `ice +${-a.ice}%` : 'no crack');
 export function drawCodex(ctx, w, h) {
   drawWorld(ctx, w, h, { props: false });
-  textShadow(ctx, 'CODEX · 16 CLASSES · 80 ABILITIES', 512, 40, 34, '#ffd166', 'center', 900);
-  const catalogueLine = '30 FOES · 12 BOSSES · 96 COMBOS · 48 TERRAIN · 36 BATTLES';
+  textShadow(ctx, 'CODEX · 18 CLASSES · 90 ABILITIES', 512, 40, 34, '#ffd166', 'center', 900);
+  const catalogueLine = '36 FOES · 14 BOSSES · 120 COMBOS · 60 TERRAIN · 42 BATTLES';
   textShadow(ctx, catalogueLine, 512, 74, 21, '#ffffff', 'center', 900);
   [['1 CLASSES', 'tabClasses'], ['2 FOES', 'tabFoes'], ['3 TERRAIN', 'tabTerrain'],
     ['4 COMBOS', 'tabCombos'], ['5 STATUSES', 'tabStatuses'], ['← BACK', 'back']]
@@ -24,7 +24,7 @@ export function drawCodex(ctx, w, h) {
       { size: 10.5, fill: '#12344a', top: '#1b4a66' }));
   panel(ctx, 18, 132, 988, 178, 'rgba(7,27,44,0.58)', 'rgba(255,209,102,0.34)');
   CLASSES.forEach((cls, i) => {
-    const x = 60 + i * 60, sel = i === G.codexClass;
+    const x = 48 + i * 53, sel = i === G.codexClass;
     ctx.beginPath(); ctx.ellipse(x, 266, 29, 10, 0, 0, Math.PI * 2);
     ctx.fillStyle = sel ? 'rgba(255,209,102,0.95)' : 'rgba(207,232,242,0.55)'; ctx.fill();
     ctx.beginPath(); ctx.ellipse(x, 262, 26, 8, 0, 0, Math.PI * 2);
@@ -60,6 +60,6 @@ export function drawCodex(ctx, w, h) {
     text(ctx, iceText(a), 950, y - 4, 12, '#b8f1ff', 'right', 800);
     text(ctx, a.desc, 550, y + 13, 11.5, '#cfe8f2', 'left', 600);
   });
-  text(ctx, 'COMBOS · FIRST FIVE OF 96', 60, 594, 13.5, '#ffd166', 'left', 900);
+  text(ctx, 'COMBOS · FIRST FIVE OF 120', 60, 594, 13.5, '#ffd166', 'left', 900);
   text(ctx, COMBOS.slice(0, 5).map((c) => c.name).join('   ·   '), 60, 613, 11, '#ffffff', 'left', 700);
 }

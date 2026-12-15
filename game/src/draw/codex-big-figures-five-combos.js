@@ -48,11 +48,11 @@ export function drawBigCodexFigures(ctx) {
   let drawn = 0;
   for (let row = 0; row < 2; row++) {
     const baseY = row === 0 ? 196 : 284;
-    for (let col = 0; col < 8; col++) {
-      const index = row * 8 + col;
+    for (let col = 0; col < 9; col++) {
+      const index = row * 9 + col;
       const cls = CLASSES[index];
       if (!cls) continue;
-      const x = 82 + col * 123;
+      const x = 66 + col * 111;
       const selected = index === G.codexClass;
       ctx.beginPath();
       ctx.ellipse(x, baseY, 46, 11, 0, 0, Math.PI * 2);
@@ -73,8 +73,8 @@ export function drawBigCodexFigures(ctx) {
 
 export function drawFiveBigCombos(ctx) {
   panel(ctx, 18, 322, 988, 252, DEEP_PANEL, 'rgba(255,209,102,0.35)');
-  text(ctx, 'ALL 96 COMBOS THAT CHAIN', 44, 356, 24, GOLD, 'left', 900);
-  text(ctx, 'five of ninety-six, every one printed before you commit',
+  text(ctx, 'ALL 120 COMBOS THAT CHAIN', 44, 356, 24, GOLD, 'left', 900);
+  text(ctx, 'five of one hundred twenty, printed before you commit',
     980, 356, 13, 'rgba(190,225,242,0.9)', 'right', 700);
   let drawn = 0;
   BIG_COMBOS.forEach(([left, right], row) => {

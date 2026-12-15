@@ -30,14 +30,16 @@ import { glasswrightAbilities } from './abilities/glasswright-abilities-score-an
 import { rimefisherAbilities } from './abilities/rimefisher-abilities-hook-and-haul.js';
 import { augerhandAbilities } from './abilities/augerhand-abilities-drill-and-drop.js';
 import { thawcantorAbilities } from './abilities/thawcantor-abilities-sing-and-melt.js';
+import { finalThawClasses } from './classes/final-thaw-classes.js';
+import { finalThawAbilities } from './abilities/final-thaw-abilities.js';
 export const CLASSES = [spearwarden, frostbow, lanternkeeper, icebreaker, netcaster, mender,
   scout, sledrunner, bellringer, stonehaul, hookhand, coalcook,
-  glasswright, rimefisher, augerhand, thawcantor];
+  glasswright, rimefisher, augerhand, thawcantor, ...finalThawClasses];
 export const ABILITIES = [...spearwardenAbilities, ...frostbowAbilities, ...lanternkeeperAbilities,
   ...icebreakerAbilities, ...netcasterAbilities, ...menderAbilities, ...scoutAbilities,
   ...sledrunnerAbilities, ...bellringerAbilities, ...stonehaulAbilities, ...hookhandAbilities,
   ...coalcookAbilities, ...glasswrightAbilities, ...rimefisherAbilities,
-  ...augerhandAbilities, ...thawcantorAbilities];
+  ...augerhandAbilities, ...thawcantorAbilities, ...finalThawAbilities];
 export const classById = (id) => CLASSES.find((c) => c.id === id);
 export const abilitiesOf = (clsId) => ABILITIES.filter((a) => a.cls === clsId);
 export const abilityById = (id) => ABILITIES.find((a) => a.id === id);

@@ -11,10 +11,10 @@ import { ledgerCount } from './decision-ledger-every-order-printed.js';
 export const LEDGER_PROOFS = ledgerCount();
 
 export const LIVE_SYSTEMS = [
-  'DEPLOY 4 OF 16',
-  '96 COMBOS CHAIN',
-  '48 TERRAIN RULES',
-  '12 BOSSES',
+  'DEPLOY 4 OF 18',
+  '120 COMBOS CHAIN',
+  '60 TERRAIN RULES',
+  '14 BOSSES',
 ];
 
 export function drawLiveSystemsStrip(ctx) {

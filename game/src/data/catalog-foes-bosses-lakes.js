@@ -24,10 +24,16 @@ import { secondThawTerrain } from './terrain/terrain-second-thaw-rules.js';
 import { deepThawFoes } from './foes/foes-of-the-deep-thaw.js';
 import { deepThawBosses } from './bosses/bosses-of-the-deep-thaw.js';
 import { deepThawTerrain } from './terrain/terrain-deep-thaw-rules.js';
-export const FOES = [...thawingFoes, ...netyardFoes, ...ropewalkFoes, ...cooperageFoes, ...deepFoes, ...secondThawFoes, ...deepThawFoes];
-export const BOSSES = [emberBrute, netMother, ropeKing, cooperKing, keelbreaker, rustedAdmiral, ...deepThawBosses];
-export const LAKES = [thawingLake, netyards, ropewalk, cooperage, chainBarge, rustedHulk];
-export const TERRAIN = [...iceTerrain, ...waterTerrain, ...propTerrain, ...pathTerrain, ...secondThawTerrain, ...deepThawTerrain];
+import { finalThawTerrain } from './terrain/terrain-final-thaw-rules.js';
+import { finalThawFoes, finalThawBosses } from './foes/final-thaw-foes-and-bosses.js';
+import { saltKeel } from './lakes/lake-seven-the-salt-keel.js';
+export const FOES = [...thawingFoes, ...netyardFoes, ...ropewalkFoes, ...cooperageFoes,
+  ...deepFoes, ...secondThawFoes, ...deepThawFoes, ...finalThawFoes];
+export const BOSSES = [emberBrute, netMother, ropeKing, cooperKing, keelbreaker,
+  rustedAdmiral, ...deepThawBosses, ...finalThawBosses];
+export const LAKES = [thawingLake, netyards, ropewalk, cooperage, chainBarge, rustedHulk, saltKeel];
+export const TERRAIN = [...iceTerrain, ...waterTerrain, ...propTerrain, ...pathTerrain,
+  ...secondThawTerrain, ...deepThawTerrain, ...finalThawTerrain];
 export const foeById = (id) => FOES.find((f) => f.id === id) || BOSSES.find((b) => b.id === id);
 export const lakeById = (id) => LAKES.find((l) => l.id === id);
 export const terrainById = (id) => TERRAIN.find((t) => t.id === id);

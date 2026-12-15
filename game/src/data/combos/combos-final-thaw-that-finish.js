@@ -1,0 +1,28 @@
+// Final-thaw combos: every pair uses a situation tag the forecast
+// engine really emits, so each row can trigger in a live battle.
+export const finalThawCombos = [
+  { a: 'ice-arrow', b: 'thin-ice', name: 'ICE ARROW + THIN ICE', effect: 'THE FLOOR TAKES THE SHOT', bonus: 3 },
+  { a: 'pinning-shot', b: 'cracked-tile', name: 'PINNING SHOT + CRACKED TILE', effect: 'PINNED TO THE SPLIT', bonus: 3 },
+  { a: 'ember-arrow', b: 'heavy-foe', name: 'EMBER ARROW + HEAVY FOE', effect: 'HE MELTS HIS OWN FLOOR', bonus: 3 },
+  { a: 'skyfall-volley', b: 'cracked-tile', name: 'SKYFALL VOLLEY + CRACKED TILE', effect: 'RAIN FINISHES THE CRACK', bonus: 4 },
+  { a: 'hook-yank', b: 'thin-ice', name: 'HOOK YANK + THIN ICE', effect: 'DRAGGED ONTO NOTHING', bonus: 3 },
+  { a: 'grand-swap', b: 'cracked-tile', name: 'GRAND SWAP + CRACKED TILE', effect: 'YOUR FLOOR, HIS FALL', bonus: 4 },
+  { a: 'shockwave', b: 'pressure-ridge', name: 'SHOCKWAVE + PRESSURE RIDGE', effect: 'THE RIDGE ANSWERS', bonus: 3 },
+  { a: 'body-slam', b: 'thin-ice', name: 'BODY SLAM + THIN ICE', effect: 'BOTH FLOORS GIVE', bonus: 3 },
+  { a: 'lake-splitter', b: 'boss', name: 'LAKE SPLITTER + BOSS', effect: 'THE LAKE TAKES THE KING', bonus: 4 },
+  { a: 'melt', b: 'cracked-tile', name: 'MELT + CRACKED TILE', effect: 'WATER THROUGH THE SEAM', bonus: 3 },
+  { a: 'flare-lure', b: 'lure', name: 'FLARE LURE + LURE', effect: 'HE FOLLOWS THE LIGHT DOWN', bonus: 2 },
+  { a: 'last-light', b: 'boss', name: 'LAST LIGHT + BOSS', effect: 'DUSK, THEN THE DROP', bonus: 4 },
+  { a: 'frost-bolt', b: 'thin-ice', name: 'FROST BOLT + THIN ICE', effect: 'COLD MAKES IT BRITTLE', bonus: 2 },
+  { a: 'deep-winter', b: 'cracked-tile', name: 'DEEP WINTER + CRACKED TILE', effect: 'THE CRACK LOCKS, THEN SNAPS', bonus: 3 },
+  { a: 'rope-yank', b: 'crack-line', name: 'ROPE YANK + CRACK LINE', effect: 'PULLED ALONG THE SPLIT', bonus: 3 },
+  { a: 'tangle-net', b: 'thin-ice', name: 'TANGLE NET + THIN ICE', effect: 'HELD WHILE IT BREAKS', bonus: 3 },
+  { a: 'sling-stone', b: 'cracked-tile', name: 'SLING STONE + CRACKED TILE', effect: 'ONE STONE, WHOLE TILE', bonus: 3 },
+  { a: 'long-slide', b: 'sled-track', name: 'LONG SLIDE + SLED TRACK', effect: 'THE TRACK CARRIES HIM OFF', bonus: 3 },
+  { a: 'crack-runner', b: 'crack-line', name: 'CRACK RUNNER + CRACK LINE', effect: 'SHE OUTRUNS THE SPLIT', bonus: 2 },
+  { a: 'sled-ram', b: 'heavy-foe', name: 'SLED RAM + HEAVY FOE', effect: 'WEIGHT MEETS WEIGHT', bonus: 3 },
+  { a: 'full-charge', b: 'cracked-tile', name: 'FULL CHARGE + CRACKED TILE', effect: 'MOMENTUM BREAKS THE FLOOR', bonus: 4 },
+  { a: 'shield-shove', b: 'cracked-tile', name: 'SHIELD SHOVE + CRACKED TILE', effect: 'SHOVED ONTO THE SEAM', bonus: 3 },
+  { a: 'thaw-pierce', b: 'thin-ice', name: 'THAW PIERCE + THIN ICE', effect: 'THROUGH, THEN UNDER', bonus: 3 },
+  { a: 'mountain-fall', b: 'heavy-foe', name: 'MOUNTAIN FALL + HEAVY FOE', effect: 'THE LAKE CANNOT HOLD BOTH', bonus: 4 },
+];

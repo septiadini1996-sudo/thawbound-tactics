@@ -10,7 +10,7 @@ import { text, textShadow } from '../ui/text-styles-for-every-panel.js';
 import { button } from '../ui/buttons-that-register-their-clicks.js';
 export function drawLedger(ctx, w, h) {
   drawWorld(ctx, w, h, { props: false });
-  textShadow(ctx, 'LEDGER · 36 BATTLES · 12 BOSSES', 512, 36, 32, '#ffd166', 'center', 900);
+  textShadow(ctx, 'LEDGER · 42 BATTLES · 14 BOSSES', 512, 36, 32, '#ffd166', 'center', 900);
   button(ctx, 896, 14, 110, 34, '← MENU', 'menu', { size: 13 });
   ledgerTotals().forEach((stat, i) => {
     const x = 18 + i * 166;
@@ -26,7 +26,7 @@ export function drawLedger(ctx, w, h) {
     text(ctx, 'SCORE', x + 388, 192, 11, '#9fcbe2', 'right', 900);
   }
   ledgerRows().forEach((row, i) => {
-    const x = 42 + Math.floor(i / 18) * 498, y = 208 + (i % 18) * 15.6;
+    const x = 42 + Math.floor(i / 21) * 498, y = 206 + (i % 21) * 13.4;
     if (row.boss) { ctx.fillStyle = 'rgba(255,209,102,0.13)'; ctx.fillRect(x - 8, y - 9, 452, 18); }
     text(ctx, `${row.n}. ${row.name}`, x, y, 12.5, row.boss ? '#ffe9b8' : '#ffffff', 'left', row.boss ? 900 : 700);
     text(ctx, row.result === 'WON' ? '✓ WON' : row.result, x + 288, y, 11.5,
@@ -45,9 +45,9 @@ export function drawLedger(ctx, w, h) {
     // aligned under each figure; no second name here.
   });
   LAKES.forEach((lake, i) => {
-    const x = 670 + (i % 2) * 172, y = 508 + Math.floor(i / 2) * 40;
+    const x = 670 + (i % 2) * 172, y = 506 + Math.floor(i / 2) * 32;
     const won = BATTLES.filter((b) => b.lake === lake.id && G.progress.wonBattles.includes(b.n)).length;
-    panel(ctx, x, y, 164, 34, undefined, won === 6 ? '#5fd68a' : '#5ea6c6');
+    panel(ctx, x, y, 164, 28, undefined, won === 6 ? '#5fd68a' : '#5ea6c6');
     text(ctx, lake.name.replace('THE ', ''), x + 12, y + 17, 11, '#ffffff', 'left', 800);
     text(ctx, '●'.repeat(won) + '○'.repeat(6 - won), x + 152, y + 17, 12, '#ffd166', 'right', 900);
   });

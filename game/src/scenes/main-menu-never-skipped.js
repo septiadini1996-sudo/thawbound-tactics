@@ -33,14 +33,14 @@ export function drawMenu(ctx, w, h) {
   text(ctx, 'Every attack cracks the ice under both of you —', 512, 132, 19, '#ffffff', 'center', 800);
   text(ctx, 'break them through, do not fall with them.', 512, 158, 19, '#ffffff', 'center', 800);
   text(ctx, CATALOGUE_LINE, 512, 192, 11, '#b8f1ff', 'center', 800);
-  text(ctx, `Campaign: ${G.progress.wonBattles.length}/36 battles won · score ${G.stats.score}`, 512, 214, 13, '#ffd166', 'center', 800);
+  text(ctx, `Campaign: ${G.progress.wonBattles.length}/42 battles won · score ${G.stats.score}`, 512, 214, 13, '#ffd166', 'center', 800);
   const won = G.progress.wonBattles.length;
   const items = [
-    [won ? '▶  CONTINUE' : '▶  NEW CAMPAIGN', 'battleStart', won ? 'back to the route' : '36 battles · 6 lakes'],
-    ['ROUTE MAP', 'atlas', '6 lakes · 36 battles · 12 bosses'],
+    [won ? '▶  CONTINUE' : '▶  NEW CAMPAIGN', 'battleStart', won ? 'back to the route' : '42 battles · 7 lakes'],
+    ['ROUTE MAP', 'atlas', '7 lakes · 42 battles · 14 bosses'],
     ['CHOOSE CREW', 'squad', 'pick 4 · weight cap 10'],
     ['HOW TO PLAY', 'howto', 'weight · forecast · the lake answers'],
-    ['CODEX', 'codex', '16 classes · 96 combos'],
+    ['CODEX', 'codex', '18 classes · 120 combos'],
     ['LEDGER', 'ledger', 'the campaign remembered'],
   ];
   items.forEach(([label, action, sub], i) => {

@@ -414,7 +414,7 @@ const BIG_CHAINS = [
 
 function shiftedComboPanel(ctx) {
   panel(ctx, 18, 336, 988, 238, DEEP_PANEL, 'rgba(255,209,102,0.35)');
-  text(ctx, 'ALL 96 COMBOS THAT CHAIN', 44, 368, 24, GOLD, 'left', 900);
+  text(ctx, 'ALL 120 COMBOS THAT CHAIN', 44, 368, 24, GOLD, 'left', 900);
   text(ctx, 'five of ninety-six, every one printed before you commit',
     980, 368, 13, 'rgba(190,225,242,0.9)', 'right', 700);
   BIG_CHAINS.forEach(([left, right], row) => {

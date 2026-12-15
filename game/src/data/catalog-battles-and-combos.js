@@ -13,11 +13,15 @@ import { baitCombos } from './combos/combos-that-bait-the-foe.js';
 import { chainCombos } from './combos/combos-that-chain-across-tiles.js';
 import { saveCombos } from './combos/combos-that-save-the-crew.js';
 import { secondThawBattles } from './battles/battles-thirtyone-to-thirtysix-second-thaw.js';
+import { saltKeelBattles } from './battles/battles-thirtyseven-to-fortytwo-salt-keel.js';
 import { editionTwoCombos } from './combos/combos-edition-two-that-chain-further.js';
 export const BATTLES = [...thawingBattles, ...netyardBattles, ...ropewalkBattles,
-  ...cooperageBattles, ...chainBattles, ...hulkBattles, ...secondThawBattles];
+  ...cooperageBattles, ...chainBattles, ...hulkBattles, ...secondThawBattles,
+  ...saltKeelBattles];
 import { deepThawCombos } from './combos/combos-deep-thaw-that-decide.js';
+import { finalThawCombos } from './combos/combos-final-thaw-that-finish.js';
 export const COMBOS = [...breakCombos, ...meltCombos, ...moveCombos, ...holdCombos,
-  ...slideCombos, ...baitCombos, ...chainCombos, ...saveCombos, ...editionTwoCombos, ...deepThawCombos];
+  ...slideCombos, ...baitCombos, ...chainCombos, ...saveCombos, ...editionTwoCombos,
+  ...deepThawCombos, ...finalThawCombos];
 export const battleByNumber = (n) => BATTLES.find((b) => b.n === n);
 export const comboFor = (abilityId, tag) => COMBOS.find((c) => c.a === abilityId && c.b === tag);
