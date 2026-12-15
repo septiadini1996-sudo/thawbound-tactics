@@ -21,6 +21,7 @@ import { currentAbility } from '../engine/player-clicks-select-move-and-attack.j
 import { dist } from '../engine/small-numbers-clamped-and-formatted.js';
 import { panel } from '../ui/panels-pills-and-bars.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
+import { finishBoard } from '../draw/material-finish-ice-wood-and-fur.js';
 export function drawBattle(ctx, w, h) {
   ctx.save();
   if (G.shake > 0) ctx.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
@@ -30,6 +31,7 @@ export function drawBattle(ctx, w, h) {
     drawBoardSides(layer, 1.2);
     for (const tile of tiles) drawTileTop(layer, tile, 1.2);
     for (const tile of tiles) drawCracks(layer, tile, 1.2);
+    finishBoard(layer, tiles);
   });
   const sel = selectedUnit();
   const target = targetUnit();

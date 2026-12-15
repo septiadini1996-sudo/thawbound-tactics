@@ -36,9 +36,9 @@ export function drawLedger(ctx, w, h) {
   });
   // The crew who did it, standing on the ice with their names.
   panel(ctx, 18, 508, 640, 116);
-  text(ctx, 'THE CREW', 640, 526, 13, '#ffd166', 'right', 900);
+  text(ctx, 'THE CREW', 38, 526, 13, '#ffd166', 'left', 900);
   CLASSES.slice(0, 6).forEach((cls, i) => {
-    const x = 86 + i * 102;
+    const x = 112 + i * 94;
     ctx.beginPath(); ctx.ellipse(x, 592, 34, 9, 0, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(207,232,242,0.75)'; ctx.fill();
     drawUnitAt(ctx, { ...cls, defId: cls.id, side: 'crew', kind: 'hero', hp: cls.hp, maxHp: cls.hp, bobSeed: i, alive: true },

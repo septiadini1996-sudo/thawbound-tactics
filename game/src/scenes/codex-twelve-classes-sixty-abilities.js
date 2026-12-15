@@ -18,6 +18,7 @@ export function drawCodex(ctx, w, h) {
   textShadow(ctx, '20 FOES · 48 COMBOS · 24 TERRAIN RULES', 512, 74, 23, '#ffffff', 'center', 900);
   [['CLASSES', 'tabClasses'], ['ABILITIES', 'tabAbilities'], ['COMBOS', 'tabCombos'], ['BOSSES', 'tabBosses'], ['← MENU', 'menu']]
     .forEach(([label, action], i) => button(ctx, 262 + i * 104, 94, 98, 30, label, action, { size: 12, fill: '#12344a', top: '#1b4a66' }));
+  panel(ctx, 18, 132, 988, 178, 'rgba(7,27,44,0.58)', 'rgba(255,209,102,0.34)');
   CLASSES.forEach((cls, i) => {
     const x = 58 + i * 82, sel = i === G.codexClass;
     ctx.beginPath(); ctx.ellipse(x, 266, 36, 11, 0, 0, Math.PI * 2);

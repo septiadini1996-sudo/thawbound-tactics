@@ -7,6 +7,7 @@ import { drawPineShore } from '../draw/pine-trees-on-the-shore.js';
 import { drawTent, drawCrate, drawBarrel, drawThinIceSign, drawSled } from '../draw/shore-props-tent-crates-and-sign.js';
 import { drawSnow } from '../draw/snowfall-and-lantern-glow.js';
 import { blitCachedLayer, worldSignature } from '../draw/cached-lake-layers-keep-sixty-frames.js';
+import { finishWorld } from '../draw/material-finish-ice-wood-and-fur.js';
 function paintStillLake(ctx, w, h, lake, props) {
   drawSky(ctx, w, h, lake.sky, 1.2);
   drawMountains(ctx, 292);
@@ -18,6 +19,7 @@ function paintStillLake(ctx, w, h, lake, props) {
     drawCrate(ctx, 712, 420, 1.35); drawCrate(ctx, 716, 382, 1.05); drawBarrel(ctx, 742, 428, 1.25);
     drawThinIceSign(ctx, 714, 512);
   }
+  finishWorld(ctx, w, h);
 }
 export function drawWorld(ctx, w, h, opts = {}) {
   const lake = G.lake || { sky: ['#2b2a5e', '#b84a6e', '#f2994a'], water: '#14586e' };
