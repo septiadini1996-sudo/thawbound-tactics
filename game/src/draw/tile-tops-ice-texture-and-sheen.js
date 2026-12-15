@@ -1,36 +1,30 @@
-// Snowfield first, fractures over white snow.
+// Clean snow first: white field, soft drifts, faint grid.
 import { tileCorners, tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
-import { terrainById } from '../data/catalog-foes-bosses-lakes.js';
-import { shadeColor, poly, ell, seg } from './unit-body-coat-belt-and-boots.js';
+import { ell, seg, poly } from './unit-body-coat-belt-and-boots.js';
 
 export function drawTileTop(ctx, tile) {
   const [t, r, b, l] = tileCorners(tile.x, tile.y);
   const c = tileCenter(tile.x, tile.y);
-  const base = terrainById(tile.terrain).color;
   const seed = tile.crackSeed;
-  const drift = ((tile.x * 7 + tile.y * 13) % 5 - 2) * 3;
   const weak = tile.terrain === 'thin-ice' || tile.ice < 58;
   poly(ctx, [[t.x, t.y], [r.x, r.y], [b.x, b.y], [l.x, l.y]],
-    shadeColor(base, weak ? 34 : 52));
-  poly(ctx, [[t.x, t.y], [c.x, c.y], [l.x, l.y]],
-    shadeColor(base, drift + (weak ? 48 : 68)));
-  poly(ctx, [[c.x, c.y], [r.x, r.y], [b.x, b.y]],
-    shadeColor(base, drift + (weak ? 12 : 30)));
-  const inset = (p, k) => [c.x + (p.x - c.x) * k, c.y + (p.y - c.y) * k];
-  poly(ctx, [inset(t, 0.82), inset(r, 0.82), inset(b, 0.82), inset(l, 0.82)],
-    weak ? 'rgba(232,246,252,0.88)' : 'rgba(255,255,255,0.94)');
-  ell(ctx, c.x + 8, c.y + 7, 30, 12,
-    weak ? 'rgba(30,105,150,0.34)' : 'rgba(120,180,215,0.28)');
-  ell(ctx, c.x - 14, c.y - 6, 24, 9, 'rgba(255,255,255,0.9)');
-  const sx = c.x - 34 + ((seed * 13) % 20), sy = c.y - 8 + (seed % 6);
-  seg(ctx, sx, sy, sx + 44, sy - 9, 3, 'rgba(255,176,100,0.34)');
-  for (let i = 0; i < 4; i++) {
-    const x = c.x - 30 + ((seed + i * 23) % 58);
-    const y = c.y - 9 + ((seed + i * 11) % 18);
-    ell(ctx, x, y, 2.2, 1.1, 'rgba(255,255,255,0.95)');
+    weak ? '#eef6fa' : '#fcfdff');
+  ell(ctx, c.x + 6, c.y + 13, 42, 13, 'rgba(165,205,232,0.20)');
+  ell(ctx, c.x - 18, c.y - 8, 34, 11, 'rgba(255,255,255,0.95)');
+  for (let i = 0; i < 3; i++) {
+    const x = l.x + 18 + ((seed + i * 31) % 62);
+    const y = b.y - 6 - ((seed + i * 7) % 8);
+    ell(ctx, x, y + 2, 17, 5, 'rgba(170,210,235,0.35)');
+    ell(ctx, x, y, 17, 5, '#ffffff');
+  }
+  for (let i = 0; i < 11; i++) {
+    const x = c.x - 42 + ((seed * 3 + i * 19) % 84);
+    const y = c.y - 15 + ((seed + i * 13) % 30);
+    ell(ctx, x, y, 1.7, 0.9,
+      i % 3 ? 'rgba(255,255,255,0.98)' : 'rgba(190,225,248,0.8)');
   }
   poly(ctx, [[t.x, t.y], [r.x, r.y], [b.x, b.y], [l.x, l.y]],
-    'rgba(255,182,104,0.04)', 'rgba(16,58,92,0.78)', 2);
-  seg(ctx, l.x, l.y, t.x, t.y, 2.4, 'rgba(255,255,255,0.98)');
-  seg(ctx, t.x, t.y, r.x, r.y, 2.4, 'rgba(255,255,255,0.98)');
+    'rgba(255,255,255,0)', 'rgba(150,190,215,0.38)', 1);
+  seg(ctx, l.x + 3, l.y, t.x, t.y + 2, 2, 'rgba(255,255,255,0.98)');
+  seg(ctx, t.x, t.y + 2, r.x - 3, r.y, 2, 'rgba(255,255,255,0.9)');
 }

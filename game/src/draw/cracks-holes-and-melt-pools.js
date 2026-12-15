@@ -34,7 +34,8 @@ export function drawCracks(ctx, tile, time) {
     return;
   }
   if (tile.terrain === 'melt-pool') ell(ctx, c.x, c.y, 31, 15, 'rgba(38,130,175,0.65)');
-  const sev = tile.ice < 34 ? 3 : tile.ice < 58 ? 2 : tile.ice < 86 ? 1 : 0;
+  const sev = tile.ice < 34 ? 3 : tile.ice < 58 ? 2
+    : tile.terrain === 'thin-ice' ? 1 : 0;
   if (!sev) return;
   const arms = 4 + sev * 2;
   for (let i = 0; i < arms; i++) {

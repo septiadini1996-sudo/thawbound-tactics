@@ -8,8 +8,8 @@ function diamond(ctx, x, y, grow = 0) {
 export function drawMoveOverlay(ctx, tiles, time) {
   for (const t of tiles) {
     diamond(ctx, t.x, t.y, -5);
-    ctx.fillStyle = `rgba(80,220,160,${0.13 + 0.05 * Math.sin(time * 4 + t.x + t.y)})`; ctx.fill();
-    ctx.strokeStyle = 'rgba(60,200,140,0.6)'; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = `rgba(190,230,250,${0.10 + 0.04 * Math.sin(time * 4 + t.x + t.y)})`; ctx.fill();
+    ctx.strokeStyle = 'rgba(130,195,225,0.42)'; ctx.lineWidth = 1.2; ctx.stroke();
   }
 }
 export function drawRangeOverlay(ctx, tiles) {
