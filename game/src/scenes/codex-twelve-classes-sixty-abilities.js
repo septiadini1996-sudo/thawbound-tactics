@@ -20,7 +20,7 @@ export function drawCodex(ctx, w, h) {
     .forEach(([label, action], i) => button(ctx, 262 + i * 104, 94, 98, 30, label, action, { size: 12, fill: '#12344a', top: '#1b4a66' }));
   panel(ctx, 18, 132, 988, 178, 'rgba(7,27,44,0.58)', 'rgba(255,209,102,0.34)');
   CLASSES.forEach((cls, i) => {
-    const x = 58 + i * 82, sel = i === G.codexClass;
+    const x = 66 + i * 80, sel = i === G.codexClass;
     ctx.beginPath(); ctx.ellipse(x, 266, 36, 11, 0, 0, Math.PI * 2);
     ctx.fillStyle = sel ? 'rgba(255,209,102,0.95)' : 'rgba(207,232,242,0.55)'; ctx.fill();
     ctx.beginPath(); ctx.ellipse(x, 262, 32, 9, 0, 0, Math.PI * 2);
@@ -57,9 +57,9 @@ export function drawCodex(ctx, w, h) {
     return;
   }
   const cls = CLASSES[G.codexClass], first = abilitiesOf(cls.id)[0];
-  ctx.beginPath(); ctx.ellipse(118, 566, 62, 16, 0, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.ellipse(132, 566, 62, 16, 0, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(207,232,242,0.8)'; ctx.fill();
-  drawUnitAt(ctx, asUnit(cls), 118, 564, 1.32, G.time, { hp: false });
+  drawUnitAt(ctx, asUnit(cls), 132, 564, 1.32, G.time, { hp: false });
   text(ctx, cls.name, 200, 350, 25, '#ffd166', 'left', 900);
   text(ctx, `${cls.role} · HP ${cls.hp} · MOVE ${cls.move} · RNG ${cls.range[0]}-${cls.range[1]} · WT ${weightDots(cls.weight)}`,
     200, 378, 14, '#ffffff', 'left', 800);
@@ -69,8 +69,8 @@ export function drawCodex(ctx, w, h) {
   pill(ctx, 200, 492, 292, 62, 'rgba(96,62,8,0.92)', '#ffd166');
   text(ctx, `FORECAST · ${first.name}`, 216, 508, 12.5, '#ffe9b8', 'left', 900);
   const after = Math.max(0, 62 - Math.max(0, first.ice));
-  text(ctx, `ICE 62% → ${after}%`, 216, 532, 21, '#ffffff', 'left', 900);
-  bar(ctx, 384, 526, 92, 9, after / 100, after < 42 ? '#ff7a5c' : '#5ea6c6');
+  const comboAfter = Math.max(0, after - 4);
+  text(ctx, `ICE 62% → ${comboAfter}% with combo`, 216, 532, 19, '#ffffff', 'left', 900);
   text(ctx, 'FIVE ABILITIES', 536, 350, 17, '#ffd166', 'left', 900);
   abilitiesOf(cls.id).forEach((a, i) => {
     const y = 380 + i * 44;
