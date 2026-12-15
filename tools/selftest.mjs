@@ -70,6 +70,9 @@ import {
 import {
   CHASE_DEPTH_FIXES, drawChaseDepthFinish,
 } from '../game/src/draw/chase-depth-foreground-and-ledger-hulls.js';
+import {
+  WARM_CLEAN_FIXES, WARM_RIM_ALPHA, drawWarmCleanFinish,
+} from '../game/src/draw/warm-clean-figures-sunset-contrast.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -254,4 +257,11 @@ ok(drawChaseDepthFinish(iceCtx, 'codex') === 1, 'selected codex figure spotlight
 ok(CALM_COVER_FIXES.length === 5, 'calm cover audit names five density fixes');
 ok(INTENT_ARC_ALPHA < 0.5, 'intent arcs whisper instead of crossing figures loudly');
 ok(ABILITY_CARD_LINES === 3 && PROPS_PER_TILE === 1, 'cards three lines, one prop per tile');
+ok(WARM_CLEAN_FIXES.length === 5, 'warm clean audit names five contrast fixes');
+ok(WARM_RIM_ALPHA > 0.25 && WARM_RIM_ALPHA < 0.45, 'figure rim warm but never a closed ring');
+stageCover();
+ok(drawWarmCleanFinish(iceCtx, 'battle') >= 12, 'warm key light rims every living figure');
+ok(drawWarmCleanFinish(iceCtx, 'codex') === 48, 'sixteen codex figures share rim pool and plinth');
+ok(drawWarmCleanFinish(iceCtx, 'ledger') === 1, 'ledger takes only the warm grade');
+ok(drawWarmCleanFinish(iceCtx, 'menu') === 0, 'warm finish leaves other scenes alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
