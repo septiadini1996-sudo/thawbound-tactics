@@ -262,6 +262,6 @@ ok(WARM_RIM_ALPHA > 0.25 && WARM_RIM_ALPHA < 0.45, 'figure rim warm but never a 
 stageCover();
 ok(drawWarmCleanFinish(iceCtx, 'battle') >= 12, 'warm key light rims every living figure');
 ok(drawWarmCleanFinish(iceCtx, 'codex') === 48, 'sixteen codex figures share rim pool and plinth');
-ok(drawWarmCleanFinish(iceCtx, 'ledger') === 1, 'ledger takes only the warm grade');
+ok(drawWarmCleanFinish(iceCtx, 'ledger') === 7, 'ledger warm grade plus six glass floes');
 ok(drawWarmCleanFinish(iceCtx, 'menu') === 0, 'warm finish leaves other scenes alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);

@@ -135,15 +135,54 @@ function codexWarmth(ctx) {
   return drawn;
 }
 
-// Ledger: only the warm grade, low over the whole frame, so
-// the campaign numbers stay the loudest thing on it.
+// Ledger: the warm grade low over the whole frame, and each
+// lake floe glazed blue glass with a gold front edge, the same
+// material as the battle sheet, so the six cards stop reading
+// as flat white paper diamonds. The glaze stays translucent:
+// cabin, nets, rope coils, barrels, chain and hull still show
+// through it, only colder and deeper than before.
 function ledgerWarmth(ctx) {
   const sun = ctx.createRadialGradient(140, 90, 10, 140, 90, 560);
   sun.addColorStop(0, 'rgba(255,176,92,0.14)');
   sun.addColorStop(1, 'rgba(255,176,92,0)');
   ctx.fillStyle = sun;
   ctx.fillRect(0, 0, 1024, 640);
-  return 1;
+  let drawn = 1;
+  for (let i = 0; i < 6; i++) {
+    const col = i % 3;
+    const row = Math.floor(i / 3);
+    const cx = 185 + col * 330;
+    const cy = 224 + row * 172;
+    const glass = ctx.createLinearGradient(cx, cy - 40, cx, cy + 36);
+    glass.addColorStop(0, 'rgba(190,230,250,0.30)');
+    glass.addColorStop(0.6, 'rgba(90,170,225,0.34)');
+    glass.addColorStop(1, 'rgba(30,105,175,0.42)');
+    ctx.beginPath();
+    ctx.moveTo(cx - 108, cy);
+    ctx.lineTo(cx, cy - 40);
+    ctx.lineTo(cx + 108, cy);
+    ctx.lineTo(cx, cy + 36);
+    ctx.closePath();
+    ctx.fillStyle = glass;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(cx - 108, cy);
+    ctx.lineTo(cx, cy + 36);
+    ctx.lineTo(cx + 108, cy);
+    ctx.strokeStyle = 'rgba(255,205,130,0.8)';
+    ctx.lineWidth = 2.6;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - 60, cy - 14);
+    ctx.lineTo(cx - 18, cy + 2);
+    ctx.lineTo(cx + 34, cy - 10);
+    ctx.strokeStyle = 'rgba(240,252,255,0.55)';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    drawn++;
+  }
+  return drawn;
 }
 
 export function drawWarmCleanFinish(ctx, scene) {
