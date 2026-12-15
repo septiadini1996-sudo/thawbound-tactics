@@ -1,6 +1,6 @@
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { drawWorld } from './world-backdrop-lake-at-sunset.js';
-import { drawBoardSides } from '../draw/board-sides-strata-and-icicles.js';
+import { drawBoardSides, drawWaterlineWaves } from '../draw/board-sides-strata-and-icicles.js';
 import { drawTileTop } from '../draw/tile-tops-ice-texture-and-sheen.js';
 import { drawCracks } from '../draw/cracks-holes-and-melt-pools.js';
 import { drawUnitOnTile } from '../draw/draw-one-unit-in-full.js';
@@ -18,7 +18,8 @@ export function drawMenu(ctx, w, h) {
     blitCachedCrop(ctx, 'board', boardSignature(tiles), w, h, (layer) => {
       drawBoardSides(layer, 1.2);
       for (const tile of tiles) { drawTileTop(layer, tile, 1.2); drawCracks(layer, tile, 1.2); }
-    }, { x: 0, y: 90, w: 760, h: 450 });
+    }, { x: 0, y: 120, w: 770, h: 400 });
+    drawWaterlineWaves(ctx, G.time);
     for (const unit of G.units.filter((u) => u.alive)) drawUnitOnTile(ctx, unit, G.time);
   });
   panel(ctx, 232, 36, 560, 196, 'rgba(8,28,44,0.88)', '#ffd166');

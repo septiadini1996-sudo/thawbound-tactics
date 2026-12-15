@@ -14,10 +14,10 @@ function range(ctx, baseY, crest, lit, shade, snow, snowShade) {
   poly(ctx, [...crest, [1064, baseY], [-48, baseY]], shade);
   for (let i = 1; i < crest.length - 1; i += 2) {
     const [px, py] = crest[i];
-    poly(ctx, [crest[i - 1], crest[i], [px + 16, py + 42], [px + 30, baseY],
+    poly(ctx, [crest[i - 1], crest[i], [px + 12, py + 24], [px + 24, baseY],
       crest[i + 1]], lit);
-    seg(ctx, px + 2, py + 6, px + 16, py + 42, 1.8, 'rgba(255,199,141,0.5)');
-    snowCap(ctx, px, py, 17 + (i % 3) * 4, snow, snowShade);
+    seg(ctx, px + 2, py + 5, px + 12, py + 24, 1.6, 'rgba(255,199,141,0.5)');
+    snowCap(ctx, px, py, 12 + (i % 3) * 3, snow, snowShade);
   }
 }
 function shorePines(ctx, baseY, tone) {
@@ -30,16 +30,18 @@ function shorePines(ctx, baseY, tone) {
     x += 17 + ((step * 9) % 7); step += 1;
   }
 }
-export function drawMountains(ctx, horizon = 244) {
-  range(ctx, horizon - 14,
-    [[-48, 182], [40, 138], [118, 172], [196, 112], [272, 164], [348, 130],
-     [424, 170], [502, 106], [578, 158], [652, 124], [728, 166], [806, 114],
-     [882, 160], [958, 132], [1064, 178]],
+export function drawMountains(ctx, horizon = 148) {
+  // Both ranges end at the horizon line, wholly behind and above the flat
+  // board: no slope runs down behind the ice sheet (Cio, 15 Dec 2026).
+  range(ctx, horizon - 10,
+    [[-48, 132], [40, 104], [118, 126], [196, 92], [272, 122], [348, 100],
+     [424, 124], [502, 90], [578, 120], [652, 98], [728, 124], [806, 94],
+     [882, 122], [958, 102], [1064, 130]],
     '#7d6a9e', '#554a7d', 'rgba(253,241,238,0.97)', 'rgba(196,204,238,0.9)');
   range(ctx, horizon,
-    [[-48, 210], [26, 168], [104, 198], [182, 146], [260, 192], [338, 162],
-     [416, 196], [494, 142], [572, 188], [648, 156], [726, 194], [804, 148],
-     [880, 190], [956, 164], [1064, 202]],
+    [[-48, 142], [26, 116], [104, 136], [182, 104], [260, 134], [338, 112],
+     [416, 136], [494, 102], [572, 132], [648, 110], [726, 136], [804, 106],
+     [880, 134], [956, 114], [1064, 140]],
     '#463d6e', '#2c2652', 'rgba(244,236,250,0.94)', 'rgba(176,186,228,0.88)');
   // Far shore strip the pines and cabin stand on, above the open water.
   poly(ctx, [[-48, horizon], [1064, horizon], [1064, horizon + 13],

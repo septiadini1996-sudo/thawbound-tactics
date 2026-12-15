@@ -18,7 +18,7 @@ export function drawPine(ctx, x, y, s, tone = '#21543f') {
 export function drawPineShore(ctx) {
   // Pines stand on the far shore strip, small and distant like Cio's sketch;
   // none float in the open water in front of the board.
-  drawPine(ctx, 24, 262, 0.52); drawPine(ctx, 96, 260, 0.44);
-  drawPine(ctx, 132, 263, 0.58); drawPine(ctx, 668, 261, 0.46);
-  drawPine(ctx, 748, 263, 0.56); drawPine(ctx, 706, 260, 0.4);
+  drawPine(ctx, 24, 166, 0.4); drawPine(ctx, 96, 165, 0.34);
+  drawPine(ctx, 132, 166, 0.44); drawPine(ctx, 668, 165, 0.36);
+  drawPine(ctx, 748, 166, 0.42); drawPine(ctx, 706, 165, 0.32);
 }

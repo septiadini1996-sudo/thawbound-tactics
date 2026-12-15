@@ -15,6 +15,7 @@ import { toggleSquad, squadWeight, undoMove, requestEndTurn, foeBehavior, update
   from '../game/src/scenes/parity-systems-how-squad-pause.js';
 import { handleKey } from '../game/src/engine/keyboard-controls-for-the-whole-game.js';
 import { floatState } from '../game/src/draw/living-lake-board-floats-on-water.js';
+import { BOARD_DEPTH, WATERLINE_HORIZON, boardOutline } from '../game/src/draw/board-sides-strata-and-icicles.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -98,6 +99,9 @@ ok(floatState(eastHeavy, 1).rot > floatState(westHeavy, 1).rot, 'board tilts tow
 const cracked = { units: [], tiles: [[{ ice: 0 }, { ice: 20 }]] };
 ok(floatState(cracked, 1).sink > floatState({ units: [], tiles: [[{ ice: 100 }]] }, 1).sink,
   'cracked ice makes the floe ride lower');
+ok(BOARD_DEPTH <= 4, 'board is a flat sheet level with the sea, no hull');
+ok(boardOutline().top.y > WATERLINE_HORIZON, 'whole board sits below the mountain horizon');
+ok(boardOutline().bottom.y < 522, 'flat board clears the banner strip');
 
 // Full simulated battle: crew attacks nearest foe, end turn, until decided.
 startBattle(1, 'battle');
