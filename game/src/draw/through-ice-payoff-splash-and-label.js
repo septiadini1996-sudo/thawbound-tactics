@@ -12,6 +12,9 @@ import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { drawUnitAt } from './draw-one-unit-in-full.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
+import {
+  THROUGH_CHIP_W, THROUGH_CHIP_H, throughChipSpot,
+} from './clear-cover-no-overlap-finish.js';
 
 export const THROUGH_ICE_FIXES = [
   'falling foe caught half-sunk at the waterline',
@@ -44,8 +47,8 @@ function shard(ctx, x, y, lean, size) {
 }
 
 function payoffChip(ctx, x, y, label) {
-  const w = 252;
-  const h = 34;
+  const w = THROUGH_CHIP_W;
+  const h = THROUGH_CHIP_H;
   ctx.beginPath();
   ctx.roundRect(x - w / 2, y - h / 2, w, h, 10);
   ctx.fillStyle = 'rgba(6,32,52,0.95)';
@@ -53,7 +56,7 @@ function payoffChip(ctx, x, y, label) {
   ctx.strokeStyle = GOLD;
   ctx.lineWidth = 2;
   ctx.stroke();
-  text(ctx, label, x, y + 7, 19, GOLD, 'center', 900);
+  text(ctx, label, x, y + 6, 15.5, GOLD, 'center', 900);
 }
 
 // Every unit currently falling through broken ice gets the full
@@ -81,7 +84,8 @@ export function drawThroughIcePayoff(ctx) {
     shard(ctx, c.x - 30, c.y + 22, -4, 18);
     shard(ctx, c.x + 34, c.y + 23, 5, 20);
     const name = (unit.short || unit.name || 'FOE').toUpperCase();
-    payoffChip(ctx, c.x, c.y - 88, `${name} THROUGH THE ICE`);
+    const chipSpot = throughChipSpot(c);
+    payoffChip(ctx, chipSpot.x, chipSpot.y, `${name} THROUGH THE ICE`);
     staged++;
   }
   return staged;

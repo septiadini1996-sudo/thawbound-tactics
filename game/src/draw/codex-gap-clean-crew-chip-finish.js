@@ -35,9 +35,9 @@ function cleanRow(ctx, y) {
 function cleanCrew(ctx) {
   let drawn = 0;
   for (let i = 0; i < 5; i++) {
-    const gapX = [238, 328, 418, 503, 588][i];
+    const gapX = [188, 274, 360, 446, 532][i];
     ctx.fillStyle = PANEL;
-    ctx.fillRect(gapX, 606, 6, 24);
+    ctx.fillRect(gapX, 596, 3, 24);
     drawn++;
   }
   return drawn;

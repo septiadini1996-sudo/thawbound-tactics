@@ -16,6 +16,9 @@
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
+import {
+  MISS_PILL_LABEL, MISS_PILL_CX, MISS_PILL_Y, MISS_PILL_H,
+} from './clear-cover-no-overlap-finish.js';
 
 export const LAST_WORD_FIXES = [
   'miss pill repainted whole above every later pass',
@@ -50,7 +53,9 @@ export function codexNameSpot(index) {
 
 // Crew centres along the ledger strip, six figures in a row.
 export function crewNameSpot(index) {
-  return { x: 148 + index * 91, y: 607 };
+  // Same centres as the crew figures themselves, so each
+  // name chip sits squarely under its own figure.
+  return { x: 146 + index * 86, y: 607 };
 }
 
 function nameChip(ctx, label, cx, cy, width, size) {
@@ -87,19 +92,19 @@ function groundedFigures(ctx) {
 
 function wholeMissPill(ctx) {
   if (!G.lastMiss) return 0;
-  const label = 'MISSED BY 6 · THE ICE TOOK THE SHOT';
-  ctx.font = '900 17px system-ui, sans-serif';
-  const w = ctx.measureText(label).width + 52;
-  const x = 387 - w / 2;
-  const y = 486;
+  const label = MISS_PILL_LABEL;
+  ctx.font = '900 16px system-ui, sans-serif';
+  const w = ctx.measureText(label).width + 44;
+  const x = MISS_PILL_CX - w / 2;
+  const y = MISS_PILL_Y - 2;
   ctx.beginPath();
-  ctx.roundRect(x, y, w, 38, 19);
+  ctx.roundRect(x, y, w, MISS_PILL_H + 4, 19);
   ctx.fillStyle = 'rgba(58,14,22,0.98)';
   ctx.fill();
   ctx.strokeStyle = GOLD;
   ctx.lineWidth = 2.4;
   ctx.stroke();
-  text(ctx, label, 387, y + 25, 17, '#ffe3d6', 'center', 900);
+  text(ctx, label, MISS_PILL_CX, y + 24, 16, '#ffe3d6', 'center', 900);
   return 1;
 }
 
@@ -120,8 +125,8 @@ export function drawLastWordFinish(ctx, scene) {
     let drawn = 0;
     CREW_NAMES.forEach((name, i) => {
       const spot = crewNameSpot(i);
-      const size = name.length > 11 ? 9 : 10.5;
-      drawn += nameChip(ctx, name, spot.x, spot.y, 88, size);
+      const size = name.length > 11 ? 8.5 : 10;
+      drawn += nameChip(ctx, name, spot.x, spot.y, 82, size);
     });
     return drawn;
   }

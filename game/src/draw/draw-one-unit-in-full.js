@@ -73,5 +73,8 @@ export function drawUnitAt(ctx, unit, x, y, s, time, opts = {}) {
 }
 export function drawUnitOnTile(ctx, unit, time) {
   const c = tileCenter(unit.x, unit.y);
-  drawUnitAt(ctx, unit, c.x, c.y + 10, unitScale(unit) * 0.6, time);
+  // No health bar here: the clear-cover finish draws the
+  // single bar last, clear of every head.
+  drawUnitAt(ctx, unit, c.x, c.y + 10, unitScale(unit) * 0.6, time,
+    { hp: false });
 }

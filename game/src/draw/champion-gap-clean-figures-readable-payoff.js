@@ -137,13 +137,9 @@ export function drawCodexChampionFinish(ctx) {
 export function drawLedgerChampionFinish(ctx) {
   ctx.fillStyle = GOLD;
   ctx.fillRect(880, 104, 112, 4);
-  const crewNames = ['SPEAR', 'FROSTBOW', 'LANTERN', 'BREAKER', 'NETCASTER', 'MENDER'];
-  crewNames.forEach((name, i) => {
-    const x = 140 + i * 92;
-    chip(ctx, x - 47, 594, 94, 21, 'rgba(4,20,34,0.96)');
-    text(ctx, name, x, 610, 11, '#ffffff', 'center', 900);
-  });
-  return crewNames.length;
+  // Crew name chips are drawn once, aligned under each
+  // figure; an older drifted set left stray letters out.
+  return 1;
 }
 
 // One entry point for the frame loop. Scenes without a named gap in the

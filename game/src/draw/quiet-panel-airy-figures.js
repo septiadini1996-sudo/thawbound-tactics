@@ -58,7 +58,8 @@ function ledgerQuiet(ctx) {
     ctx.roundRect(x - 40, 598, 80, 18, 9);
     ctx.fillStyle = 'rgba(4,20,34,0.96)';
     ctx.fill();
-    text(ctx, cls.short, x, 611, 10.5, '#ffffff', 'center', 900);
+    text(ctx, cls.short, x, 611,
+      cls.short.length > 11 ? 8.5 : 10, '#ffffff', 'center', 900);
     drawn++;
   });
   return drawn;

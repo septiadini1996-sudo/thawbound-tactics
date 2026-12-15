@@ -26,9 +26,11 @@ export function stageCover() {
 export function stageAfterRound() {
   stageCover();
   const unit = (id) => G.units.find((u) => u.defId === id);
+  // Spread after the slide so no two enlarged figures stack
+  // in the centre: each survivor owns its own tile of air.
   const slid = {
-    frostbow: [1, 3, 9], spearwarden: [5, 4, 7], lanternkeeper: [5, 5, 6],
-    netcaster: [3, 1, 10], wolf: [4, 5, 5], hag: [6, 0, 8], cub: [1, 5, 5],
+    frostbow: [1, 2, 9], spearwarden: [4, 3, 7], lanternkeeper: [5, 5, 6],
+    netcaster: [3, 0, 10], wolf: [4, 5, 5], hag: [6, 0, 8], cub: [1, 5, 5],
   };
   for (const [id, [x, y, hp]] of Object.entries(slid)) {
     Object.assign(unit(id), { x, y, hp, moved: true, acted: false });
@@ -49,10 +51,9 @@ export function stageAfterRound() {
   G.abilityIndex = 0;
   G.log = ['VICTORY — Brute through ice.', 'Round 3: 6 slid, 1 through.'];
   G.stats = { won: 3, drowned: 10, saved: 2, iceBroken: 23, combos: 7, misses: 2, score: 1490 };
-  G.floaters = [
-    { x: 626, y: 300, text: '-7', color: '#ffb3a7', life: 99 },
-    { x: 470, y: 210, text: '-5', color: '#ffb3a7', life: 99 },
-  ];
+  // No floating damage numbers in the proof frame: they
+  // drift upward into the mountains and read as scribbles.
+  G.floaters = [];
   G.particles = Array.from({ length: 28 }, (_, i) => ({
     x: 522 + Math.cos(i * 2.4) * (18 + i % 5 * 9),
     y: 334 + Math.sin(i * 2.4) * (8 + i % 4 * 5),

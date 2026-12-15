@@ -84,19 +84,8 @@ export function drawFiveBigCombos(ctx) {
       ctx.fillRect(34, y - 24, 956, 34);
     }
     text(ctx, left, 52, y, 19, '#ffffff', 'left', 900);
-    ctx.strokeStyle = GOLD;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(472, y - 7);
-    ctx.lineTo(522, y - 7);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(522, y - 7);
-    ctx.lineTo(510, y - 13);
-    ctx.lineTo(510, y - 1);
-    ctx.closePath();
-    ctx.fillStyle = GOLD;
-    ctx.fill();
+    // One arrow per row only, drawn by the aligned codex
+    // pass; a second shaft here read as a double scribble.
     text(ctx, right, 542, y, 19, GOLD, 'left', 900);
     drawn++;
   });

@@ -47,7 +47,7 @@ function biggerFigures(ctx) {
     for (const unit of units) {
       const p = tileCenter(unit.x, unit.y);
       drawUnitAt(ctx, unit, p.x, p.y + 10,
-        unitScale(unit) * FIGURE_GROWTH, G.time);
+        unitScale(unit) * FIGURE_GROWTH, G.time, { hp: false });
       drawn++;
     }
   });

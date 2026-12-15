@@ -55,6 +55,10 @@ function arrowHead(ctx, x, y, angle) {
 // board without hiding figures, ending in a red head at the target and
 // carrying the exact damage the intent panel already promises.
 export function drawIntentArrows(ctx) {
+  // Cio, 15 Dec 21:54 WIB: the dashed arcs read as unclear
+  // scribbles across the board. Intent stays printed in
+  // the foe-intent panel; the board itself stays clean.
+  return 0;
   if (!Array.isArray(G.units)) return 0;
   let drawn = 0;
   for (const intent of allIntents()) {

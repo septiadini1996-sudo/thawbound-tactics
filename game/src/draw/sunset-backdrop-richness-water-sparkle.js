@@ -105,7 +105,9 @@ function ledgerRule(ctx) {
   grad.addColorStop(0.5, 'rgba(255,205,120,0.85)');
   grad.addColorStop(1, 'rgba(255,190,100,0)');
   ctx.fillStyle = grad;
-  ctx.fillRect(120, 96, 784, 2.5);
+  // Under the title, clear above the stat cards: the rule
+  // must never strike through the campaign numbers.
+  ctx.fillRect(120, 50, 784, 2.5);
   return 1;
 }
 

@@ -114,6 +114,12 @@ import {
 import {
   WARM_RIM_FIXES, drawWarmRimFinish,
 } from '../game/src/draw/warm-champion-rim-and-chain-chip.js';
+import {
+  CLEAR_COVER_FIXES, PAYOFF_LIFT, PAYOFF_PILL_H, HP_HEAD_CLEARANCE,
+  THROUGH_CHIP_W, THROUGH_CHIP_H, throughChipSpot,
+  MISS_PILL_Y, MISS_PILL_H,
+  payoffPillSpot, hpBarSpot, drawClearCoverFinish,
+} from '../game/src/draw/clear-cover-no-overlap-finish.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -163,7 +169,8 @@ const afterFrost = G.units.find((u) => u.defId === 'frostbow');
 ok(G.turn === 4, 'frame 2 is after round 3');
 ok(afterBrute.alive === false && afterBrute.hp === 0, 'frame 2 brute is through the ice');
 ok(tileAt(afterBrute.x, afterBrute.y).ice === 0, 'frame 2 brute tile is a water hole');
-ok(afterSpear.x === 5 && afterSpear.y === 4 && afterSpear.hp === 7, 'frame 2 spear slid and took damage');
+ok(afterSpear.x === 4 && afterSpear.y === 3 && afterSpear.hp === 7,
+  'frame 2 spear slid clear of the centre stack');
 ok(afterFrost.x === 1 && afterFrost.hp === 9 && G.selectedId === afterFrost.id, 'frame 2 selects lighter frostbow');
 ok(G.log[0].includes('VICTORY') && G.lastMiss.title === 'LAST SHOT MISSED', 'frame 2 keeps victory log and miss banner');
 
@@ -245,11 +252,13 @@ ok(CHAMPION_GAP_FIXES.length === 7, 'champion gap audit names seven presentation
 stageCover();
 ok(drawChampionFinish(iceCtx, 'battle') >= 8, 'battle finish grounds every living figure');
 ok(drawChampionFinish(iceCtx, 'codex') === 16, 'codex finish draws sixteen classes in two rows');
-ok(drawChampionFinish(iceCtx, 'ledger') === 6, 'ledger finish chips six crew names');
+ok(drawChampionFinish(iceCtx, 'ledger') === 1,
+  'ledger finish keeps only the score underline');
 ok(drawChampionFinish(iceCtx, 'menu') === 0, 'scenes without a named gap stay untouched');
 ok(FINAL_CHASE_FIXES.length === 5, 'final chase audit names five reading-speed fixes');
 stageCover();
-ok(drawFinalChaseFinish(iceCtx, 'battle') >= 4, 'intent arrows run from every foe to its target');
+ok(drawFinalChaseFinish(iceCtx, 'battle') === 0,
+  'no scribble intent arcs cross the clean board');
 ok(drawFinalChaseFinish(iceCtx, 'codex') === 16, 'colour codex draws sixteen classes with roles');
 ok(drawFinalChaseFinish(iceCtx, 'ledger') === 0, 'ledger frame stays exactly as v37 left it');
 ok(THROUGH_ICE_FIXES.length === 4, 'through-ice audit names four payoff fixes');
@@ -258,7 +267,8 @@ ok(drawThroughIceFinish(iceCtx, 'battle') === 1, 'falling Brute staged half-sunk
 ok(drawThroughIceFinish(iceCtx, 'codex') === 0, 'payoff staging stays on the battle frame');
 ok(LEDGER_COMBO_FIXES.length === 3, 'ledger combo audit names three proof fixes');
 ok(drawLedgerComboFinish(iceCtx, 'ledger') === 6, 'six boss chips mark the highlighted battles');
-ok(drawLedgerComboFinish(iceCtx, 'codex') === 9, 'nine combo arrows chain ingredients to results');
+ok(drawLedgerComboFinish(iceCtx, 'codex') === 0,
+  'old combo arrows gone, one clean arrow per row remains');
 ok(drawLedgerComboFinish(iceCtx, 'battle') === 0, 'battle frame untouched by ledger finish');
 ok(CRACK_WEB_FIXES.length === 4, 'crack web audit names four cause fixes');
 ok(crackSpokes(20) > crackSpokes(90), 'weaker ice carries a denser crack web');
@@ -285,7 +295,8 @@ ok(drawBoardFacetFinish(iceCtx, 'battle') > 30, 'every tile faceted as a physica
 ok(drawBoardFacetFinish(iceCtx, 'ledger') === 0, 'facets stay on the battle frame');
 ok(CRITIC_GAP_FIXES.length === 4, 'critic gap audit names four wounds');
 ok(HULL_DEPTH >= 28, 'board hull wall deep enough to read physical');
-ok(CODEX_FIGURE_SCALE > 0.55, 'codex figures a third larger than miniatures');
+ok(CODEX_FIGURE_SCALE >= 0.48 && CODEX_FIGURE_SCALE <= 0.52,
+  'codex top row fits below the tab strip');
 stageCover();
 ok(drawCriticGapFinish(iceCtx, 'battle') >= 3, 'hull wall and outline ground the board');
 ok(drawCriticGapFinish(iceCtx, 'ledger') === 6, 'six distinct lake cards redrawn');
@@ -338,7 +349,7 @@ ok(drawBackdropRichnessFinish(iceCtx, 'menu') === 0, 'backdrop leaves other scen
 ok(FRONT_HULL_FIXES.length === 5, 'front hull audit names five contact fixes');
 ok(frontEdgePoint(0.5).y > frontEdgePoint(0).y, 'front edge walks down to the sheet corner');
 stageCover();
-ok(drawFrontHullFinish(iceCtx, 'battle') === FOAM_SCALLOPS + 17,
+ok(drawFrontHullFinish(iceCtx, 'battle') === FOAM_SCALLOPS + 2,
   'gold edge foam and snow sparkles ground the sheet');
 ok(drawFrontHullFinish(iceCtx, 'codex') === 0, 'front hull stays on the battle frame');
 ok(LAST_WORD_FIXES.length === 5, 'last word audit names five clipped wounds');
@@ -373,7 +384,7 @@ ok(CODEX_ALIGN_FIXES.length === 5, 'codex alignment audit names five fixes');
 ok(alignedNameSpot(7).x - alignedNameSpot(0).x === 7 * CODEX_COLUMN_STEP,
   'name chips walk the exact figure grid, no drift');
 ok(alignedNameSpot(15).x + 59 < 1010, 'last chip stays inside the panel');
-ok(drawCodexAlignFinish(iceCtx, 'codex') === 22,
+ok(drawCodexAlignFinish(iceCtx, 'codex') === 17,
   'halo sixteen chips and five combo arrows drawn');
 ok(drawCodexAlignFinish(iceCtx, 'battle') === 0,
   'codex alignment leaves the battle alone');
@@ -399,4 +410,30 @@ ok(drawWarmRimFinish(iceCtx, 'battle') === 5,
   'warm pool, front rim and chain chip drawn');
 ok(drawWarmRimFinish(iceCtx, 'codex') === 0,
   'warm rim leaves the codex alone');
+ok(CLEAR_COVER_FIXES.length === 5, 'clear cover audit names five overlap fixes');
+ok(PAYOFF_LIFT - PAYOFF_PILL_H >= 120,
+  'payoff pill lower edge clears the tallest figure head');
+ok(HP_HEAD_CLEARANCE >= 12, 'sole health bar floats clear of every head');
+stageCover();
+const bruteUnit = G.units.find((u) => u.defId === 'brute');
+const pillSpot = payoffPillSpot({ x: 546, y: 367 });
+ok(pillSpot.y + PAYOFF_PILL_H < 367 - 110,
+  'cover pill sits wholly above the Brute horns');
+ok(hpBarSpot(bruteUnit).y < pillSpot.y + PAYOFF_PILL_H + 40
+  && hpBarSpot(bruteUnit).y > pillSpot.y + PAYOFF_PILL_H,
+  'Brute health bar keeps its own air below the pill');
+ok(drawClearCoverFinish(iceCtx, 'battle') === 8,
+  'exactly one health bar for each living cover figure');
+ok(drawClearCoverFinish(iceCtx, 'codex') === 0,
+  'clear cover finish leaves the codex alone');
+ok(MISS_PILL_Y + MISS_PILL_H + 8 < 522,
+  'miss pill ends clear above the catalogue banner');
+ok(THROUGH_CHIP_W <= 210 && throughChipSpot({ x: 546, y: 367 }).y > 367,
+  'through-ice chip sits small below the broken hole');
+stageAfterRound();
+const livingSpots = G.units.filter((u) => u.alive)
+  .map((u) => [u.x, u.y]);
+ok(new Set(livingSpots.map(([x, y]) => `${x},${y}`)).size
+  === livingSpots.length,
+  'after-round survivors each own a separate tile');
 console.log(`SELFTEST PASS ${checks}/${checks}`);

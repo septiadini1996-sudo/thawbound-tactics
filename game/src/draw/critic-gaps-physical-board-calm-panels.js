@@ -15,6 +15,9 @@ import { drawUnitAt, unitScale } from './draw-one-unit-in-full.js';
 import { withFloatingBoard } from './living-lake-board-floats-on-water.js';
 import { panel } from '../ui/panels-pills-and-bars.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
+import {
+  MISS_PILL_LABEL, MISS_PILL_CX, MISS_PILL_Y, MISS_PILL_H,
+} from './clear-cover-no-overlap-finish.js';
 
 export const CRITIC_GAP_FIXES = [
   'board hull wall sits in the water like the champion raft',
@@ -24,7 +27,7 @@ export const CRITIC_GAP_FIXES = [
 ];
 
 export const HULL_DEPTH = 30;
-export const CODEX_FIGURE_SCALE = 0.62;
+export const CODEX_FIGURE_SCALE = 0.50;
 
 const GOLD = '#ffd166';
 const DEEP_PANEL = 'rgba(6,24,40,0.97)';
@@ -181,7 +184,8 @@ function repaintUnderBanner(ctx) {
       if (unit.hp <= 0) continue;
       const p = tileCenter(unit.x, unit.y);
       if (p.y < 400 || p.x < bx - 30 || p.x > bx + bw + 30) continue;
-      drawUnitAt(ctx, unit, p.x, p.y + 10, unitScale(unit) * 0.6, G.time);
+      drawUnitAt(ctx, unit, p.x, p.y + 10, unitScale(unit) * 0.6, G.time,
+        { hp: false }); // sole bar comes from the clear-cover finish
       redrawn++;
     }
   });
@@ -190,19 +194,19 @@ function repaintUnderBanner(ctx) {
 
 function slimMissPill(ctx) {
   if (!G.lastMiss) return 0;
-  const label = 'MISSED BY 6 · THE ICE TOOK THE SHOT';
-  ctx.font = '900 17px system-ui, sans-serif';
-  const w = ctx.measureText(label).width + 44;
-  const x = 387 - w / 2;
-  const y = 490;
+  const label = MISS_PILL_LABEL;
+  ctx.font = '900 16px system-ui, sans-serif';
+  const w = ctx.measureText(label).width + 40;
+  const x = MISS_PILL_CX - w / 2;
+  const y = MISS_PILL_Y;
   ctx.beginPath();
-  ctx.roundRect(x, y, w, 34, 17);
+  ctx.roundRect(x, y, w, MISS_PILL_H, 17);
   ctx.fillStyle = 'rgba(64,18,24,0.95)';
   ctx.fill();
   ctx.strokeStyle = '#ff9d8a';
   ctx.lineWidth = 2.2;
   ctx.stroke();
-  text(ctx, label, 387, y + 23, 17, '#ffd9d0', 'center', 900);
+  text(ctx, label, MISS_PILL_CX, y + 22, 16, '#ffd9d0', 'center', 900);
   return 1;
 }
 
@@ -303,13 +307,19 @@ function lakeProp(ctx, kind, cx, cy) {
     ctx.moveTo(cx, cy - 46);
     ctx.lineTo(cx, cy - 6);
     ctx.stroke();
+    // One clean anchor instead of a scribble of chain links:
+    // a ring on the post, a crossbar, and two flukes.
     ctx.strokeStyle = '#9fb4c4';
-    ctx.lineWidth = 3;
-    for (let i = 0; i < 6; i++) {
-      ctx.beginPath();
-      ctx.ellipse(cx - 52 + i * 20, cy - 14 - Math.sin(i * 0.9) * 7, 10, 6, i * 0.5, 0, Math.PI * 2);
-      ctx.stroke();
-    }
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(cx, cy - 40, 8, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - 24, cy - 24);
+    ctx.lineTo(cx + 24, cy - 24);
+    ctx.moveTo(cx - 30, cy - 16);
+    ctx.quadraticCurveTo(cx, cy + 2, cx + 30, cy - 16);
+    ctx.stroke();
     ctx.fillStyle = '#26313e';
     ctx.beginPath();
     ctx.moveTo(cx + 34, cy - 44);
@@ -435,7 +445,9 @@ function biggerCodexFigures(ctx) {
   panel(ctx, 18, 126, 988, 204, DEEP_PANEL, 'rgba(255,209,102,0.5)');
   let drawn = 0;
   for (let row = 0; row < 2; row++) {
-    const baseY = row === 0 ? 208 : 302;
+    // Top row lowered and shrunk: hats and weapons stay
+    // wholly below the tab strip, inside their own panel.
+    const baseY = row === 0 ? 218 : 302;
     for (let col = 0; col < 8; col++) {
       const index = row * 8 + col;
       const cls = CLASSES[index];
@@ -454,22 +466,8 @@ function biggerCodexFigures(ctx) {
       drawn++;
     }
   }
-  for (let row = 0; row < 2; row++) {
-    const baseY = row === 0 ? 208 : 302;
-    for (let col = 0; col < 8; col++) {
-      const index = row * 8 + col;
-      const cls = CLASSES[index];
-      if (!cls) continue;
-      const x = 82 + col * 123;
-      const selected = index === G.codexClass;
-      ctx.beginPath();
-      ctx.roundRect(x - 50, baseY + 5, 100, 17, 8);
-      ctx.fillStyle = 'rgba(4,20,34,0.96)';
-      ctx.fill();
-      text(ctx, cls.short, x, baseY + 18, 11.5,
-        selected ? GOLD : '#ffffff', 'center', 900);
-    }
-  }
+  // Name chips are drawn once by the aligned codex pass;
+  // a second chip here left letter fragments peeking out.
   return drawn;
 }
 

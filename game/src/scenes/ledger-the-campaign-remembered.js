@@ -41,7 +41,8 @@ export function drawLedger(ctx, w, h) {
     ctx.fillStyle = 'rgba(207,232,242,0.75)'; ctx.fill();
     drawUnitAt(ctx, { ...cls, defId: cls.id, side: 'crew', kind: 'hero', hp: cls.hp, maxHp: cls.hp, bobSeed: i, alive: true },
       x, 596, 0.62, G.time, { hp: false });
-    text(ctx, cls.short, x, 610, 10.5, '#ffffff', 'center', 900);
+    // Name chips are drawn once by the ledger finishes,
+    // aligned under each figure; no second name here.
   });
   LAKES.forEach((lake, i) => {
     const x = 670 + (i % 2) * 172, y = 508 + Math.floor(i / 2) * 40;

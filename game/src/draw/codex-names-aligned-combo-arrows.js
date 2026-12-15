@@ -35,7 +35,7 @@ export function alignedNameSpot(index) {
 function halo(ctx) {
   const index = typeof G.codexClass === 'number' ? G.codexClass : 0;
   const spot = alignedNameSpot(index);
-  const baseY = index < 8 ? 196 : 284;
+  const baseY = index < 8 ? 218 : 302;
   const grad = ctx.createRadialGradient(
     spot.x, baseY - 42, 8, spot.x, baseY - 42, 74);
   grad.addColorStop(0, 'rgba(255,170,80,0.34)');
@@ -68,7 +68,7 @@ function alignedChips(ctx) {
 function comboArrows(ctx) {
   let drawn = 0;
   for (let row = 0; row < 5; row++) {
-    const y = 392 + row * 40;
+    const y = 385 + row * 38;
     ctx.strokeStyle = '#ffd166';
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
@@ -90,5 +90,7 @@ function comboArrows(ctx) {
 
 export function drawCodexAlignFinish(ctx, scene) {
   if (scene !== 'codex') return 0;
-  return halo(ctx) + alignedChips(ctx) + comboArrows(ctx);
+  // One combo arrow per row only, from the shifted combo
+  // panel; this pass keeps halo and aligned name chips.
+  return halo(ctx) + alignedChips(ctx);
 }

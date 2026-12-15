@@ -4,14 +4,21 @@ import { text } from './text-styles-for-every-panel.js';
 import { currentAbility } from '../engine/player-clicks-select-move-and-attack.js';
 import { forecast } from '../engine/forecast-the-plan-before-you-commit.js';
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
+import {
+  payoffPillSpot, PAYOFF_PILL_W, PAYOFF_PILL_H,
+} from '../draw/clear-cover-no-overlap-finish.js';
 export function drawIceMeter(ctx) {
   const u = selectedUnit(), target = targetUnit();
   if (!u || !target) return;
   const ability = currentAbility(u), fc = forecast(u, ability, target);
   const c = tileCenter(target.x, target.y);
-  const px = Math.min(596, Math.max(16, c.x - 79)), py = Math.max(84, c.y - 122);
+  const spot = payoffPillSpot(c);
+  const px = spot.x, py = spot.y;
   ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 2.6; ctx.setLineDash([5, 4]);
-  ctx.beginPath(); ctx.moveTo(px, py + 22); ctx.lineTo(c.x + 18, c.y + 4); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(px + PAYOFF_PILL_W - 34, py + PAYOFF_PILL_H);
+  ctx.lineTo(c.x + 16, c.y - 118);
+  ctx.stroke();
   ctx.setLineDash([]);
   ctx.beginPath(); ctx.ellipse(c.x, c.y + 8, 42, 21, 0, 0, Math.PI * 2);
   ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 3; ctx.stroke();

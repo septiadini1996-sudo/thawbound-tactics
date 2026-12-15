@@ -74,6 +74,8 @@ export function drawComboArrows(ctx) {
 
 export function drawLedgerComboFinish(ctx, scene) {
   if (scene === 'ledger') return drawLedgerBossChips(ctx);
-  if (scene === 'codex') return drawComboArrows(ctx);
+  // Old nine-row arrows removed: the five-row codex pass
+  // already draws one clean arrow per combo row.
+  if (scene === 'codex') return 0;
   return 0;
 }

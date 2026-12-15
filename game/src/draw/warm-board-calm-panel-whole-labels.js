@@ -19,6 +19,9 @@
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
+import {
+  THROUGH_CHIP_W, THROUGH_CHIP_H, throughChipSpot,
+} from './clear-cover-no-overlap-finish.js';
 
 export const WARM_BOARD_FIXES = [
   'sunset wash warms the whole ice diamond',
@@ -113,17 +116,18 @@ function wholePayoffChip(ctx) {
     const c = tileCenter(unit.x, unit.y);
     const name = (unit.short || unit.name || 'FOE').toUpperCase();
     const label = `${name} THROUGH THE ICE`;
-    const w = 252;
-    const h = 34;
-    const y = c.y - 88;
+    const w = THROUGH_CHIP_W;
+    const h = THROUGH_CHIP_H;
+    const spot = throughChipSpot(c);
+    const y = spot.y;
     ctx.beginPath();
-    ctx.roundRect(c.x - w / 2, y - h / 2, w, h, 10);
+    ctx.roundRect(spot.x - w / 2, y - h / 2, w, h, 10);
     ctx.fillStyle = 'rgba(6,32,52,0.97)';
     ctx.fill();
     ctx.strokeStyle = GOLD;
     ctx.lineWidth = 2.2;
     ctx.stroke();
-    text(ctx, label, c.x, y + 7, 19, GOLD, 'center', 900);
+    text(ctx, label, spot.x, y + 6, 15.5, GOLD, 'center', 900);
     drawn++;
   }
   return drawn;

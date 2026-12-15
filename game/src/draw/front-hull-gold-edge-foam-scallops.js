@@ -89,6 +89,9 @@ function foamScallops(ctx) {
 }
 
 function snowSparkles(ctx) {
+  // Plus-sign sparkles removed on Cio's word: unclear
+  // scribbles over the mountains, nothing they explained.
+  return 0;
   const caps = [
     [150, 108], [300, 96], [452, 104], [600, 94], [716, 110],
   ];
