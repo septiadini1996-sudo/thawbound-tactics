@@ -22,6 +22,10 @@ import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { unitScale } from './draw-one-unit-in-full.js';
 import { withFloatingBoard } from './living-lake-board-floats-on-water.js';
 import { bar } from '../ui/panels-pills-and-bars.js';
+import {
+  THIN_HP_W, THIN_HP_H, THIN_HP_PAD, THIN_HP_CLEARANCE,
+  QUIET_PAYOFF_LIFT,
+} from './five-quiet-fixes-thin-bars-slim-panel.js';
 
 export const CLEAR_COVER_FIXES = [
   'payoff pill lifted clear above the target figure',
@@ -33,10 +37,10 @@ export const CLEAR_COVER_FIXES = [
 
 export const PAYOFF_PILL_W = 158;
 export const PAYOFF_PILL_H = 46;
-export const PAYOFF_LIFT = 178;
-export const HP_BAR_W = 36;
-export const HP_BAR_H = 5;
-export const HP_HEAD_CLEARANCE = 14;
+export const PAYOFF_LIFT = QUIET_PAYOFF_LIFT;
+export const HP_BAR_W = THIN_HP_W;
+export const HP_BAR_H = THIN_HP_H;
+export const HP_HEAD_CLEARANCE = THIN_HP_CLEARANCE;
 
 // Where the payoff pill sits for a target tile centre:
 // centred on the tile, clamped clear of the right panel,
@@ -51,14 +55,14 @@ export function payoffPillSpot(centre) {
 // How tall each kind stands at the enlarged cover scale,
 // so the single health bar can sit above the whole
 // silhouette instead of across a face or a horn.
-const STANDING_HEIGHT = { wolf: 77, cub: 60, imp: 92, brute: 108, hag: 140 };
+const STANDING_HEIGHT = { wolf: 83, cub: 64, imp: 100, brute: 116, hag: 162 };
 const CLASS_HEIGHT = {
-  frostbow: 113, spearwarden: 110, lanternkeeper: 150, netcaster: 106,
+  frostbow: 115, spearwarden: 112, lanternkeeper: 158, netcaster: 108,
 };
 
 export function hpBarSpot(unit) {
   const centre = tileCenter(unit.x, unit.y);
-  const scale = unitScale(unit) * 0.72;
+  const scale = unitScale(unit) * 0.66;
   const tall = CLASS_HEIGHT[unit.defId]
     || STANDING_HEIGHT[unit.kind] || 118;
   const top = centre.y + 10 - tall * scale - HP_HEAD_CLEARANCE;
@@ -91,7 +95,8 @@ function soleHealthBars(ctx) {
       ctx.save();
       ctx.fillStyle = 'rgba(5,20,34,0.88)';
       ctx.beginPath();
-      ctx.roundRect(spot.x - 3, spot.y - 3, HP_BAR_W + 6, HP_BAR_H + 6, 5);
+      ctx.roundRect(spot.x - THIN_HP_PAD, spot.y - THIN_HP_PAD,
+        HP_BAR_W + THIN_HP_PAD * 2, HP_BAR_H + THIN_HP_PAD * 2, 3);
       ctx.fill();
       ctx.restore();
       bar(ctx, spot.x, spot.y, HP_BAR_W, HP_BAR_H,

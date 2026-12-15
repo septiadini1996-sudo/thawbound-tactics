@@ -14,7 +14,7 @@ export function drawIntentsAndLog(ctx) {
     ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.3; ctx.stroke();
     text(ctx, intent.foe.name, X + 36, yy, 13, '#ffffff', 'left', 900);
     const shortIntent = intent.text.replace('NETCASTER', 'NETCAST').replace('FROSTBOW', 'FROST');
-    text(ctx, shortIntent, X + 90, yy, 10, '#cfe8f2', 'left', 700);
+    text(ctx, shortIntent, X + 86, yy, 9.5, '#cfe8f2', 'left', 700);
     if (intent.dmg) text(ctx, `-${intent.dmg}`, X + PANEL_W - 14, yy, 14, '#ffb3a7', 'right', 900);
   });
   ctx.strokeStyle = 'rgba(127,196,216,0.4)'; ctx.lineWidth = 1.2;

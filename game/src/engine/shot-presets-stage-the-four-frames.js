@@ -10,7 +10,18 @@ export function stageCover() {
   const lantern = G.units.find((u) => u.defId === 'lanternkeeper');
   if (spear) { spear.hp = 14; G.selectedId = spear.id; }
   if (frost) frost.hp = 12;
-  if (lantern) lantern.hp = 10;
+  if (lantern) {
+    lantern.hp = 10;
+    // Front corner on his own tile, clear of the
+    // Spearwarden and Wolf centre: no stacked figures.
+    lantern.x = 6; lantern.y = 5;
+  }
+  const wolf = G.units.find((u) => u.defId === 'wolf');
+  if (wolf) { wolf.x = 2; wolf.y = 5; }
+  // Props behind the Brute only hid his health bar
+  // and legs; the cover board keeps its other props.
+  tileAt(3, 0).prop = null;
+  tileAt(6, 3).prop = null;
   if (brute) {
     brute.hp = 22;
     G.targetId = brute.id;
@@ -29,8 +40,8 @@ export function stageAfterRound() {
   // Spread after the slide so no two enlarged figures stack
   // in the centre: each survivor owns its own tile of air.
   const slid = {
-    frostbow: [1, 2, 9], spearwarden: [4, 3, 7], lanternkeeper: [5, 5, 6],
-    netcaster: [3, 0, 10], wolf: [4, 5, 5], hag: [6, 0, 8], cub: [1, 5, 5],
+    frostbow: [1, 2, 9], spearwarden: [3, 3, 7], lanternkeeper: [6, 5, 6],
+    netcaster: [3, 0, 10], wolf: [4, 5, 5], hag: [6, 1, 8], cub: [1, 5, 5],
   };
   for (const [id, [x, y, hp]] of Object.entries(slid)) {
     Object.assign(unit(id), { x, y, hp, moved: true, acted: false });

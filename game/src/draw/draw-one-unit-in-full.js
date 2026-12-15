@@ -38,8 +38,12 @@ export function drawUnitAt(ctx, unit, x, y, s, time, opts = {}) {
   if (sink > 0) {
     ctx.beginPath(); ctx.rect(x - 90 * s, y - 190 * s, 180 * s, 202 * s); ctx.clip();
     ctx.globalAlpha = 1 - sink * 0.18;
-    ctx.translate(Math.sin(sink * 9) * 5 * s, 0);
+    // Tilt around the figure itself, never the canvas
+    // origin: the old pivot swung the fallen body off
+    // the board and left the broken hole empty.
+    ctx.translate(x + Math.sin(sink * 9) * 5 * s, y);
     ctx.rotate(sink * 0.16);
+    ctx.translate(-x, -y);
   }
   if (!sil && opts.shadow !== false) drawContactShadow(ctx, x, y, s * (look.bulk || 1));
   if (!sil && opts.outline !== false) {
@@ -77,6 +81,6 @@ export function drawUnitOnTile(ctx, unit, time) {
   // redrawn larger over themselves by a finish pass.
   // No health bar here: the clear-cover pass draws
   // the single bar last, clear of every head.
-  drawUnitAt(ctx, unit, c.x, c.y + 10, unitScale(unit) * 0.72, time,
+  drawUnitAt(ctx, unit, c.x, c.y + 10, unitScale(unit) * 0.66, time,
     { hp: false });
 }

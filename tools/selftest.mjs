@@ -124,6 +124,12 @@ import {
   CLEAN_SCENE_FIXES, CLEAN_CHIP_W, SATURATION_GRADE,
   cleanMissSpot, cleanChipSpot, drawCleanScene,
 } from '../game/src/draw/one-clean-scene-ten-second-hook.js';
+import {
+  QUIET_FIXES, THIN_HP_W, THIN_HP_H, THIN_HP_PAD,
+  SLIM_PANEL_W, PANEL_WIDTH_SAVED, COVER_LANTERN_TILE,
+  AFTER_CENTRE_TILES, fallPivot,
+} from '../game/src/draw/five-quiet-fixes-thin-bars-slim-panel.js';
+import { PANEL_W } from '../game/src/ui/unit-card-in-the-right-panel.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -173,7 +179,7 @@ const afterFrost = G.units.find((u) => u.defId === 'frostbow');
 ok(G.turn === 4, 'frame 2 is after round 3');
 ok(afterBrute.alive === false && afterBrute.hp === 0, 'frame 2 brute is through the ice');
 ok(tileAt(afterBrute.x, afterBrute.y).ice === 0, 'frame 2 brute tile is a water hole');
-ok(afterSpear.x === 4 && afterSpear.y === 3 && afterSpear.hp === 7,
+ok(afterSpear.x === 3 && afterSpear.y === 3 && afterSpear.hp === 7,
   'frame 2 spear slid clear of the centre stack');
 ok(afterFrost.x === 1 && afterFrost.hp === 9 && G.selectedId === afterFrost.id, 'frame 2 selects lighter frostbow');
 ok(G.log[0].includes('VICTORY') && G.lastMiss.title === 'LAST SHOT MISSED', 'frame 2 keeps victory log and miss banner');
@@ -423,8 +429,7 @@ const bruteUnit = G.units.find((u) => u.defId === 'brute');
 const pillSpot = payoffPillSpot({ x: 546, y: 367 });
 ok(pillSpot.y + PAYOFF_PILL_H < 367 - 110,
   'cover pill sits wholly above the Brute horns');
-ok(hpBarSpot(bruteUnit).y < pillSpot.y + PAYOFF_PILL_H + 40
-  && hpBarSpot(bruteUnit).y > pillSpot.y + PAYOFF_PILL_H,
+ok(hpBarSpot(bruteUnit).y > pillSpot.y + PAYOFF_PILL_H + 24,
   'Brute health bar keeps its own air below the pill');
 ok(drawClearCoverFinish(iceCtx, 'battle') === 8,
   'exactly one health bar for each living cover figure');
@@ -458,4 +463,30 @@ ok(drawCleanScene(iceCtx, 'codex') === 0,
 ok(SATURATION_GRADE.includes('saturate(1.3)')
   && SATURATION_GRADE.includes('contrast(1.08)'),
   'saturation and contrast sharpened, no new strokes');
+ok(QUIET_FIXES.length === 5, 'five quiet fixes named, nothing added');
+ok(THIN_HP_W <= 34 && THIN_HP_H <= 3.5 && THIN_HP_PAD <= 1.5,
+  'health bar thin and clean like the champion frame');
+stageCover();
+const quietBrute = G.units.find((u) => u.defId === 'brute');
+const quietPill = payoffPillSpot({ x: 546, y: 367 });
+ok(quietPill.y + PAYOFF_PILL_H < hpBarSpot(quietBrute).y - 24,
+  'payoff pill floats clear above Brute head and bar');
+ok(hpBarSpot(quietBrute).y < 367 - 100,
+  'Brute health bar sits in clear air above horns');
+const quietLantern = G.units.find((u) => u.defId === 'lanternkeeper');
+ok(quietLantern.x === COVER_LANTERN_TILE[0]
+  && quietLantern.y === COVER_LANTERN_TILE[1],
+  'cover Lanternkeeper staged on his own front tile');
+stageAfterRound();
+for (const [id, tile] of Object.entries(AFTER_CENTRE_TILES)) {
+  const staged = G.units.find((u) => u.defId === id);
+  ok(staged.x === tile[0] && staged.y === tile[1],
+    `after-round ${id} owns a separate centre tile`);
+}
+const quietFallen = G.units.find((u) => u.defId === 'brute');
+ok(!quietFallen.alive && quietFallen.fallT > 0
+  && fallPivot(546, 377).x === 546,
+  'fallen Brute tilts around himself, half sunk in hole');
+ok(PANEL_W === SLIM_PANEL_W && PANEL_WIDTH_SAVED === 16,
+  'right panel narrowed by sixteen pixels');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
