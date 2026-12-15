@@ -55,6 +55,9 @@ import {
 import {
   BOARD_WALL_FIXES, drawBoardWallFinish,
 } from '../game/src/draw/board-side-wall-and-calm-backdrop.js';
+import {
+  ROUND_FACE_FIXES, drawRoundFaceFinish,
+} from '../game/src/draw/round-order-big-faces.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -215,4 +218,8 @@ ok(drawLedgerLakeFinish(iceCtx, 'codex') === 0, 'lake cards stay on the ledger f
 ok(BOARD_WALL_FIXES.length === 4, 'board wall audit names four grounding fixes');
 ok(drawBoardWallFinish(iceCtx, 'battle') === 3, 'side wall and calm veil draw on battle');
 ok(drawBoardWallFinish(iceCtx, 'ledger') === 0, 'board wall stays on the battle frame');
+ok(ROUND_FACE_FIXES.length === 3, 'round face audit names three portrait fixes');
+stageCover();
+ok(drawRoundFaceFinish(iceCtx, 'battle') === 8, 'eight round portraits redrawn larger');
+ok(drawRoundFaceFinish(iceCtx, 'codex') === 0, 'round faces stay on the battle frame');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
