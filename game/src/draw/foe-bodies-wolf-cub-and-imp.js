@@ -2,7 +2,7 @@ import { shadeColor, poly, circ, ell, seg, SIL } from './unit-body-coat-belt-and
 export function drawBeast(ctx, x, y, s, u, sil) {
   const fur = sil ? SIL : u.color, dark = sil ? SIL : shadeColor(u.color, -48);
   const lite = sil ? SIL : shadeColor(u.color, 34), cub = u.kind === 'cub';
-  if (cub) { // bear cub: round body, round ears, stub snout, big paws
+  if (cub) {
     ell(ctx, x, y - 34 * s, 34 * s, 30 * s, fur);
     ell(ctx, x + 8 * s, y - 26 * s, 20 * s, 18 * s, lite);
     circ(ctx, x + 26 * s, y - 62 * s, 21 * s, fur);
@@ -22,14 +22,14 @@ export function drawBeast(ctx, x, y, s, u, sil) {
   }
   ell(ctx, x, by, 52 * s, 27 * s, fur);
   ell(ctx, x + 14 * s, by + 8 * s, 34 * s, 17 * s, dark);
-  for (let i = 0; i < 6; i++) // mane spikes along the neck and back
+  for (let i = 0; i < 6; i++)
     poly(ctx, [[x + (6 + i * 8) * s, by - 22 * s], [x + (12 + i * 8) * s, by - 40 * s], [x + (18 + i * 8) * s, by - 20 * s]], dark);
   const hx = x + 56 * s, hy = by - 20 * s;
   poly(ctx, [[hx - 16 * s, hy - 12 * s], [hx - 8 * s, hy - 34 * s], [hx + 2 * s, hy - 14 * s]], dark);
   poly(ctx, [[hx + 2 * s, hy - 14 * s], [hx + 12 * s, hy - 34 * s], [hx + 16 * s, hy - 10 * s]], dark);
   ell(ctx, hx, hy, 21 * s, 18 * s, fur);
-  poly(ctx, [[hx + 12 * s, hy - 4 * s], [hx + 38 * s, hy + 3 * s], [hx + 14 * s, hy + 10 * s]], lite); // upper jaw
-  poly(ctx, [[hx + 12 * s, hy + 12 * s], [hx + 32 * s, hy + 16 * s], [hx + 10 * s, hy + 19 * s]], dark); // lower jaw
+  poly(ctx, [[hx + 12 * s, hy - 4 * s], [hx + 38 * s, hy + 3 * s], [hx + 14 * s, hy + 10 * s]], lite);
+  poly(ctx, [[hx + 12 * s, hy + 12 * s], [hx + 32 * s, hy + 16 * s], [hx + 10 * s, hy + 19 * s]], dark);
   if (!sil) {
     circ(ctx, hx + 36 * s, hy + 2 * s, 4 * s, '#26221e');
     circ(ctx, hx + 8 * s, hy - 6 * s, 3 * s, '#ffb703');
@@ -39,14 +39,14 @@ export function drawBeast(ctx, x, y, s, u, sil) {
 }
 export function drawImp(ctx, x, y, s, u, sil, time) {
   const body = sil ? SIL : u.color, cy = y - 58 * s + Math.sin(time * 4 + u.bobSeed) * 5 * s;
-  for (const d of [-1, 1]) { // bat wings, scalloped
+  for (const d of [-1, 1]) {
     ctx.beginPath(); ctx.moveTo(x, cy - 10 * s);
     ctx.quadraticCurveTo(x + d * 44 * s, cy - 42 * s, x + d * 50 * s, cy - 8 * s);
     ctx.quadraticCurveTo(x + d * 36 * s, cy - 16 * s, x + d * 30 * s, cy + 2 * s);
     ctx.quadraticCurveTo(x + d * 16 * s, cy - 4 * s, x, cy + 6 * s);
     ctx.fillStyle = sil ? SIL : 'rgba(255,140,60,0.9)'; ctx.fill();
   }
-  seg(ctx, x, cy + 26 * s, x - 14 * s, cy + 44 * s, 5 * s, body); // tail with spade tip
+  seg(ctx, x, cy + 26 * s, x - 14 * s, cy + 44 * s, 5 * s, body);
   poly(ctx, [[x - 14 * s, cy + 44 * s], [x - 24 * s, cy + 52 * s], [x - 8 * s, cy + 54 * s]], body);
   ell(ctx, x, cy + 14 * s, 18 * s, 23 * s, body);
   ell(ctx, x, cy + 20 * s, 11 * s, 14 * s, sil ? SIL : shadeColor(u.color, 40));

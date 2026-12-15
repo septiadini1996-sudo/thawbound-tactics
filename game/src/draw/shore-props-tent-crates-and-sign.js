@@ -37,7 +37,7 @@ export function drawThinIceSign(ctx, x, y) {
   ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(x - 40, y - 78, 80, 5);
   text(ctx, 'THIN ICE', x, y - 58, 15, '#2e1f0e', 'center', 900);
 }
-export function drawCabin(ctx, x, y, s = 1) { // log cabin, lit window, snow roof, chimney smoke
+export function drawCabin(ctx, x, y, s = 1) {
   shadow(ctx, x, y, 58 * s);
   ctx.fillStyle = '#6e4525'; ctx.fillRect(x - 46 * s, y - 52 * s, 92 * s, 52 * s);
   for (let i = 0; i < 5; i++) seg(ctx, x - 46 * s, y - (10 + i * 10) * s, x + 46 * s, y - (10 + i * 10) * s, 2.4 * s, 'rgba(46,28,12,0.6)');

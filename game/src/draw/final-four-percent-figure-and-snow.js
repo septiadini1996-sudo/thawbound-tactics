@@ -1,5 +1,6 @@
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
+import { drawUnitAt } from './draw-one-unit-in-full.js';
 
 function seeded(n) {
   const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -67,6 +68,39 @@ function figureLife(ctx, time) {
   }
 }
 
+function sunkBrute(ctx, time) {
+  const brute = G.units.find((u) => u.defId === 'brute' && !u.alive && u.hp <= 0);
+  if (!brute) return;
+  const c = tileCenter(brute.x, brute.y);
+  ctx.save();
+  ctx.translate(c.x, c.y + 20);
+  ctx.rotate(-0.16);
+  ctx.beginPath();
+  ctx.rect(-78, -132, 156, 122);
+  ctx.clip();
+  drawUnitAt(ctx, brute, 0, 38, 0.74, time, { hp: false, shadow: false });
+  ctx.restore();
+  for (const [rx, ry, alpha] of [[58, 18, 0.75], [42, 13, 0.9], [26, 8, 1]]) {
+    ctx.beginPath();
+    ctx.ellipse(c.x, c.y + 18, rx, ry, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(190,240,255,${alpha})`;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+  for (let i = 0; i < 10; i++) {
+    const a = i * 0.63, x = c.x + Math.cos(a) * 52, y = c.y + 16 + Math.sin(a) * 15;
+    ctx.beginPath();
+    ctx.moveTo(x - 7, y + 4);
+    ctx.lineTo(x, y - 9 - i % 3 * 4);
+    ctx.lineTo(x + 8, y + 4);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(235,250,255,0.95)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(90,150,190,0.8)';
+    ctx.stroke();
+  }
+}
+
 function missBanner(ctx, w) {
   const miss = G.lastMiss;
   if (!miss || !miss.lines || !miss.lines.length) return;
@@ -119,6 +153,7 @@ if (typeof location !== 'undefined' && location.search.includes('bench=1')) {
 export function finishFourPercent(ctx, w, h) {
   if (G.scene !== 'battle') return;
   snowDrifts(ctx);
+  sunkBrute(ctx, G.time || 0);
   figureLife(ctx, G.time || 0);
   if (stageMiss && !G.lastMiss) {
     G.lastMiss = {

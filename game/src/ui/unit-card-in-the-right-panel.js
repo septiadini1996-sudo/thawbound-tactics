@@ -11,7 +11,7 @@ export function drawUnitCard(ctx) {
   panel(ctx, PANEL_X, 10, PANEL_W, 94);
   if (!u) return;
   const cls = classById(u.defId);
-  ctx.save(); // portrait window: sunset, floe, the unit herself
+  ctx.save();
   roundRect(ctx, PANEL_X + 9, 19, 66, 76, 10); ctx.clip();
   const g = ctx.createLinearGradient(0, 19, 0, 95);
   g.addColorStop(0, '#4a3a72'); g.addColorStop(0.62, '#c25a6e'); g.addColorStop(1, '#f2994a');

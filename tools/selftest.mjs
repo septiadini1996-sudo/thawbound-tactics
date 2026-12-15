@@ -10,7 +10,7 @@ import { resolveAttack } from '../game/src/engine/resolve-an-attack-on-both-tile
 import { endTurn } from '../game/src/engine/end-turn-thaw-and-next-round.js';
 import { moveRange } from '../game/src/engine/move-range-across-cracking-ice.js';
 import { allIntents } from '../game/src/engine/foe-intents-shown-before-they-act.js';
-import { stageCover } from '../game/src/engine/shot-presets-stage-the-four-frames.js';
+import { stageCover, stageAfterRound } from '../game/src/engine/shot-presets-stage-the-four-frames.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -48,6 +48,17 @@ ok(result.hit === true, 'forced roll hits');
 ok(tileAt(brute.x, brute.y).ice <= 41, 'target tile cracked');
 ok(tileAt(spear.x, spear.y).ice < ownBefore, 'attacker tile cracked too');
 ok(brute.alive === false, 'brute fell through the ice');
+
+stageAfterRound();
+const afterBrute = G.units.find((u) => u.defId === 'brute');
+const afterSpear = G.units.find((u) => u.defId === 'spearwarden');
+const afterFrost = G.units.find((u) => u.defId === 'frostbow');
+ok(G.turn === 4, 'frame 2 is after round 3');
+ok(afterBrute.alive === false && afterBrute.hp === 0, 'frame 2 brute is through the ice');
+ok(tileAt(afterBrute.x, afterBrute.y).ice === 0, 'frame 2 brute tile is a water hole');
+ok(afterSpear.x === 5 && afterSpear.y === 4 && afterSpear.hp === 7, 'frame 2 spear slid and took damage');
+ok(afterFrost.x === 1 && afterFrost.hp === 9 && G.selectedId === afterFrost.id, 'frame 2 selects lighter frostbow');
+ok(G.log[0].includes('VICTORY') && G.lastMiss.title === 'LAST SHOT MISSED', 'frame 2 keeps victory log and miss banner');
 
 // Full simulated battle: crew attacks nearest foe, end turn, until decided.
 startBattle(1, 'battle');

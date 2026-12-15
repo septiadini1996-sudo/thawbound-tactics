@@ -1,7 +1,7 @@
 // Check the four screenshots: present, JPEG, 1024x640, under 256 KiB.
 import { readFileSync, statSync } from 'node:fs';
 
-const names = ['1-cover.jpg', '2-codex.jpg', '3-atlas.jpg', '4-ledger.jpg'];
+const names = ['1-cover.jpg', '2-miss.jpg', '3-codex.jpg', '4-ledger.jpg'];
 for (const name of names) {
   const path = new URL(`../screenshots/${name}`, import.meta.url).pathname;
   const bytes = readFileSync(path);

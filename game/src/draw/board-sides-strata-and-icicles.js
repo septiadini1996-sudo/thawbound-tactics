@@ -12,12 +12,12 @@ function sideFace(ctx, a, b, colors) {
     const y0 = BOARD_DEPTH / colors.length * i, y1 = BOARD_DEPTH / colors.length * (i + 1);
     poly(ctx, [[a.x, a.y + y0], [b.x, b.y + y0], [b.x, b.y + y1], [a.x, a.y + y1]], color);
   });
-  for (let i = 1; i < 9; i++) { // vertical fracture seams down the strata
+  for (let i = 1; i < 9; i++) {
     const t = i / 9, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
     seg(ctx, x, y + 6, x + (i % 2 ? 4 : -4), y + BOARD_DEPTH - 6, 2, 'rgba(210,238,250,0.45)');
     seg(ctx, x + 9, y + 16, x + 20, y + 30, 1.4, 'rgba(8,44,74,0.35)');
   }
-  for (let i = 0; i < 15; i++) { // icicles along the waterline
+  for (let i = 0; i < 15; i++) {
     const t = (i + 0.5) / 15, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t + BOARD_DEPTH;
     poly(ctx, [[x - 4.6, y], [x + 4.6, y], [x, y + 10 + ((i * 29) % 17)]], 'rgba(214,240,250,0.92)');
   }
@@ -34,7 +34,7 @@ function dockRim(ctx, a, b, lit) {
     seg(ctx, gx, gy, hx, hy, 1.3, 'rgba(58,36,16,0.55)');
     const [nx, ny] = p(t0 + 0.5 / n, 3);
     circ(ctx, nx, ny, 1.8, '#2e2a26');
-    if (i % 3 === 1) { // rope fender hanging off the rim
+    if (i % 3 === 1) {
       seg(ctx, nx, ny + 5, nx, ny + 20, 3.4, '#c9a876');
       ell(ctx, nx, ny + 24, 5, 7, '#a8763e');
     }
@@ -45,7 +45,7 @@ export function drawBoardSides(ctx) {
   const { top, right, bottom, left } = boardOutline();
   ell(ctx, 392, bottom.y + BOARD_DEPTH + 22, 380, 48, 'rgba(4,30,48,0.55)');
   ell(ctx, 392, bottom.y + BOARD_DEPTH + 13, 336, 35, 'rgba(24,100,134,0.4)');
-  for (let i = 0; i < 16; i++) // foam lace where ice meets water
+  for (let i = 0; i < 16; i++)
     ell(ctx, 70 + i * 42 + (i % 3) * 9, bottom.y + BOARD_DEPTH + 16 + Math.abs(i - 8) * -2.2 + (i % 2) * 7,
       22, 4.6, 'rgba(230,246,252,0.4)');
   sideFace(ctx, left, bottom, ['#7fb6d4', '#5d97bc', '#417fa8', '#2c658e', '#1c4c70']);

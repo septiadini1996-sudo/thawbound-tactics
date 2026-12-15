@@ -10,7 +10,7 @@ export function drawSky(ctx, w, h, palette, time) {
   glow.addColorStop(0.62, 'rgba(240,110,90,0.18)'); glow.addColorStop(1, 'rgba(240,110,90,0)');
   ctx.fillStyle = glow; ctx.fillRect(0, 0, w, 340);
   circ(ctx, sx, sy, 34, '#ffdf9e'); circ(ctx, sx, sy, 27, '#fff3c8');
-  for (let i = 0; i < 11; i++) { // cloud shelves: dark tops, ember bellies
+  for (let i = 0; i < 11; i++) {
     const cy = 36 + i * 24, cx = (i * 211 + 90) % (w + 200) - 100, cw = 80 + (i % 3) * 58;
     ell(ctx, cx, cy, cw, 8 + (i % 3) * 3, i < 5 ? 'rgba(52,44,96,0.42)' : 'rgba(150,76,104,0.38)');
     ell(ctx, cx - 10, cy + 6, cw * 0.8, 4.6, 'rgba(255,190,124,0.42)');
@@ -22,7 +22,7 @@ export function drawSky(ctx, w, h, palette, time) {
     ctx.fillRect((i * 173 + 41) % w, (i * 61 + 9) % 120, 2, 2);
   }
   ctx.globalAlpha = 1;
-  for (let i = 0; i < 6; i++) { // gulls heading home over the lake
+  for (let i = 0; i < 6; i++) {
     const bx = 110 + i * 142 + Math.sin(time * 0.7 + i) * 8, by = 88 + (i % 3) * 24, f = Math.sin(time * 6 + i * 2) * 3;
     seg(ctx, bx - 9, by + f, bx, by, 2.2, 'rgba(28,22,58,0.85)');
     seg(ctx, bx, by, bx + 9, by + f, 2.2, 'rgba(28,22,58,0.85)');

@@ -23,9 +23,51 @@ export function stageCover() {
   G.stats = { won: 3, drowned: 9, saved: 2, iceBroken: 14, combos: 6, misses: 1, score: 1240 };
   G.progress.wonBattles = [1, 2, 3];
 }
+export function stageAfterRound() {
+  stageCover();
+  const unit = (id) => G.units.find((u) => u.defId === id);
+  const slid = {
+    frostbow: [1, 3, 9], spearwarden: [5, 4, 7], lanternkeeper: [5, 5, 6],
+    netcaster: [3, 1, 10], wolf: [4, 5, 5], hag: [6, 0, 8], cub: [1, 5, 5],
+  };
+  for (const [id, [x, y, hp]] of Object.entries(slid)) {
+    Object.assign(unit(id), { x, y, hp, moved: true, acted: false });
+  }
+  Object.assign(unit('brute'), { hp: 0, alive: false, fallT: 1, acted: true });
+  const cracked = [
+    [0, 3, 52], [1, 3, 74], [2, 1, 82], [3, 1, 42], [4, 4, 48], [5, 4, 70],
+    [6, 5, 38], [5, 5, 43], [3, 5, 18], [4, 5, 41], [5, 0, 84], [6, 0, 80],
+    [0, 5, 70], [1, 5, 76], [4, 2, 76], [6, 2, 72], [5, 1, 74], [5, 3, 63],
+    [5, 2, 0],
+  ];
+  for (const [x, y, ice] of cracked) tileAt(x, y).ice = ice;
+  G.turn = 4;
+  G.phase = 'crew';
+  G.battle = { ...G.battle, objective: 'Objective done — clear the remaining foes' };
+  G.selectedId = unit('frostbow').id;
+  G.targetId = unit('cub').id;
+  G.abilityIndex = 0;
+  G.log = ['VICTORY — Brute through ice.', 'Round 3: 6 slid, 1 through.'];
+  G.stats = { won: 3, drowned: 10, saved: 2, iceBroken: 23, combos: 7, misses: 2, score: 1490 };
+  G.floaters = [
+    { x: 522, y: 196, text: 'THROUGH THE ICE', color: '#b8f1ff', life: 99 },
+    { x: 626, y: 300, text: '-7', color: '#ffb3a7', life: 99 },
+    { x: 470, y: 210, text: '-5', color: '#ffb3a7', life: 99 },
+  ];
+  G.particles = Array.from({ length: 28 }, (_, i) => ({
+    x: 522 + Math.cos(i * 2.4) * (18 + i % 5 * 9),
+    y: 334 + Math.sin(i * 2.4) * (8 + i % 4 * 5),
+    vx: Math.cos(i * 2.4) * 18, vy: -24 - i % 5 * 7,
+    size: 3 + i % 4, color: i % 3 ? '#dff6ff' : '#8fd8f2', life: 99,
+  }));
+  G.lastMiss = {
+    title: 'LAST SHOT MISSED', flavour: 'The ice took the shot instead.',
+    lines: [['Base Crack Shot', '80%'], ['Thin ice', '+10%'], ['Heavy foe, far', '-5%'], ['Roll', '91 — missed by 6']],
+  };
+}
 export function stageShot(name) {
   if (name === 'cover' || name === 'battle' || name === 'play') stageCover();
-  else if (name === 'miss') { stageCover(); G.lastMiss = { title: 'LAST SHOT MISSED', flavour: 'The ice took the shot instead.', lines: [['Base Crack Shot', '80%'], ['Thin ice', '+10%'], ['Heavy foe, far', '-5%'], ['Roll', '91 — missed by 6']] }; }
+  else if (name === 'miss') stageAfterRound();
   else if (name === 'codex') { startBattle(4, 'codex'); G.codexClass = 0; G.codexTab = 'combos'; }
   else if (name === 'atlas') { seedLedgerDemo(); startBattle(36, 'atlas'); seedLedgerDemo(); }
   else if (name === 'ledger') { startBattle(36, 'ledger'); seedLedgerDemo(); }

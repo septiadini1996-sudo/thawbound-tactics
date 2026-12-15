@@ -20,7 +20,7 @@ export function seg(ctx, x1, y1, x2, y2, w, color) {
   ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
 }
-export function richColor(hex) { // push muted cloth toward sunset saturation
+export function richColor(hex) {
   if (!hex || !hex.startsWith('#')) return hex;
   const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
   const m = (r + g + b) / 3, f = (v) => Math.max(0, Math.min(255, Math.round(m + (v - m) * 1.45)));
@@ -31,11 +31,11 @@ export function drawBody(ctx, x, y, s, u, sil) {
   const lite = sil ? SIL : shadeColor(u.color, 36), trim = sil ? SIL : u.trim;
   const b = (u.bulk || 1) * 1.18 * s, h = (u.hgt || 1) * s, robe = u.hat === 'point' ? 12 : 0;
   const id = u.defId || u.kind;
-  if (id === 'stonehaul') { // millstone carried on the back
+  if (id === 'stonehaul') {
     circ(ctx, x - 26 * b, y - 66 * h, 24 * s, sil ? SIL : '#77879a');
     circ(ctx, x - 26 * b, y - 66 * h, 8 * s, sil ? SIL : '#4c5a6a');
   }
-  if (id === 'sledrunner') { // rescue sled at her feet, runners spread wide
+  if (id === 'sledrunner') {
     seg(ctx, x - 44 * s, y - 2 * s, x + 34 * s, y - 2 * s, 4 * s, sil ? SIL : '#7a4a26');
     ctx.fillStyle = sil ? SIL : '#a8763e'; ctx.fillRect(x - 38 * s, y - 13 * s, 62 * s, 7 * s);
     ctx.fillStyle = sil ? SIL : '#e8dcc0'; ctx.fillRect(x - 30 * s, y - 22 * s, 34 * s, 10 * s);
@@ -60,7 +60,7 @@ export function drawBody(ctx, x, y, s, u, sil) {
   poly(ctx, [[x + 3 * b, top], [x + sh, top + 4 * s], [x + sk, hem], [x + 5 * b, hem]], dark);
   poly(ctx, [[x - sh, top + 4 * s], [x - sh + 7 * b, top], [x - sk + 8 * b, hem], [x - sk, hem]], lite);
   seg(ctx, x - sh + 1, top + 5 * s, x - sk + 1, hem - 2, 2.6 * s, sil ? SIL : 'rgba(255,196,130,0.75)');
-  if (u.kind === 'brute') ell(ctx, x, y - 52 * h, 17 * b, 15 * h, sil ? SIL : shadeColor(u.color, 22)); // belly
+  if (u.kind === 'brute') ell(ctx, x, y - 52 * h, 17 * b, 15 * h, sil ? SIL : shadeColor(u.color, 22));
   ell(ctx, x, top + 3 * s, sh * 0.98, 8.4 * s, sil ? SIL : '#f0e4cc');
   ell(ctx, x - sh * 0.4, top + 1 * s, sh * 0.4, 5 * s, sil ? SIL : '#fff6e2');
   seg(ctx, x - sh * 0.8, top + 10 * s, x + sh * 0.8, y - 50 * h, 6 * s, sil ? SIL : '#5d3a18');
@@ -71,23 +71,23 @@ export function drawBody(ctx, x, y, s, u, sil) {
   seg(ctx, x + sh, top + 8 * s, x + 31 * b, y - 54 * h, 13 * s, dark);
   circ(ctx, x - 31 * b, y - 45 * h, 7.2 * s, sil ? SIL : u.trim);
   circ(ctx, x + 31 * b, y - 54 * h, 7.2 * s, sil ? SIL : u.trim);
-  if (id === 'coalcook') { // ember pot carried front, steam curling
+  if (id === 'coalcook') {
     ell(ctx, x - 30 * b, y - 34 * h, 13 * s, 11 * s, sil ? SIL : '#3a3a42');
     ell(ctx, x - 30 * b, y - 42 * h, 11 * s, 4 * s, sil ? SIL : '#ff9a3c');
   }
-  if (id === 'mender') { // herb satchel with a cross
+  if (id === 'mender') {
     ctx.fillStyle = sil ? SIL : '#e8f4fa'; ctx.fillRect(x - 34 * b, y - 44 * h, 17 * s, 19 * s);
     ctx.fillStyle = sil ? SIL : '#c1442e';
     ctx.fillRect(x - 27.5 * b, y - 41 * h, 4 * s, 13 * s); ctx.fillRect(x - 32 * b, y - 36.5 * h, 13 * s, 4 * s);
   }
-  if (id === 'netcaster') { // net draped over one shoulder
+  if (id === 'netcaster') {
     ctx.strokeStyle = sil ? SIL : 'rgba(220,245,235,0.9)'; ctx.lineWidth = 1.7 * s;
     for (let i = 0; i < 4; i++) {
       ctx.beginPath(); ctx.moveTo(x - 24 * b, top + 6 * s + i * 9 * s);
       ctx.quadraticCurveTo(x - 34 * b, top + 26 * s + i * 9 * s, x - 22 * b, top + 40 * s + i * 8 * s); ctx.stroke();
     }
   }
-  if (id === 'frostbow') { // quiver of white arrows on the back
+  if (id === 'frostbow') {
     seg(ctx, x - 20 * b, top + 4 * s, x - 28 * b, y - 44 * h, 9 * s, sil ? SIL : '#6e4a26');
     for (let i = 0; i < 3; i++) seg(ctx, x - 20 * b + i * 4 * s, top, x - 24 * b + i * 5 * s, top - 13 * s, 2.4 * s, sil ? SIL : '#e8f4fa');
   }

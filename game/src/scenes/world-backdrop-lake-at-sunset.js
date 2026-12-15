@@ -12,7 +12,7 @@ function paintStillLake(ctx, w, h, lake, props) {
   drawMountains(ctx, 292);
   drawWater(ctx, w, h, lake.water, 1.2);
   drawPineShore(ctx);
-  if (props) { // camp left, cargo right, all at building scale
+  if (props) {
     drawCabin(ctx, 52, 398, 0.84);
     drawBarrel(ctx, 742, 428, 1.25);
   }
