@@ -41,6 +41,16 @@ export function drawUnitAt(ctx, unit, x, y, s, time, opts = {}) {
     ctx.rotate(sink * 0.16);
   }
   if (!sil && opts.shadow !== false) drawContactShadow(ctx, x, y, s * (look.bulk || 1));
+  if (!sil && opts.outline !== false) {
+    // Firm dark outer contour, TIPWATER-style: the silhouette stamped in
+    // eight directions behind the figure so it reads at a glance on snow.
+    const r = Math.max(1.5, 3.4 * s);
+    for (let a = 0; a < 8; a++) {
+      const t = a * Math.PI / 4;
+      drawUnitAt(ctx, unit, x + Math.cos(t) * r, yy + Math.sin(t) * r, s, time,
+        { silhouette: true, hp: false, shadow: false, outline: false });
+    }
+  }
   if (unit.kind === 'wolf' || unit.kind === 'cub') drawBeast(ctx, x, yy, s, unit, sil);
   else if (unit.kind === 'imp') drawImp(ctx, x, yy, s, unit, sil, time);
   else {
