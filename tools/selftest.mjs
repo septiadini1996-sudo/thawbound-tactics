@@ -85,6 +85,10 @@ import {
   GLASS_STAGE_FIXES, GLASS_HEART_ALPHA, glassDepth,
   drawGlassStageFinish,
 } from '../game/src/draw/deep-glass-centre-clean-figure-stage.js';
+import {
+  BACKDROP_RICHNESS_FIXES, SPARKLE_COUNT, sparkleSpot,
+  drawBackdropRichnessFinish,
+} from '../game/src/draw/sunset-backdrop-richness-water-sparkle.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -298,4 +302,12 @@ ok(drawGlassStageFinish(iceCtx, 'battle') > 20, 'glass hearts and foot rings sta
 ok(drawGlassStageFinish(iceCtx, 'codex') === 16, 'sixteen codex plinths gain contact cores');
 ok(drawGlassStageFinish(iceCtx, 'ledger') === 1, 'ledger corners take the warm vignette');
 ok(drawGlassStageFinish(iceCtx, 'menu') === 0, 'glass stage leaves other scenes alone');
+ok(BACKDROP_RICHNESS_FIXES.length === 5, 'backdrop audit names five richness fixes');
+ok(sparkleSpot(3).x === sparkleSpot(3).x, 'sparkle road identical every frame');
+stageCover();
+ok(drawBackdropRichnessFinish(iceCtx, 'battle') === SPARKLE_COUNT + 4,
+  'clouds sparkles and cabin glow enrich the backdrop');
+ok(drawBackdropRichnessFinish(iceCtx, 'codex') === 5, 'five combo rows gain warm edges');
+ok(drawBackdropRichnessFinish(iceCtx, 'ledger') === 1, 'ledger title gains its gold rule');
+ok(drawBackdropRichnessFinish(iceCtx, 'menu') === 0, 'backdrop leaves other scenes alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
