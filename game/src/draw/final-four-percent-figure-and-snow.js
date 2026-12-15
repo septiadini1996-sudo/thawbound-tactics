@@ -1,6 +1,7 @@
 import { G } from '../engine/game-state-holds-the-whole-lake.js';
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { drawUnitAt } from './draw-one-unit-in-full.js';
+import { withFloatingBoard } from './living-lake-board-floats-on-water.js';
 
 function seeded(n) {
   const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -152,9 +153,11 @@ if (typeof location !== 'undefined' && location.search.includes('bench=1')) {
 
 export function finishFourPercent(ctx, w, h) {
   if (G.scene !== 'battle') return;
-  snowDrifts(ctx);
-  sunkBrute(ctx, G.time || 0);
-  figureLife(ctx, G.time || 0);
+  withFloatingBoard(ctx, G, G.time || 0, () => {
+    snowDrifts(ctx);
+    sunkBrute(ctx, G.time || 0);
+    figureLife(ctx, G.time || 0);
+  });
   if (stageMiss && !G.lastMiss) {
     G.lastMiss = {
       title: 'LAST SHOT MISSED',

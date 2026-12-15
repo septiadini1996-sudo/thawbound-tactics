@@ -14,6 +14,7 @@ import { stageCover, stageAfterRound } from '../game/src/engine/shot-presets-sta
 import { toggleSquad, squadWeight, undoMove, requestEndTurn, foeBehavior, updateFalls }
   from '../game/src/scenes/parity-systems-how-squad-pause.js';
 import { handleKey } from '../game/src/engine/keyboard-controls-for-the-whole-game.js';
+import { floatState } from '../game/src/draw/living-lake-board-floats-on-water.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -89,6 +90,14 @@ ok(G.cursor.x === 3, 'arrow keys move the battle cursor');
 handleKey('g', { danger: () => { G.overlay = 'danger'; } });
 ok(G.overlay === 'danger', 'G toggles the danger overlay');
 ok(G.roundLimit === 10, 'objective round limit is printed state');
+const floatA = floatState(G, 1), floatB = floatState(G, 2.4);
+ok(Math.abs(floatA.y - floatB.y) > 0.5, 'living lake board bobs over time');
+const eastHeavy = { units: [{ alive: true, x: 6, y: 0, weight: 3 }], tiles: G.tiles };
+const westHeavy = { units: [{ alive: true, x: 0, y: 5, weight: 3 }], tiles: G.tiles };
+ok(floatState(eastHeavy, 1).rot > floatState(westHeavy, 1).rot, 'board tilts toward the heavier side');
+const cracked = { units: [], tiles: [[{ ice: 0 }, { ice: 20 }]] };
+ok(floatState(cracked, 1).sink > floatState({ units: [], tiles: [[{ ice: 100 }]] }, 1).sink,
+  'cracked ice makes the floe ride lower');
 
 // Full simulated battle: crew attacks nearest foe, end turn, until decided.
 startBattle(1, 'battle');

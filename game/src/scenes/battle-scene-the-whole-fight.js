@@ -3,7 +3,7 @@ import { drawWorld } from './world-backdrop-lake-at-sunset.js';
 import { drawBoardSides } from '../draw/board-sides-strata-and-icicles.js';
 import { drawTileTop } from '../draw/tile-tops-ice-texture-and-sheen.js';
 import { drawCracks } from '../draw/cracks-holes-and-melt-pools.js';
-import { blitCachedLayer, boardSignature } from '../draw/cached-lake-layers-keep-sixty-frames.js';
+import { blitCachedCrop, boardSignature } from '../draw/cached-lake-layers-keep-sixty-frames.js';
 import { drawMoveOverlay, drawRangeOverlay, drawHoverTile, drawSelectionRing } from '../draw/range-and-move-overlays.js';
 import { drawTileProp } from '../draw/tile-props-crates-spires-and-posts.js';
 import { drawUnitOnTile } from '../draw/draw-one-unit-in-full.js';
@@ -23,17 +23,22 @@ import { panel } from '../ui/panels-pills-and-bars.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
 import { finishBoard } from '../draw/material-finish-ice-wood-and-fur.js';
 import { drawDangerTip, drawFallWater } from './parity-systems-how-squad-pause.js';
+import { drawLivingLake, withFloatingBoard } from '../draw/living-lake-board-floats-on-water.js';
 export function drawBattle(ctx, w, h) {
   ctx.save();
   if (G.shake > 0) ctx.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
   drawWorld(ctx, w, h, { snow: false });
+  drawLivingLake(ctx, w, h, G, G.time);
   const tiles = G.tiles.flat();
-  blitCachedLayer(ctx, 'board', boardSignature(tiles), w, h, (layer) => {
-    drawBoardSides(layer, 1.2);
-    for (const tile of tiles) drawTileTop(layer, tile, 1.2);
-    for (const tile of tiles) drawCracks(layer, tile, 1.2);
-    finishBoard(layer, tiles);
+  withFloatingBoard(ctx, G, G.time, () => {
+    blitCachedCrop(ctx, 'board', boardSignature(tiles), w, h, (layer) => {
+      drawBoardSides(layer, 1.2);
+      for (const tile of tiles) drawTileTop(layer, tile, 1.2);
+      for (const tile of tiles) drawCracks(layer, tile, 1.2);
+      finishBoard(layer, tiles);
+    }, { x: 0, y: 90, w: 760, h: 450 });
   });
+  withFloatingBoard(ctx, G, G.time, () => {
   const sel = selectedUnit();
   const target = targetUnit();
   if (sel && !sel.moved && !sel.acted && G.phase === 'crew') {
@@ -59,6 +64,7 @@ export function drawBattle(ctx, w, h) {
   }
   drawFallWater(ctx, G.time);
   drawFx(ctx);
+  }, 0.35);
   ctx.restore();
   drawTopStrip(ctx);
   drawIceMeter(ctx);

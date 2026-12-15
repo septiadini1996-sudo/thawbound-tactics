@@ -8,15 +8,19 @@ import { panel } from '../ui/panels-pills-and-bars.js';
 import { text, textShadow } from '../ui/text-styles-for-every-panel.js';
 import { button } from '../ui/buttons-that-register-their-clicks.js';
 import { CATALOGUE_LINE } from '../ui/banner-mechanic-and-catalogue-line.js';
-import { blitCachedLayer, boardSignature } from '../draw/cached-lake-layers-keep-sixty-frames.js';
+import { blitCachedCrop, boardSignature } from '../draw/cached-lake-layers-keep-sixty-frames.js';
+import { drawLivingLake, withFloatingBoard } from '../draw/living-lake-board-floats-on-water.js';
 export function drawMenu(ctx, w, h) {
   drawWorld(ctx, w, h);
+  drawLivingLake(ctx, w, h, G, G.time);
   const tiles = G.tiles.flat();
-  blitCachedLayer(ctx, 'board', boardSignature(tiles), w, h, (layer) => {
-    drawBoardSides(layer, 1.2);
-    for (const tile of tiles) { drawTileTop(layer, tile, 1.2); drawCracks(layer, tile, 1.2); }
+  withFloatingBoard(ctx, G, G.time, () => {
+    blitCachedCrop(ctx, 'board', boardSignature(tiles), w, h, (layer) => {
+      drawBoardSides(layer, 1.2);
+      for (const tile of tiles) { drawTileTop(layer, tile, 1.2); drawCracks(layer, tile, 1.2); }
+    }, { x: 0, y: 90, w: 760, h: 450 });
+    for (const unit of G.units.filter((u) => u.alive)) drawUnitOnTile(ctx, unit, G.time);
   });
-  for (const unit of G.units.filter((u) => u.alive)) drawUnitOnTile(ctx, unit, G.time);
   panel(ctx, 232, 36, 560, 196, 'rgba(8,28,44,0.88)', '#ffd166');
   textShadow(ctx, 'THAWBOUND', 512, 88, 58, '#ffd166', 'center', 900);
   text(ctx, 'Every attack cracks the ice under both of you —', 512, 132, 19, '#ffffff', 'center', 800);
