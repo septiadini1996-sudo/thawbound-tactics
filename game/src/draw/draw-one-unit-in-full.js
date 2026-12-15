@@ -1,4 +1,4 @@
-// One unit in full: class bulk and height make twelve silhouettes.
+// Board figures at TIPWATER scale.
 import { tileCenter } from '../engine/isometric-grid-math-for-the-lake.js';
 import { drawBody } from './unit-body-coat-belt-and-boots.js';
 import { drawHead } from './unit-head-face-beard-and-hats.js';
@@ -49,5 +49,5 @@ export function drawUnitAt(ctx, unit, x, y, s, time, opts = {}) {
 }
 export function drawUnitOnTile(ctx, unit, time) {
   const c = tileCenter(unit.x, unit.y);
-  drawUnitAt(ctx, unit, c.x, c.y + 10, unitScale(unit), time);
+  drawUnitAt(ctx, unit, c.x, c.y + 10, unitScale(unit) * 0.6, time);
 }
