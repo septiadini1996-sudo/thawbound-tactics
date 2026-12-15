@@ -9,7 +9,7 @@ export function drawIceMeter(ctx) {
   if (!u || !target) return;
   const ability = currentAbility(u), fc = forecast(u, ability, target);
   const c = tileCenter(target.x, target.y);
-  const px = Math.min(560, Math.max(16, c.x + 44)), py = Math.max(84, c.y - 34);
+  const px = Math.min(596, Math.max(16, c.x - 79)), py = Math.max(84, c.y - 122);
   ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 2.6; ctx.setLineDash([5, 4]);
   ctx.beginPath(); ctx.moveTo(px, py + 22); ctx.lineTo(c.x + 18, c.y + 4); ctx.stroke();
   ctx.setLineDash([]);
@@ -17,7 +17,7 @@ export function drawIceMeter(ctx) {
   ctx.strokeStyle = '#ff7a5c'; ctx.lineWidth = 3; ctx.stroke();
   // Payoff pill readable across the board, small enough not to bury
   // the target figure and the tiles around it.
-  pill(ctx, px, py, 158, 46, 'rgba(96,26,18,0.94)', '#ffb3a7');
+  pill(ctx, px, py, 158, 46, '#5e150d', '#ffb3a7');
   text(ctx, `${ability.dmg[0]}-${ability.dmg[1]} · ${fc.hit}%`, px + 79, py + 16, 20, '#ffffff', 'center', 900);
   text(ctx, fc.falls ? `then ${target.short} FALLS` : `ice ${fc.iceBefore}% → ${fc.iceAfter}%`,
     px + 79, py + 36, 14, '#ffd166', 'center', 900);

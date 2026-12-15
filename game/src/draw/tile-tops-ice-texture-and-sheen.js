@@ -7,9 +7,9 @@ export function drawTileTop(ctx, tile) {
   const seed = tile.crackSeed;
   const weak = tile.terrain === 'thin-ice' || tile.ice < 58;
   const g = ctx.createLinearGradient(l.x, t.y, r.x, b.y);
-  g.addColorStop(0, weak ? '#f4f9fc' : '#fff6ea');
-  g.addColorStop(.55, weak ? '#e8f2f8' : '#f7fbff');
-  g.addColorStop(1, weak ? '#d7e9f4' : '#e2eff8');
+  g.addColorStop(0, weak ? '#cfeaf8' : '#eaf6fd');
+  g.addColorStop(.55, weak ? '#a9d6ef' : '#c4e4f6');
+  g.addColorStop(1, weak ? '#79b9dd' : '#93c9e8');
   poly(ctx, [[t.x, t.y], [r.x, r.y], [b.x, b.y], [l.x, l.y]], g);
   ell(ctx, c.x + 6, c.y + 13, 42, 13, 'rgba(165,205,232,0.20)');
   ell(ctx, c.x - 18, c.y - 8, 34, 11, 'rgba(255,255,255,0.95)');
@@ -26,7 +26,7 @@ export function drawTileTop(ctx, tile) {
       i % 3 ? 'rgba(255,255,255,0.98)' : 'rgba(190,225,248,0.8)');
   }
   poly(ctx, [[t.x, t.y], [r.x, r.y], [b.x, b.y], [l.x, l.y]],
-    'rgba(255,255,255,0)', 'rgba(150,190,215,0.38)', 1);
+    'rgba(255,255,255,0)', 'rgba(52,110,160,0.62)', 1.6);
   seg(ctx, l.x + 3, l.y, t.x, t.y + 2, 2, 'rgba(255,255,255,0.98)');
   seg(ctx, t.x, t.y + 2, r.x - 3, r.y, 2, 'rgba(255,255,255,0.9)');
 }

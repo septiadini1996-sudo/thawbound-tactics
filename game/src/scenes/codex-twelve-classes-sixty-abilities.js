@@ -20,8 +20,8 @@ export function drawCodex(ctx, w, h) {
   textShadow(ctx, catalogueLine, 512, 74, 21, '#ffffff', 'center', 900);
   [['1 CLASSES', 'tabClasses'], ['2 FOES', 'tabFoes'], ['3 TERRAIN', 'tabTerrain'],
     ['4 COMBOS', 'tabCombos'], ['5 STATUSES', 'tabStatuses'], ['← BACK', 'back']]
-    .forEach(([label, action], i) => button(ctx, 196 + i * 106, 94, 100, 30, label, action,
-      { size: 11.5, fill: '#12344a', top: '#1b4a66' }));
+    .forEach(([label, action], i) => button(ctx, 188 + i * 108, 94, 102, 30, label, action,
+      { size: 10.5, fill: '#12344a', top: '#1b4a66' }));
   panel(ctx, 18, 132, 988, 178, 'rgba(7,27,44,0.58)', 'rgba(255,209,102,0.34)');
   CLASSES.forEach((cls, i) => {
     const x = 60 + i * 60, sel = i === G.codexClass;

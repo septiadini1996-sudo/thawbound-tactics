@@ -19,6 +19,12 @@ export function drawPineShore(ctx) {
   // Pines stand on the far shore strip, small and distant like Cio's sketch;
   // none float in the open water in front of the board.
   const shoreY = 148 + 18;
+  for (const [x0, x1] of [[-10, 196], [606, 806]]) {
+    poly(ctx, [[x0, shoreY + 2], [x0 + 30, shoreY - 13], [x1 - 34, shoreY - 13],
+      [x1, shoreY + 2], [x1 - 18, shoreY + 9], [x0 + 16, shoreY + 9]], '#e8f3fa');
+    poly(ctx, [[x0 + 16, shoreY + 9], [x1 - 18, shoreY + 9], [x1 - 30, shoreY + 15],
+      [x0 + 28, shoreY + 15]], 'rgba(140,190,225,0.75)');
+  }
   drawPine(ctx, 24, shoreY, 0.4); drawPine(ctx, 96, shoreY - 1, 0.34);
   drawPine(ctx, 132, shoreY, 0.44); drawPine(ctx, 668, shoreY - 1, 0.36);
   drawPine(ctx, 748, shoreY, 0.42); drawPine(ctx, 706, shoreY - 1, 0.32);
