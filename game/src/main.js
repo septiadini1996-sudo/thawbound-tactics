@@ -8,6 +8,7 @@ import './ui/foe-intents-and-battle-log.js';
 import './ui/end-turn-button-and-nav-row.js';
 import './ui/banner-mechanic-and-catalogue-line.js';
 import './draw/ice-sheet-surface-detail-perfect-float.js';
+import './draw/thick-fractured-ice-slab-reference.js';
 import './draw/living-lake-board-floats-on-water.js';
 import { G } from './engine/game-state-holds-the-whole-lake.js';
 import { clearButtons } from './engine/click-regions-registered-while-drawing.js';

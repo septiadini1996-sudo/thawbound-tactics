@@ -30,6 +30,7 @@ import {
   drawIceSurface, drawFloeEdge, drawFloatingShards,
 } from '../draw/ice-sheet-surface-detail-perfect-float.js';
 import { drawReferenceIceTint } from '../draw/sunset-reference-grade-vivid-lake.js';
+import { drawThickIceSlab } from '../draw/thick-fractured-ice-slab-reference.js';
 export function drawBattle(ctx, w, h) {
   ctx.save();
   if (G.shake > 0) ctx.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
@@ -44,6 +45,7 @@ export function drawBattle(ctx, w, h) {
       finishBoard(layer, tiles);
       drawIceSurface(layer, tiles);
       drawReferenceIceTint(layer, tiles);
+      drawThickIceSlab(layer, tiles);
       drawFloeEdge(layer);
     }, { x: 0, y: 90 + 30, w: 760 + 10, h: 450 - 50 });
     drawWaterlineWaves(ctx, G.time * 1);

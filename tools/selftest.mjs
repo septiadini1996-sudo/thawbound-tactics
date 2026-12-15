@@ -27,6 +27,9 @@ import {
 import {
   drawReferenceBackdrop, drawReferenceIceTint,
 } from '../game/src/draw/sunset-reference-grade-vivid-lake.js';
+import {
+  ICE_SLAB_THICKNESS, drawThickIceSlab,
+} from '../game/src/draw/thick-fractured-ice-slab-reference.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -128,6 +131,8 @@ ok(true, 'cel finish and codex sun veil draw without error');
 drawReferenceBackdrop(iceCtx, 1024, 640, true);
 drawReferenceIceTint(iceCtx, G.tiles.flat());
 ok(true, 'vivid sunset reference grade draws backdrop and glass ice tint');
+drawThickIceSlab(iceCtx, G.tiles.flat());
+ok(ICE_SLAB_THICKNESS >= 20, 'reference ice slab has real visible thickness');
 
 // Full simulated battle: crew attacks nearest foe, end turn, until decided.
 startBattle(1, 'battle');
