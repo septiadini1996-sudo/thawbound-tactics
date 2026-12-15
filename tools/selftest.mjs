@@ -58,6 +58,9 @@ import {
 import {
   ROUND_FACE_FIXES, drawRoundFaceFinish,
 } from '../game/src/draw/round-order-big-faces.js';
+import {
+  BOARD_FACET_FIXES, facetTint, drawBoardFacetFinish,
+} from '../game/src/draw/board-facet-contrast-physical-ice.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -222,4 +225,9 @@ ok(ROUND_FACE_FIXES.length === 3, 'round face audit names three portrait fixes')
 stageCover();
 ok(drawRoundFaceFinish(iceCtx, 'battle') === 8, 'eight round portraits redrawn larger');
 ok(drawRoundFaceFinish(iceCtx, 'codex') === 0, 'round faces stay on the battle frame');
+ok(BOARD_FACET_FIXES.length === 4, 'board facet audit names four physical fixes');
+ok(facetTint(20) > facetTint(95), 'weak ice tinted deeper than strong ice');
+stageCover();
+ok(drawBoardFacetFinish(iceCtx, 'battle') > 30, 'every tile faceted as a physical plate');
+ok(drawBoardFacetFinish(iceCtx, 'ledger') === 0, 'facets stay on the battle frame');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
