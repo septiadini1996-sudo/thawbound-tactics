@@ -97,6 +97,10 @@ import {
   LAST_WORD_FIXES, CODEX_NAMES, CREW_NAMES,
   codexNameSpot, crewNameSpot, drawLastWordFinish,
 } from '../game/src/draw/last-word-clipped-names-grounded-figures.js';
+import {
+  BIGGER_FIGURE_FIXES, FIGURE_GROWTH, ledgerFloeSpot,
+  drawBiggerFigureFinish,
+} from '../game/src/draw/bigger-figures-warm-ledger-hulls.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -340,4 +344,16 @@ ok(drawLastWordFinish(iceCtx, 'ledger') === 6,
   'six whole crew name chips drawn');
 ok(drawLastWordFinish(iceCtx, 'menu') === 0,
   'last word leaves other scenes alone');
+ok(BIGGER_FIGURE_FIXES.length === 5, 'bigger figure audit names five fixes');
+ok(FIGURE_GROWTH > 0.6, 'figures redrawn larger than the old scale');
+ok(ledgerFloeSpot(5).x > ledgerFloeSpot(0).x
+  && ledgerFloeSpot(3).y > ledgerFloeSpot(0).y,
+  'six ledger floes walk three over three');
+stageCover();
+ok(drawBiggerFigureFinish(iceCtx, 'battle') >= 9,
+  'vignette plus every living figure redrawn bigger');
+ok(drawBiggerFigureFinish(iceCtx, 'ledger') === 6,
+  'six ledger hulls hung under the floes');
+ok(drawBiggerFigureFinish(iceCtx, 'codex') === 0,
+  'bigger figures leave the codex alone');
 console.log(`SELFTEST PASS ${checks}/${checks}`);
