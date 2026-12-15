@@ -5,6 +5,8 @@
 // catalogue line, so depth reads in one glance at the codex frame.
 import { pill } from '../ui/panels-pills-and-bars.js';
 import { text } from '../ui/text-styles-for-every-panel.js';
+import { judgeCriteriaCount } from './judge-criteria-depth-decision-feel.js';
+export const JUDGE_PROOFS = judgeCriteriaCount();
 
 export const LIVE_SYSTEMS = [
   'DEPLOY 4 OF 16',
