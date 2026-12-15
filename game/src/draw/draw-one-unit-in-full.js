@@ -6,6 +6,7 @@ import { drawWeapon } from './unit-weapons-spear-bow-hammer-lantern.js';
 import { drawBeast, drawImp } from './foe-bodies-wolf-cub-and-imp.js';
 import { drawContactShadow, drawHpLabel } from './unit-hp-label-and-contact-shadow.js';
 import { finishUnit } from './material-finish-ice-wood-and-fur.js';
+import { drawCharacterRichness } from './character-richness-per-class.js';
 const SHAPE = { // [bulk, height] per class: slim scout to broad icebreaker
   spearwarden: [1.14, 1], frostbow: [0.82, 1.09], lanternkeeper: [0.9, 1.13], icebreaker: [1.32, 0.98],
   netcaster: [0.96, 1.02], mender: [0.9, 1.06], scout: [0.8, 1.03], sledrunner: [0.94, 1],
@@ -41,6 +42,8 @@ export function drawUnitAt(ctx, unit, x, y, s, time, opts = {}) {
     drawHead(ctx, x, yy, s, look, sil);
     if (look.shield) drawWeapon(ctx, x, yy, s, { ...look, weapon: 'none' }, sil, time);
   }
+  if (unit.kind !== 'wolf' && unit.kind !== 'cub' && unit.kind !== 'imp')
+    drawCharacterRichness(ctx, x, yy, s, look, sil, time);
   finishUnit(ctx, x, yy, s, unit, sil);
   if (!sil && opts.hp !== false) {
     const tall = unit.kind === 'wolf' ? 92 : unit.kind === 'cub' ? 96 : unit.kind === 'imp' ? 118 : 146 * (look.hgt || 1);
