@@ -31,6 +31,9 @@ import {
   ICE_SLAB_THICKNESS, drawThickIceSlab,
 } from '../game/src/draw/thick-fractured-ice-slab-reference.js';
 import { LIVE_SYSTEMS } from '../game/src/draw/chase-first-place-live-systems.js';
+import {
+  CHAMPION_GAP_FIXES, drawChampionFinish,
+} from '../game/src/draw/champion-gap-clean-figures-readable-payoff.js';
 
 let checks = 0;
 const ok = (cond, label) => { assert(cond, label); checks++; console.log(`ok ${checks} - ${label}`); };
@@ -158,4 +161,10 @@ while (G.phase !== 'over' && guard++ < 40) {
 }
 ok(G.phase === 'over', `simulated battle decided in ${guard} rounds (${G.message})`);
 ok(LIVE_SYSTEMS.length === 4, 'codex live-systems strip names four real systems');
+ok(CHAMPION_GAP_FIXES.length === 7, 'champion gap audit names seven presentation fixes');
+stageCover();
+ok(drawChampionFinish(iceCtx, 'battle') >= 8, 'battle finish grounds every living figure');
+ok(drawChampionFinish(iceCtx, 'codex') === 16, 'codex finish draws sixteen classes in two rows');
+ok(drawChampionFinish(iceCtx, 'ledger') === 6, 'ledger finish chips six crew names');
+ok(drawChampionFinish(iceCtx, 'menu') === 0, 'scenes without a named gap stay untouched');
 console.log(`SELFTEST PASS ${checks}/${checks}`);

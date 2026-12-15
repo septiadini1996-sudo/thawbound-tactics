@@ -24,6 +24,7 @@ import { saveProgress, loadProgress } from './engine/progress-saved-between-sess
 import { drawMenu } from './scenes/main-menu-never-skipped.js';
 import { drawBattle } from './scenes/battle-scene-the-whole-fight.js';
 import { finishFourPercent } from './draw/final-four-percent-figure-and-snow.js';
+import { drawChampionFinish } from './draw/champion-gap-clean-figures-readable-payoff.js';
 import { drawCodex } from './scenes/codex-twelve-classes-sixty-abilities.js';
 import { drawAtlas } from './scenes/atlas-six-lakes-thirty-battles.js';
 import { drawLedger } from './scenes/ledger-the-campaign-remembered.js';
@@ -122,6 +123,7 @@ function frame(now) {
   ctx.clearRect(0, 0, W, H);
   (scenes[G.scene] || drawBattle)(ctx, W, H);
   finishFourPercent(ctx, W, H);
+  drawChampionFinish(ctx, G.scene);
   if (G.paused && G.scene === 'battle') drawPause(ctx);
   requestAnimationFrame(frame);
 }
